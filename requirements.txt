@@ -1,0 +1,15 @@
+# Stage 1-3 (data + knowledge base)
+pandas>=2.2,<2.3
+numpy>=1.26
+pyyaml>=6.0
+pytest>=8.0
+
+# Later stages (indexing, RAG, evaluation, statistics), pinned when those stages are built
+# sentence-transformers
+# chromadb
+# rank-bm25
+# groq
+# google-genai
+# ragas
+# scipy
+# statsmodels

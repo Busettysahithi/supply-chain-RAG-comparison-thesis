@@ -1,0 +1,12 @@
+# Generated data (rebuild with scripts/); manifests are small and worth tracking
+data/**
+!data/**/
+!data/**/MANIFEST.json
+results/
+Dataco Dataset/
+
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
