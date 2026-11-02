@@ -1,0 +1,55 @@
+{
+  "created_utc": "2026-10-03T14:43:15+00:00",
+  "author_model": "gemini-3.5-flash",
+  "kb_sha256": "591e77269578b4420797a8b29b8d002c9c8ae9b8950d4e1ce6e6618f3828c21e",
+  "golden_eval.jsonl": {
+    "sha256": "32d2de8299ccf2b9018159c062a1a03e572741277c0105583e0e07ce39f1c640",
+    "n": 120,
+    "answerable": 96
+  },
+  "golden_dev.jsonl": {
+    "sha256": "4119f85d357ecd0fdbc7d6608ee1e177b167af86dac8bd4bbc71195fabec4760",
+    "n": 20
+  },
+  "plan": {
+    "direct_factual": [
+      13,
+      2
+    ],
+    "comparative": [
+      13,
+      2
+    ],
+    "category_level": [
+      11,
+      2
+    ],
+    "geographic": [
+      11,
+      2
+    ],
+    "profit_related": [
+      11,
+      2
+    ],
+    "risk_explanation": [
+      13,
+      2
+    ],
+    "multi_condition": [
+      13,
+      2
+    ],
+    "trend": [
+      11,
+      2
+    ],
+    "unanswerable": [
+      24,
+      4
+    ]
+  },
+  "attempt_histogram": {
+    "1": 140
+  }
+}

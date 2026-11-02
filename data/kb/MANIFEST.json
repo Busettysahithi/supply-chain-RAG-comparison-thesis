@@ -1,0 +1,73 @@
+{
+  "created_utc": "2026-10-01T13:45:11+00:00",
+  "documents.jsonl": {
+    "sha256": "591e77269578b4420797a8b29b8d002c9c8ae9b8950d4e1ce6e6618f3828c21e",
+    "n_docs": 100
+  },
+  "source_hashes": {
+    "golden_source_full.csv": "69369faf9926db4df3fb95a1860f3259af3f232dbf5d10f14d4c91b88dc081bc",
+    "golden_source_orders.csv": "02432c728d0b69e94add9c2928fa5c2fb437b52247169d637ba254f4b49132e0"
+  },
+  "doc_type_counts": {
+    "order": 50,
+    "shipping_mode": 4,
+    "customer_segment": 3,
+    "market": 5,
+    "region": 8,
+    "profitability": 4,
+    "temporal": 4,
+    "department": 11,
+    "category": 11
+  },
+  "word_count_by_type": {
+    "category": {
+      "min": 202,
+      "max": 219,
+      "mean": 207.6
+    },
+    "customer_segment": {
+      "min": 207,
+      "max": 209,
+      "mean": 207.7
+    },
+    "department": {
+      "min": 202,
+      "max": 212,
+      "mean": 206.4
+    },
+    "market": {
+      "min": 206,
+      "max": 208,
+      "mean": 206.4
+    },
+    "order": {
+      "min": 101,
+      "max": 251,
+      "mean": 183.9
+    },
+    "profitability": {
+      "min": 199,
+      "max": 213,
+      "mean": 203.2
+    },
+    "region": {
+      "min": 206,
+      "max": 208,
+      "mean": 207.5
+    },
+    "shipping_mode": {
+      "min": 206,
+      "max": 206,
+      "mean": 206.0
+    },
+    "temporal": {
+      "min": 204,
+      "max": 204,
+      "mean": 204.0
+    }
+  },
+  "verification": {
+    "numbers_checked": 3473,
+    "errors": 0
+  }
+}

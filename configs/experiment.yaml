@@ -1,0 +1,74 @@
+# Single source of truth for all controlled settings.
+# Paths are relative to the project root.
+
+seed: 42
+
+paths:
+  raw_csv: "Dataco Dataset/DataCoSupplyChainDataset.csv"
+  golden_source_dir: "data/golden_source"
+  kb_dir: "data/kb"
+  golden_dir: "data/golden"
+  results_dir: "results"
+  vectorstore_dir: "data/vectorstore"
+
+data:
+  raw_encoding: "latin-1"
+  date_format: "%m/%d/%Y %H:%M"
+
+sample:
+  n_orders: 50                     # order-level documents in the KB
+  strata: ["delivery_status", "shipping_mode"]
+
+kb:
+  total_docs: 100                  # 50 order docs + 50 summary docs (decision D1)
+  summary_words_min: 180           # decision D2: ~200 words per summary
+  summary_words_max: 220
+  top_regions: 8
+  top_categories: 11
+  # risk_level thresholds on late-delivery rate (summary docs)
+  risk_high_min: 0.60
+  risk_low_max: 0.40
+
+# ------------------------------------------------------------------ retrieval
+# Values marked (pilot) are overwritten by configs/frozen.yaml, which
+# scripts/05_pilot.py writes after the dev-set pilot. Never edit frozen.yaml by hand.
+embedding:
+  model: "bge-small-en-v1.5"          # (pilot)
+  candidates: ["all-MiniLM-L6-v2", "bge-small-en-v1.5", "e5-base-v2"]
+
+retrieval:
+  k: 5                                # chunks passed to the generator, every RAG pipeline
+  dense_candidates: 20                # Hybrid dense leg and Reranking first stage
+  bm25_candidates: 20                 # Hybrid sparse leg
+  rrf_c: 60                           # Reciprocal Rank Fusion constant
+  multiquery_n: 3                     # GPT-OSS rephrasings in Multi-Query
+
+crag:                                 # RAG 5 - Corrective RAG
+  candidates: 10                      # docs retrieved and graded per round
+  grade_max_tokens: 1024              # retrieval-evaluator call (includes GPT-OSS reasoning tokens)
+
+reranker:
+  model: "cross-encoder/ms-marco-MiniLM-L-6-v2"   # (pilot)
+  candidates: ["cross-encoder/ms-marco-MiniLM-L-6-v2", "BAAI/bge-reranker-base"]
+
+# ------------------------------------------------------------------ generation (GPT-OSS 120B on Groq)
+generator:
+  model: "openai/gpt-oss-120b"
+  temperature: 0.0
+  seed: 42
+  max_tokens: 2048                    # includes GPT-OSS reasoning tokens
+  reasoning_effort: "medium"
+  rewrite_max_tokens: 1024
+
+# ------------------------------------------------------------------ evaluation
+evaluation:                           # no LLM-as-a-judge anywhere in evaluation
+  nli_model: "cross-encoder/nli-deberta-v3-base"   # faithfulness: sentence-level NLI classifier
+  entailment_threshold: 0.5           # sentence supported iff entailment >= 0.5 AND its numbers are in the premise
+  evidence_sentences_per_doc: 3       # premise = doc title + 3 most similar sentences (avoids long-premise NLI errors)
+  evidence_sentences_cross_doc: 4     # extra cross-document premise for comparative answers
+
+metrics:
+  correctness_beta: 0.5               # weight of semantic similarity vs token F1
+  correct_threshold: 0.7              # binary "correct" cut-off on answer correctness
+  conditions: ["naive", "hybrid", "multiquery", "rerank", "baseline", "crag", "hybrid_rerank"]
+  rag_conditions: ["naive", "hybrid", "multiquery", "rerank", "crag", "hybrid_rerank"]

@@ -1,0 +1,6 @@
+# Written by scripts/05_pilot.py on 2026-10-03 from the dev-set pilot.
+# Do not edit by hand. Its presence marks the configuration as frozen.
+embedding:
+  model: e5-base-v2
+reranker:
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
