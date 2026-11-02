@@ -1,0 +1,28 @@
+{
+  "failures": [],
+  "attempt_histogram": {
+    "1": 140
+  },
+  "eval_type_counts": {
+    "direct_factual": 13,
+    "comparative": 13,
+    "category_level": 11,
+    "geographic": 11,
+    "profit_related": 11,
+    "risk_explanation": 13,
+    "multi_condition": 13,
+    "trend": 11,
+    "unanswerable": 24
+  },
+  "dev_type_counts": {
+    "direct_factual": 2,
+    "comparative": 2,
+    "category_level": 2,
+    "geographic": 2,
+    "profit_related": 2,
+    "risk_explanation": 2,
+    "multi_condition": 2,
+    "trend": 2,
+    "unanswerable": 4
+  }
+}
