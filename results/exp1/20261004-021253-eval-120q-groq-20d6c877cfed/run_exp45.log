@@ -1,0 +1,73 @@
+run 20261004-021253-eval-120q-groq-20d6c877cfed
+questions: ['Q001', 'Q002', 'Q003', 'Q004', 'Q005', 'Q006', 'Q007', 'Q008', 'Q009', 'Q010', 'Q011', 'Q012', 'Q013', 'Q014', 'Q015', 'Q016', 'Q017', 'Q018', 'Q019', 'Q020', 'Q021', 'Q022', 'Q023', 'Q024', 'Q025', 'Q026', 'Q027', 'Q028', 'Q029', 'Q030', 'Q031', 'Q032', 'Q033', 'Q034', 'Q035', 'Q036', 'Q037', 'Q038', 'Q039', 'Q040', 'Q041', 'Q042', 'Q043', 'Q044', 'Q045', 'Q046', 'Q047', 'Q048', 'Q049', 'Q050', 'Q051', 'Q052', 'Q053', 'Q054', 'Q055', 'Q056', 'Q057', 'Q058', 'Q059', 'Q060', 'Q061', 'Q062', 'Q063', 'Q064', 'Q065', 'Q066', 'Q067', 'Q068', 'Q069', 'Q070', 'Q071', 'Q072', 'Q073', 'Q074', 'Q075', 'Q076', 'Q077', 'Q078', 'Q079', 'Q080', 'Q081', 'Q082', 'Q083', 'Q084', 'Q085', 'Q086', 'Q087', 'Q088', 'Q089', 'Q090', 'Q091', 'Q092', 'Q093', 'Q094', 'Q095', 'Q096', 'Q097', 'Q098', 'Q099', 'Q100', 'Q101', 'Q102', 'Q103', 'Q104', 'Q105', 'Q106', 'Q107', 'Q108', 'Q109', 'Q110', 'Q111', 'Q112', 'Q113', 'Q114', 'Q115', 'Q116', 'Q117', 'Q118', 'Q119', 'Q120']
+conditions: ['naive', 'hybrid', 'multiquery', 'rerank', 'baseline']
+generator: groq
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   7%|▋         | 13/199 [00:00<00:02, 92.61it/s]Loading weights:  34%|███▍      | 68/199 [00:00<00:00, 305.52it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 663.27it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 2160.40it/s]
+[555/600] Q055 baseline   refused=True total_ms=820
+[556/600] Q055 rerank     refused=False total_ms=3025
+[557/600] Q050 rerank     refused=False total_ms=2116
+[558/600] Q050 baseline   refused=True total_ms=675
+[559/600] Q007 rerank     refused=False total_ms=3299
+[560/600] Q007 baseline   refused=True total_ms=1320
+[561/600] Q109 rerank     refused=True total_ms=2497
+[562/600] Q109 baseline   refused=True total_ms=1049
+[563/600] Q012 rerank     refused=False total_ms=4215
+[564/600] Q012 baseline   refused=True total_ms=727
+[565/600] Q104 rerank     refused=True total_ms=2927
+[566/600] Q104 baseline   refused=True total_ms=778
+[567/600] Q042 rerank     refused=False total_ms=2572
+[568/600] Q042 baseline   refused=True total_ms=1596
+[569/600] Q023 baseline   refused=True total_ms=1425
+[570/600] Q023 rerank     refused=False total_ms=5296
+[571/600] Q020 rerank     refused=False total_ms=3503
+[572/600] Q020 baseline   refused=True total_ms=657
+[573/600] Q036 baseline   refused=True total_ms=642
+[574/600] Q036 rerank     refused=False total_ms=4639
+[575/600] Q065 baseline   refused=True total_ms=3587
+[576/600] Q065 rerank     refused=False total_ms=5759
+[577/600] Q048 baseline   refused=True total_ms=1636
+[578/600] Q048 rerank     refused=False total_ms=3213
+[579/600] Q013 baseline   refused=True total_ms=699
+[580/600] Q013 rerank     refused=False total_ms=3484
+[581/600] Q054 baseline   refused=True total_ms=2109
+[582/600] Q054 rerank     refused=False total_ms=2667
+[583/600] Q108 baseline   refused=True total_ms=711
+[584/600] Q108 rerank     refused=True total_ms=3038
+[585/600] Q015 baseline   refused=True total_ms=734
+[586/600] Q015 rerank     refused=False total_ms=3603
+[587/600] Q014 baseline   refused=True total_ms=645
+[588/600] Q014 rerank     refused=False total_ms=3993
+[589/600] Q067 rerank     refused=False total_ms=5294
+[590/600] Q067 baseline   refused=True total_ms=1039
+[591/600] Q037 rerank     refused=False total_ms=3051
+[592/600] Q037 baseline   refused=True total_ms=2417
+[593/600] Q098 rerank     refused=True total_ms=4495
+[594/600] Q098 baseline   refused=True total_ms=677
+[595/600] Q066 rerank     refused=False total_ms=3701
+[596/600] Q066 baseline   refused=True total_ms=608
+[597/600] Q078 baseline   refused=True total_ms=486
+[598/600] Q078 rerank     refused=True total_ms=2863
+[599/600] Q009 rerank     refused=True total_ms=3046
+[600/600] Q009 baseline   refused=True total_ms=740
+C:\Users\Akshat\Downloads\Sahithi\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   7%|▋         | 14/202 [00:00<00:01, 132.08it/s]Loading weights:  25%|██▌       | 51/202 [00:00<00:00, 267.04it/s]Loading weights:  39%|███▊      | 78/202 [00:00<00:00, 264.13it/s]Loading weights:  83%|████████▎ | 167/202 [00:00<00:00, 504.41it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 483.68it/s]
+
+saved results to C:\Users\Akshat\Downloads\Sahithi\results\exp1\20261004-021253-eval-120q-groq-20d6c877cfed
+                               correct  answer_correctness  num_precision  num_recall  citation_validity  citation_support  evidence_hit  evidence_recall  refused  faithfulness  grounded_faithfulness  answer_relevancy  \
+condition_label                                                                                                                                                                                                             
+Exp 1 RAG 1 - Naive              0.700               0.632          0.965       0.768                1.0             0.997         0.865            0.859    0.350         0.837                  0.835             0.696   
+Exp 2 RAG 2 - Hybrid             0.750               0.653          0.979       0.752                1.0             0.981         0.958            0.900    0.333         0.902                  0.898             0.712   
+Exp 3 RAG 3 - Multi-Query        0.733               0.680          0.960       0.811                1.0             0.985         0.896            0.896    0.300         0.840                  0.838             0.750   
+Exp 4 RAG 4 - Reranking          0.717               0.634          0.980       0.746                1.0             0.993         0.917            0.885    0.358         0.888                  0.883             0.695   
+Exp 5 Baseline - no retrieval    0.200               0.000            NaN       0.000                NaN               NaN           NaN              NaN    1.000           NaN                  1.000             0.000   
+
+                               context_precision  context_recall  latency_retrieval_ms  latency_expansion_ms  latency_generation_ms  latency_total_ms  tokens_total  
+condition_label                                                                                                                                                      
+Exp 1 RAG 1 - Naive                        0.231           0.859                71.578                  0.00               1023.342          1113.934      2473.742  
+Exp 2 RAG 2 - Hybrid                       0.225           0.900                71.241                  0.00               1034.468          1145.584      2358.167  
+Exp 3 RAG 3 - Multi-Query                  0.240           0.896               271.189                891.57               1062.561          2258.965      3060.158  
+Exp 4 RAG 4 - Reranking                    0.229           0.885                71.431                  0.00               1684.864          3693.355      2482.133  
+Exp 5 Baseline - no retrieval                NaN             NaN                 0.000                  0.00                931.963           936.494       419.525  

@@ -1,0 +1,22 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+run 20261004-021253-eval-120q-groq-20d6c877cfed
+questions: ['Q001', 'Q002', 'Q003', 'Q004', 'Q005', 'Q006', 'Q007', 'Q008', 'Q009', 'Q010', 'Q011', 'Q012', 'Q013', 'Q014', 'Q015', 'Q016', 'Q017', 'Q018', 'Q019', 'Q020', 'Q021', 'Q022', 'Q023', 'Q024', 'Q025', 'Q026', 'Q027', 'Q028', 'Q029', 'Q030', 'Q031', 'Q032', 'Q033', 'Q034', 'Q035', 'Q036', 'Q037', 'Q038', 'Q039', 'Q040', 'Q041', 'Q042', 'Q043', 'Q044', 'Q045', 'Q046', 'Q047', 'Q048', 'Q049', 'Q050', 'Q051', 'Q052', 'Q053', 'Q054', 'Q055', 'Q056', 'Q057', 'Q058', 'Q059', 'Q060', 'Q061', 'Q062', 'Q063', 'Q064', 'Q065', 'Q066', 'Q067', 'Q068', 'Q069', 'Q070', 'Q071', 'Q072', 'Q073', 'Q074', 'Q075', 'Q076', 'Q077', 'Q078', 'Q079', 'Q080', 'Q081', 'Q082', 'Q083', 'Q084', 'Q085', 'Q086', 'Q087', 'Q088', 'Q089', 'Q090', 'Q091', 'Q092', 'Q093', 'Q094', 'Q095', 'Q096', 'Q097', 'Q098', 'Q099', 'Q100', 'Q101', 'Q102', 'Q103', 'Q104', 'Q105', 'Q106', 'Q107', 'Q108', 'Q109', 'Q110', 'Q111', 'Q112', 'Q113', 'Q114', 'Q115', 'Q116', 'Q117', 'Q118', 'Q119', 'Q120']
+conditions: ['naive', 'hybrid', 'multiquery']
+generator: groq
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   5%|▍         | 9/199 [00:00<00:02, 81.84it/s]Loading weights:   9%|▉         | 18/199 [00:00<00:02, 70.34it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 689.89it/s]
+C:\Users\Akshat\Downloads\Sahithi\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   5%|▌         | 11/202 [00:00<00:01, 107.88it/s]Loading weights:  19%|█▉        | 38/202 [00:00<00:00, 171.00it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 616.69it/s]
+
+saved results to C:\Users\Akshat\Downloads\Sahithi\results\exp1\20261004-021253-eval-120q-groq-20d6c877cfed
+                           correct  answer_correctness  num_precision  num_recall  citation_validity  citation_support  evidence_hit  evidence_recall  refused  faithfulness  grounded_faithfulness  answer_relevancy  \
+condition_label                                                                                                                                                                                                         
+Exp 1 RAG 1 - Naive          0.700               0.632          0.965       0.768                1.0             0.997         0.865            0.859    0.350         0.837                  0.835             0.696   
+Exp 2 RAG 2 - Hybrid         0.750               0.653          0.979       0.752                1.0             0.981         0.958            0.900    0.333         0.902                  0.898             0.712   
+Exp 3 RAG 3 - Multi-Query    0.733               0.680          0.960       0.811                1.0             0.985         0.896            0.896    0.300         0.840                  0.838             0.750   
+
+                           context_precision  context_recall  latency_retrieval_ms  latency_expansion_ms  latency_generation_ms  latency_total_ms  tokens_total  
+condition_label                                                                                                                                                  
+Exp 1 RAG 1 - Naive                    0.231           0.859                71.578                  0.00               1023.342          1113.934      2473.742  
+Exp 2 RAG 2 - Hybrid                   0.225           0.900                71.241                  0.00               1034.468          1145.584      2358.167  
+Exp 3 RAG 3 - Multi-Query              0.240           0.896               271.189                891.57               1062.561          2258.965      3060.158  

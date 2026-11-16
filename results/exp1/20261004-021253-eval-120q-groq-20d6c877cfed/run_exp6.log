@@ -1,0 +1,149 @@
+run 20261004-021253-eval-120q-groq-20d6c877cfed
+questions: ['Q001', 'Q002', 'Q003', 'Q004', 'Q005', 'Q006', 'Q007', 'Q008', 'Q009', 'Q010', 'Q011', 'Q012', 'Q013', 'Q014', 'Q015', 'Q016', 'Q017', 'Q018', 'Q019', 'Q020', 'Q021', 'Q022', 'Q023', 'Q024', 'Q025', 'Q026', 'Q027', 'Q028', 'Q029', 'Q030', 'Q031', 'Q032', 'Q033', 'Q034', 'Q035', 'Q036', 'Q037', 'Q038', 'Q039', 'Q040', 'Q041', 'Q042', 'Q043', 'Q044', 'Q045', 'Q046', 'Q047', 'Q048', 'Q049', 'Q050', 'Q051', 'Q052', 'Q053', 'Q054', 'Q055', 'Q056', 'Q057', 'Q058', 'Q059', 'Q060', 'Q061', 'Q062', 'Q063', 'Q064', 'Q065', 'Q066', 'Q067', 'Q068', 'Q069', 'Q070', 'Q071', 'Q072', 'Q073', 'Q074', 'Q075', 'Q076', 'Q077', 'Q078', 'Q079', 'Q080', 'Q081', 'Q082', 'Q083', 'Q084', 'Q085', 'Q086', 'Q087', 'Q088', 'Q089', 'Q090', 'Q091', 'Q092', 'Q093', 'Q094', 'Q095', 'Q096', 'Q097', 'Q098', 'Q099', 'Q100', 'Q101', 'Q102', 'Q103', 'Q104', 'Q105', 'Q106', 'Q107', 'Q108', 'Q109', 'Q110', 'Q111', 'Q112', 'Q113', 'Q114', 'Q115', 'Q116', 'Q117', 'Q118', 'Q119', 'Q120']
+conditions: ['naive', 'hybrid', 'multiquery', 'rerank', 'baseline', 'crag']
+generator: groq
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   9%|▊         | 17/199 [00:00<00:01, 133.68it/s]Loading weights:  20%|█▉        | 39/199 [00:00<00:00, 161.35it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 759.49it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 2063.02it/s]
+[601/720] Q003 crag       refused=False total_ms=3790
+[602/720] Q047 crag       refused=False total_ms=2908
+[603/720] Q038 crag       refused=False total_ms=3332
+[604/720] Q079 crag       refused=True total_ms=7814
+[605/720] Q026 crag       refused=False total_ms=3212
+[606/720] Q085 crag       refused=True total_ms=2803
+[607/720] Q072 crag       refused=False total_ms=4105
+[608/720] Q004 crag       refused=False total_ms=2715
+[609/720] Q001 crag       refused=False total_ms=6153
+[610/720] Q046 crag       refused=False total_ms=2958
+[611/720] Q070 crag       refused=False total_ms=3557
+[612/720] Q083 crag       refused=True total_ms=3509
+[613/720] Q089 crag       refused=False total_ms=4460
+[614/720] Q021 crag       refused=False total_ms=11462
+[615/720] Q057 crag       refused=False total_ms=4337
+[616/720] Q093 crag       refused=False total_ms=3699
+[617/720] Q094 crag       refused=False total_ms=4659
+[618/720] Q025 crag       refused=False total_ms=3620
+[619/720] Q090 crag       refused=False total_ms=4638
+[620/720] Q114 crag       refused=True total_ms=5087
+[621/720] Q115 crag       refused=True total_ms=6489
+[622/720] Q056 crag       refused=True total_ms=4687
+[623/720] Q019 crag       refused=False total_ms=4866
+[624/720] Q106 crag       refused=True total_ms=3477
+[625/720] Q029 crag       refused=False total_ms=3016
+[626/720] Q034 crag       refused=False total_ms=3521
+[627/720] Q100 crag       refused=True total_ms=8124
+[628/720] Q120 crag       refused=True total_ms=6377
+[629/720] Q071 crag       refused=False total_ms=3925
+[630/720] Q081 crag       refused=True total_ms=4050
+[631/720] Q028 crag       refused=False total_ms=3330
+[632/720] Q005 crag       refused=False total_ms=3490
+[633/720] Q084 crag       refused=True total_ms=3568
+[634/720] Q060 crag       refused=False total_ms=4649
+[635/720] Q022 crag       refused=False total_ms=3809
+[636/720] Q039 crag       refused=False total_ms=5290
+[637/720] Q099 crag       refused=True total_ms=5337
+[638/720] Q051 crag       refused=False total_ms=10309
+[639/720] Q053 crag       refused=False total_ms=4119
+[640/720] Q052 crag       refused=False total_ms=12002
+[641/720] Q096 crag       refused=False total_ms=3940
+[642/720] Q008 crag       refused=False total_ms=2587
+[643/720] Q077 crag       refused=False total_ms=16477
+[644/720] Q064 crag       refused=False total_ms=5699
+[645/720] Q027 crag       refused=False total_ms=3747
+[646/720] Q074 crag       refused=False total_ms=7661
+[647/720] Q105 crag       refused=True total_ms=7164
+[648/720] Q082 crag       refused=True total_ms=3975
+[649/720] Q011 crag       refused=False total_ms=2800
+[650/720] Q030 crag       refused=False total_ms=3019
+[651/720] Q112 crag       refused=True total_ms=4307
+[652/720] Q118 crag       refused=True total_ms=6738
+[653/720] Q095 crag       refused=False total_ms=3564
+[654/720] Q018 crag       refused=False total_ms=3562
+[655/720] Q040 crag       refused=False total_ms=4890
+[656/720] Q103 crag       refused=True total_ms=6834
+[657/720] Q111 crag       refused=True total_ms=6003
+[658/720] Q110 crag       refused=True total_ms=4963
+[659/720] Q076 crag       refused=False total_ms=7926
+[660/720] Q041 crag       refused=False total_ms=3203
+[661/720] Q117 crag       refused=True total_ms=5391
+[662/720] Q043 crag       refused=False total_ms=3926
+[663/720] Q080 crag       refused=True total_ms=4174
+[664/720] Q006 crag       refused=False total_ms=2652
+[665/720] Q086 crag       refused=False total_ms=4694
+[666/720] Q002 crag       refused=False total_ms=2690
+[667/720] Q069 crag       refused=False total_ms=4399
+[668/720] Q073 crag       refused=False total_ms=8226
+[669/720] Q087 crag       refused=False total_ms=5344
+[670/720] Q102 crag       refused=True total_ms=9700
+[671/720] Q113 crag       refused=True total_ms=7560
+[672/720] Q044 crag       refused=False total_ms=3437
+[673/720] Q092 crag       refused=False total_ms=3449
+[674/720] Q033 crag       refused=False total_ms=3618
+[675/720] Q062 crag       refused=False total_ms=7122
+[676/720] Q058 crag       refused=False total_ms=5613
+[677/720] Q097 crag       refused=True total_ms=4398
+[678/720] Q024 crag       refused=False total_ms=3904
+[679/720] Q116 crag       refused=True total_ms=6139
+[680/720] Q088 crag       refused=False total_ms=4041
+[681/720] Q016 crag       refused=False total_ms=7391
+[682/720] Q049 crag       refused=False total_ms=3465
+[683/720] Q061 crag       refused=False total_ms=8186
+[684/720] Q010 crag       refused=False total_ms=3733
+[685/720] Q063 crag       refused=False total_ms=4306
+[686/720] Q032 crag       refused=False total_ms=4972
+[687/720] Q091 crag       refused=False total_ms=8255
+[688/720] Q017 crag       refused=False total_ms=3653
+[689/720] Q045 crag       refused=False total_ms=3055
+[690/720] Q101 crag       refused=True total_ms=6248
+[691/720] Q068 crag       refused=False total_ms=4846
+[692/720] Q035 crag       refused=False total_ms=3069
+[693/720] Q031 crag       refused=False total_ms=3430
+[694/720] Q059 crag       refused=False total_ms=3285
+[695/720] Q075 crag       refused=False total_ms=7594
+[696/720] Q107 crag       refused=True total_ms=6834
+[697/720] Q119 crag       refused=True total_ms=4963
+[698/720] Q055 crag       refused=False total_ms=3447
+[699/720] Q050 crag       refused=False total_ms=3311
+[700/720] Q007 crag       refused=False total_ms=4732
+[701/720] Q109 crag       refused=True total_ms=5047
+[702/720] Q012 crag       refused=False total_ms=3813
+[703/720] Q104 crag       refused=True total_ms=5645
+[704/720] Q042 crag       refused=False total_ms=3553
+[705/720] Q023 crag       refused=False total_ms=4000
+[706/720] Q020 crag       refused=False total_ms=3473
+[707/720] Q036 crag       refused=False total_ms=3536
+[708/720] Q065 crag       refused=False total_ms=3790
+[709/720] Q048 crag       refused=False total_ms=2979
+[710/720] Q013 crag       refused=False total_ms=2583
+[711/720] Q054 crag       refused=False total_ms=3662
+[712/720] Q108 crag       refused=True total_ms=6123
+[713/720] Q015 crag       refused=False total_ms=3456
+[714/720] Q014 crag       refused=False total_ms=3509
+[715/720] Q067 crag       refused=False total_ms=4342
+[716/720] Q037 crag       refused=False total_ms=2949
+[717/720] Q098 crag       refused=True total_ms=5693
+[718/720] Q066 crag       refused=False total_ms=4965
+[719/720] Q078 crag       refused=False total_ms=6321
+[720/720] Q009 crag       refused=False total_ms=4698
+C:\Users\Akshat\Downloads\Sahithi\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  10%|▉         | 20/202 [00:00<00:00, 190.47it/s]Loading weights:  21%|██        | 42/202 [00:00<00:00, 199.44it/s]Loading weights:  31%|███       | 62/202 [00:00<00:00, 179.46it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 570.84it/s]
+
+saved results to C:\Users\Akshat\Downloads\Sahithi\results\exp1\20261004-021253-eval-120q-groq-20d6c877cfed
+                               correct  answer_correctness  num_precision  num_recall  citation_validity  citation_support  evidence_hit  evidence_recall  refused  faithfulness  grounded_faithfulness  answer_relevancy  \
+condition_label                                                                                                                                                                                                             
+Exp 1 RAG 1 - Naive              0.700               0.632          0.965       0.768                1.0             0.997         0.865            0.859    0.350         0.837                  0.835             0.696   
+Exp 2 RAG 2 - Hybrid             0.750               0.653          0.979       0.752                1.0             0.981         0.958            0.900    0.333         0.902                  0.898             0.712   
+Exp 3 RAG 3 - Multi-Query        0.733               0.680          0.960       0.811                1.0             0.985         0.896            0.896    0.300         0.840                  0.838             0.750   
+Exp 4 RAG 4 - Reranking          0.717               0.634          0.980       0.746                1.0             0.993         0.917            0.885    0.358         0.888                  0.883             0.695   
+Exp 5 Baseline - no retrieval    0.200               0.000            NaN       0.000                NaN               NaN           NaN              NaN    1.000           NaN                  1.000             0.000   
+Exp 6 RAG 5 - Corrective RAG     0.783               0.733          0.957       0.850                1.0             0.985         0.979            0.979    0.267         0.761                  0.761             0.804   
+
+                               context_precision  context_recall  latency_retrieval_ms  latency_expansion_ms  latency_generation_ms  latency_total_ms  tokens_total  
+condition_label                                                                                                                                                      
+Exp 1 RAG 1 - Naive                        0.231           0.859                71.578                 0.000               1023.342          1113.934      2473.742  
+Exp 2 RAG 2 - Hybrid                       0.225           0.900                71.241                 0.000               1034.468          1145.584      2358.167  
+Exp 3 RAG 3 - Multi-Query                  0.240           0.896               271.189               891.570               1062.561          2258.965      3060.158  
+Exp 4 RAG 4 - Reranking                    0.229           0.885                71.431                 0.000               1684.864          3693.355      2482.133  
+Exp 5 Baseline - no retrieval                NaN             NaN                 0.000                 0.000                931.963           936.494       419.525  
+Exp 6 RAG 5 - Corrective RAG               0.750           0.979               100.499               260.277               1295.336          4880.832      7904.025  

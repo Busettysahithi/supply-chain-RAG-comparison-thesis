@@ -1,0 +1,151 @@
+run 20261004-021253-eval-120q-groq-20d6c877cfed
+questions: ['Q001', 'Q002', 'Q003', 'Q004', 'Q005', 'Q006', 'Q007', 'Q008', 'Q009', 'Q010', 'Q011', 'Q012', 'Q013', 'Q014', 'Q015', 'Q016', 'Q017', 'Q018', 'Q019', 'Q020', 'Q021', 'Q022', 'Q023', 'Q024', 'Q025', 'Q026', 'Q027', 'Q028', 'Q029', 'Q030', 'Q031', 'Q032', 'Q033', 'Q034', 'Q035', 'Q036', 'Q037', 'Q038', 'Q039', 'Q040', 'Q041', 'Q042', 'Q043', 'Q044', 'Q045', 'Q046', 'Q047', 'Q048', 'Q049', 'Q050', 'Q051', 'Q052', 'Q053', 'Q054', 'Q055', 'Q056', 'Q057', 'Q058', 'Q059', 'Q060', 'Q061', 'Q062', 'Q063', 'Q064', 'Q065', 'Q066', 'Q067', 'Q068', 'Q069', 'Q070', 'Q071', 'Q072', 'Q073', 'Q074', 'Q075', 'Q076', 'Q077', 'Q078', 'Q079', 'Q080', 'Q081', 'Q082', 'Q083', 'Q084', 'Q085', 'Q086', 'Q087', 'Q088', 'Q089', 'Q090', 'Q091', 'Q092', 'Q093', 'Q094', 'Q095', 'Q096', 'Q097', 'Q098', 'Q099', 'Q100', 'Q101', 'Q102', 'Q103', 'Q104', 'Q105', 'Q106', 'Q107', 'Q108', 'Q109', 'Q110', 'Q111', 'Q112', 'Q113', 'Q114', 'Q115', 'Q116', 'Q117', 'Q118', 'Q119', 'Q120']
+conditions: ['naive', 'hybrid', 'multiquery', 'rerank', 'baseline', 'crag', 'hybrid_rerank']
+generator: groq
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   8%|▊         | 15/199 [00:00<00:01, 133.13it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1042.52it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 2009.99it/s]
+[721/840] Q003 hybrid_rerank refused=False total_ms=2264
+[722/840] Q047 hybrid_rerank refused=False total_ms=2725
+[723/840] Q038 hybrid_rerank refused=False total_ms=2742
+[724/840] Q079 hybrid_rerank refused=False total_ms=3111
+[725/840] Q026 hybrid_rerank refused=False total_ms=2813
+[726/840] Q085 hybrid_rerank refused=True total_ms=2483
+[727/840] Q072 hybrid_rerank refused=False total_ms=3246
+[728/840] Q004 hybrid_rerank refused=False total_ms=2434
+[729/840] Q001 hybrid_rerank refused=False total_ms=2733
+[730/840] Q046 hybrid_rerank refused=False total_ms=2701
+[731/840] Q070 hybrid_rerank refused=False total_ms=3781
+[732/840] Q083 hybrid_rerank refused=True total_ms=2753
+[733/840] Q089 hybrid_rerank refused=False total_ms=3541
+[734/840] Q021 hybrid_rerank refused=False total_ms=4236
+[735/840] Q057 hybrid_rerank refused=False total_ms=2759
+[736/840] Q093 hybrid_rerank refused=True total_ms=3492
+[737/840] Q094 hybrid_rerank refused=True total_ms=3062
+[738/840] Q025 hybrid_rerank refused=False total_ms=4198
+[739/840] Q090 hybrid_rerank refused=True total_ms=2677
+[740/840] Q114 hybrid_rerank refused=True total_ms=2439
+[741/840] Q115 hybrid_rerank refused=True total_ms=2456
+[742/840] Q056 hybrid_rerank refused=False total_ms=2751
+[743/840] Q019 hybrid_rerank refused=False total_ms=3203
+[744/840] Q106 hybrid_rerank refused=False total_ms=3583
+[745/840] Q029 hybrid_rerank refused=False total_ms=3588
+[746/840] Q034 hybrid_rerank refused=False total_ms=3252
+[747/840] Q100 hybrid_rerank refused=True total_ms=3142
+[748/840] Q120 hybrid_rerank refused=True total_ms=2869
+[749/840] Q071 hybrid_rerank refused=False total_ms=2967
+[750/840] Q081 hybrid_rerank refused=True total_ms=2717
+[751/840] Q028 hybrid_rerank refused=False total_ms=3411
+[752/840] Q005 hybrid_rerank refused=False total_ms=2841
+[753/840] Q084 hybrid_rerank refused=True total_ms=2889
+[754/840] Q060 hybrid_rerank refused=False total_ms=4541
+[755/840] Q022 hybrid_rerank refused=False total_ms=3971
+[756/840] Q039 hybrid_rerank refused=False total_ms=2959
+[757/840] Q099 hybrid_rerank refused=True total_ms=2669
+[758/840] Q051 hybrid_rerank refused=False total_ms=2997
+[759/840] Q053 hybrid_rerank refused=False total_ms=3170
+[760/840] Q052 hybrid_rerank refused=False total_ms=2679
+[761/840] Q096 hybrid_rerank refused=False total_ms=3767
+[762/840] Q008 hybrid_rerank refused=False total_ms=3269
+[763/840] Q077 hybrid_rerank refused=True total_ms=3437
+[764/840] Q064 hybrid_rerank refused=False total_ms=3721
+[765/840] Q027 hybrid_rerank refused=False total_ms=3191
+[766/840] Q074 hybrid_rerank refused=True total_ms=3029
+[767/840] Q105 hybrid_rerank refused=True total_ms=3100
+[768/840] Q082 hybrid_rerank refused=False total_ms=2659
+[769/840] Q011 hybrid_rerank refused=False total_ms=2942
+[770/840] Q030 hybrid_rerank refused=False total_ms=3550
+[771/840] Q112 hybrid_rerank refused=True total_ms=2628
+[772/840] Q118 hybrid_rerank refused=True total_ms=3087
+[773/840] Q095 hybrid_rerank refused=False total_ms=2942
+[774/840] Q018 hybrid_rerank refused=False total_ms=3053
+[775/840] Q040 hybrid_rerank refused=False total_ms=3016
+[776/840] Q103 hybrid_rerank refused=True total_ms=2526
+[777/840] Q111 hybrid_rerank refused=True total_ms=3138
+[778/840] Q110 hybrid_rerank refused=True total_ms=2712
+[779/840] Q076 hybrid_rerank refused=False total_ms=2952
+[780/840] Q041 hybrid_rerank refused=False total_ms=3069
+[781/840] Q117 hybrid_rerank refused=True total_ms=2671
+[782/840] Q043 hybrid_rerank refused=False total_ms=3391
+[783/840] Q080 hybrid_rerank refused=False total_ms=4331
+[784/840] Q006 hybrid_rerank refused=False total_ms=2630
+[785/840] Q086 hybrid_rerank refused=True total_ms=3886
+[786/840] Q002 hybrid_rerank refused=False total_ms=3183
+[787/840] Q069 hybrid_rerank refused=False total_ms=4187
+[788/840] Q073 hybrid_rerank refused=False total_ms=2727
+[789/840] Q087 hybrid_rerank refused=False total_ms=4900
+[790/840] Q102 hybrid_rerank refused=True total_ms=2495
+[791/840] Q113 hybrid_rerank refused=True total_ms=5820
+[792/840] Q044 hybrid_rerank refused=False total_ms=3140
+[793/840] Q092 hybrid_rerank refused=False total_ms=3641
+[794/840] Q033 hybrid_rerank refused=False total_ms=3384
+[795/840] Q062 hybrid_rerank refused=False total_ms=3838
+[796/840] Q058 hybrid_rerank refused=False total_ms=2773
+[797/840] Q097 hybrid_rerank refused=False total_ms=2305
+[798/840] Q024 hybrid_rerank refused=False total_ms=2713
+[799/840] Q116 hybrid_rerank refused=True total_ms=3894
+[800/840] Q088 hybrid_rerank refused=True total_ms=2506
+[801/840] Q016 hybrid_rerank refused=True total_ms=3165
+[802/840] Q049 hybrid_rerank refused=False total_ms=2757
+[803/840] Q061 hybrid_rerank refused=False total_ms=4530
+[804/840] Q010 hybrid_rerank refused=False total_ms=3069
+[805/840] Q063 hybrid_rerank refused=False total_ms=3557
+[806/840] Q032 hybrid_rerank refused=False total_ms=2903
+[807/840] Q091 hybrid_rerank refused=True total_ms=3316
+[808/840] Q017 hybrid_rerank refused=False total_ms=3312
+[809/840] Q045 hybrid_rerank refused=False total_ms=5013
+[810/840] Q101 hybrid_rerank refused=True total_ms=3382
+[811/840] Q068 hybrid_rerank refused=False total_ms=6845
+[812/840] Q035 hybrid_rerank refused=False total_ms=3219
+[813/840] Q031 hybrid_rerank refused=False total_ms=3009
+[814/840] Q059 hybrid_rerank refused=False total_ms=2823
+[815/840] Q075 hybrid_rerank refused=False total_ms=3073
+[816/840] Q107 hybrid_rerank refused=True total_ms=2575
+[817/840] Q119 hybrid_rerank refused=True total_ms=2688
+[818/840] Q055 hybrid_rerank refused=False total_ms=3281
+[819/840] Q050 hybrid_rerank refused=False total_ms=3567
+[820/840] Q007 hybrid_rerank refused=False total_ms=2688
+[821/840] Q109 hybrid_rerank refused=True total_ms=3233
+[822/840] Q012 hybrid_rerank refused=False total_ms=3030
+[823/840] Q104 hybrid_rerank refused=True total_ms=2396
+[824/840] Q042 hybrid_rerank refused=False total_ms=3173
+[825/840] Q023 hybrid_rerank refused=False total_ms=5857
+[826/840] Q020 hybrid_rerank refused=False total_ms=3579
+[827/840] Q036 hybrid_rerank refused=False total_ms=3346
+[828/840] Q065 hybrid_rerank refused=False total_ms=3764
+[829/840] Q048 hybrid_rerank refused=False total_ms=2860
+[830/840] Q013 hybrid_rerank refused=False total_ms=2754
+[831/840] Q054 hybrid_rerank refused=False total_ms=2734
+[832/840] Q108 hybrid_rerank refused=True total_ms=2549
+[833/840] Q015 hybrid_rerank refused=False total_ms=2784
+[834/840] Q014 hybrid_rerank refused=False total_ms=4390
+[835/840] Q067 hybrid_rerank refused=False total_ms=5169
+[836/840] Q037 hybrid_rerank refused=False total_ms=3059
+[837/840] Q098 hybrid_rerank refused=True total_ms=2506
+[838/840] Q066 hybrid_rerank refused=False total_ms=3876
+[839/840] Q078 hybrid_rerank refused=True total_ms=2816
+[840/840] Q009 hybrid_rerank refused=False total_ms=3213
+C:\Users\Akshat\Downloads\Sahithi\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:   4%|▍         | 9/202 [00:00<00:02, 76.10it/s]Loading weights:  10%|█         | 21/202 [00:00<00:01, 92.51it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 758.97it/s]
+
+saved results to C:\Users\Akshat\Downloads\Sahithi\results\exp1\20261004-021253-eval-120q-groq-20d6c877cfed
+                                  correct  answer_correctness  num_precision  num_recall  citation_validity  citation_support  evidence_hit  evidence_recall  refused  faithfulness  grounded_faithfulness  \
+condition_label                                                                                                                                                                                              
+Exp 1 RAG 1 - Naive                 0.700               0.632          0.965       0.768                1.0             0.997         0.865            0.859    0.350         0.879                  0.872   
+Exp 2 RAG 2 - Hybrid                0.750               0.653          0.979       0.752                1.0             0.981         0.958            0.900    0.333         0.920                  0.912   
+Exp 3 RAG 3 - Multi-Query           0.733               0.680          0.960       0.811                1.0             0.985         0.896            0.896    0.300         0.864                  0.860   
+Exp 4 RAG 4 - Reranking             0.717               0.634          0.980       0.746                1.0             0.993         0.917            0.885    0.358         0.910                  0.906   
+Exp 5 Baseline - no retrieval       0.200               0.000            NaN       0.000                NaN               NaN           NaN              NaN    1.000           NaN                  1.000   
+Exp 6 RAG 5 - Corrective RAG        0.783               0.733          0.957       0.850                1.0             0.985         0.979            0.979    0.267         0.808                  0.798   
+Exp 7 RAG 6 - Hybrid + Reranking    0.733               0.685          0.974       0.799                1.0             0.980         0.969            0.933    0.300         0.859                  0.855   
+
+                                  answer_relevancy  context_precision  context_recall  latency_retrieval_ms  latency_expansion_ms  latency_generation_ms  latency_total_ms  tokens_total  
+condition_label                                                                                                                                                                           
+Exp 1 RAG 1 - Naive                          0.696              0.231           0.859                71.578                 0.000               1023.342          1113.934      2473.742  
+Exp 2 RAG 2 - Hybrid                         0.712              0.225           0.900                71.241                 0.000               1034.468          1145.584      2358.167  
+Exp 3 RAG 3 - Multi-Query                    0.750              0.240           0.896               271.189               891.570               1062.561          2258.965      3060.158  
+Exp 4 RAG 4 - Reranking                      0.695              0.229           0.885                71.431                 0.000               1684.864          3693.355      2482.133  
+Exp 5 Baseline - no retrieval                0.000                NaN             NaN                 0.000                 0.000                931.963           936.494       419.525  
+Exp 6 RAG 5 - Corrective RAG                 0.804              0.750           0.979               100.499               260.277               1295.336          4880.832      7904.025  
+Exp 7 RAG 6 - Hybrid + Reranking             0.748              0.238           0.933                79.541                 0.000               1295.152          3240.899      2420.175  
