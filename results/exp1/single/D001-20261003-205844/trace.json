@@ -1,0 +1,777 @@
+{
+  "qid": "D001",
+  "split": "dev",
+  "created_utc": "2026-10-03T15:28:44+00:00",
+  "config_hash": "d619ff2ec019",
+  "preflight": {
+    "kb_sha256": "591e77269578b4420797a8b29b8d002c9c8ae9b8950d4e1ce6e6618f3828c21e",
+    "golden_sha256": "4119f85d357ecd0fdbc7d6608ee1e177b167af86dac8bd4bbc71195fabec4760",
+    "checks": {
+      "kb_matches_manifest": true,
+      "golden_built_on_this_kb": true,
+      "index_built_on_this_kb": true,
+      "golden_matches_manifest": true,
+      "config_frozen_by_pilot": true
+    }
+  },
+  "ragas_status": {
+    "ragas": true,
+    "judge_model": "gemini-3.5-flash",
+    "rows_judged": {
+      "retrieved": 4,
+      "refused": 0,
+      "baseline": 1,
+      "grounded": 4
+    },
+    "failed_cells": {
+      "retrieved": {
+        "faithfulness": 0,
+        "answer_relevancy": 0,
+        "context_precision": 0,
+        "context_recall": 0
+      },
+      "refused": {
+        "answer_relevancy": 0,
+        "context_precision": 0,
+        "context_recall": 0
+      },
+      "baseline": {
+        "answer_relevancy": 0
+      },
+      "grounded": {
+        "faithfulness": 0
+      }
+    },
+    "gemini_keys_exhausted": "10/12",
+    "complete": true
+  },
+  "golden": {
+    "qid": "D001",
+    "split": "dev",
+    "type": "direct_factual",
+    "subtype": "financial",
+    "question": "What are the net sales and profit for order 34758?",
+    "reference_answer": "For order 34758, the order net sales for all items is 589.26 and the order profit for all items is 20.80.",
+    "reference_claims": [
+      "For order 34758, the order net sales for all items is 589.26.",
+      "For order 34758, the order profit for all items is 20.80."
+    ],
+    "reference_numbers": [
+      34758.0,
+      589.26,
+      20.8
+    ],
+    "evidence_doc_ids": [
+      "ORD-34758"
+    ],
+    "answerable": true,
+    "unanswerable_kind": null,
+    "facts": {
+      "context": [
+        [
+          "order ID",
+          "34758"
+        ]
+      ],
+      "answer": [
+        [
+          "order net sales (all items)",
+          "589.26"
+        ],
+        [
+          "order profit (all items)",
+          "20.80"
+        ]
+      ]
+    },
+    "pandas_query": "orders[orders.order_id == 34758] -> financial",
+    "author_model": "gemini-3.5-flash",
+    "attempts": 1,
+    "fact_sheet_hash": "501d4f92345d8cc4"
+  },
+  "responses": [
+    {
+      "pipeline": "naive",
+      "question": "What are the net sales and profit for order 34758?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-34758",
+          "text": "[ORD-34758] Order-level record: order 34758. Order 34758 was placed on 22 May 2016 by a Corporate segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 24.60; 3 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 5% discount of 7.50, net sales 142.50 and profit -14.25; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 1% discount of 1.20, net sales 118.78 and profit 10.45. Order totals: gross sales 669.96, discounts 80.70, net sales 589.26 and profit 20.80. The order was shipped on 26 May 2016 by Standard Class to Dallas, Texas, United States (US Center region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": 0.840719,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-38238",
+          "text": "[ORD-38238] Order-level record: order 38238. Order 38238 was placed on 12 July 2016 by a Corporate segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 20% discount of 80.00, net sales 319.98 and profit -495.98; 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit 83.52; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 16% discount of 15.99, net sales 83.97 and profit 6.55. Order totals: gross sales 699.94, discounts 121.99, net sales 577.95 and profit -405.91. The order was shipped on 16 July 2016 by Second Class to New York City, Nueva York, United States (East of USA region, USCA market). Scheduled shipping time was 2 days and actual shipping time was 4 days, 2 days later than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.838567,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-33962",
+          "text": "[ORD-33962] Order-level record: order 33962. Order 33962 was placed on 10 May 2016 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 3 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 1% discount of 3.00, net sales 296.98 and profit -207.89; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 16% discount of 64.00, net sales 335.98 and profit 121.96; 2 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 3% discount of 6.00, net sales 193.98 and profit 24.25. Order totals: gross sales 899.94, discounts 73.00, net sales 826.94 and profit -61.68. The order was shipped on 13 May 2016 by Standard Class to Memphis, Tennessee, United States (South of USA region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.835096,
+          "rank": 3
+        },
+        {
+          "doc_id": "ORD-29455",
+          "text": "[ORD-29455] Order-level record: order 29455. Order 29455 was placed on 5 March 2016 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 5 items: 1 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 5% discount of 5.00, net sales 94.99 and profit 10.73; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 6% discount of 22.00, net sales 377.96 and profit 188.98; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 12% discount of 29.99, net sales 219.91 and profit 105.56; 4 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 3% discount of 6.00, net sales 193.92 and profit 21.91; 2 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 2% discount of 1.60, net sales 78.38 and profit 4.94. Order totals: gross sales 1,029.75, discounts 64.59, net sales 965.16 and profit 332.12. The order was shipped on 7 March 2016 by First Class to Manila, Capital Nacional, Philippines (Southeast Asia region, Pacific Asia market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 0.832949,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-5843",
+          "text": "[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.832339,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-34758",
+        "ORD-38238",
+        "ORD-33962",
+        "ORD-29455",
+        "ORD-5843"
+      ],
+      "answer": "Order 34758 had net sales of 589.26 and a profit of 20.80 [ORD-34758].",
+      "refused": false,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 183.47,
+        "expansion": 0.0,
+        "rerank": 0.0,
+        "generation": 881.0,
+        "total": 1064.47
+      },
+      "tokens": {
+        "answer_prompt": 2018,
+        "answer_completion": 93,
+        "answer_reasoning": 57,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-34758] Order-level record: order 34758. Order 34758 was placed on 22 May 2016 by a Corporate segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 24.60; 3 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 5% discount of 7.50, net sales 142.50 and profit -14.25; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 1% discount of 1.20, net sales 118.78 and profit 10.45. Order totals: gross sales 669.96, discounts 80.70, net sales 589.26 and profit 20.80. The order was shipped on 26 May 2016 by Standard Class to Dallas, Texas, United States (US Center region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\n[ORD-38238] Order-level record: order 38238. Order 38238 was placed on 12 July 2016 by a Corporate segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 20% discount of 80.00, net sales 319.98 and profit -495.98; 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit 83.52; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 16% discount of 15.99, net sales 83.97 and profit 6.55. Order totals: gross sales 699.94, discounts 121.99, net sales 577.95 and profit -405.91. The order was shipped on 16 July 2016 by Second Class to New York City, Nueva York, United States (East of USA region, USCA market). Scheduled shipping time was 2 days and actual shipping time was 4 days, 2 days later than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[ORD-33962] Order-level record: order 33962. Order 33962 was placed on 10 May 2016 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 3 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 1% discount of 3.00, net sales 296.98 and profit -207.89; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 16% discount of 64.00, net sales 335.98 and profit 121.96; 2 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 3% discount of 6.00, net sales 193.98 and profit 24.25. Order totals: gross sales 899.94, discounts 73.00, net sales 826.94 and profit -61.68. The order was shipped on 13 May 2016 by Standard Class to Memphis, Tennessee, United States (South of USA region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[ORD-29455] Order-level record: order 29455. Order 29455 was placed on 5 March 2016 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 5 items: 1 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 5% discount of 5.00, net sales 94.99 and profit 10.73; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 6% discount of 22.00, net sales 377.96 and profit 188.98; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 12% discount of 29.99, net sales 219.91 and profit 105.56; 4 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 3% discount of 6.00, net sales 193.92 and profit 21.91; 2 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 2% discount of 1.60, net sales 78.38 and profit 4.94. Order totals: gross sales 1,029.75, discounts 64.59, net sales 965.16 and profit 332.12. The order was shipped on 7 March 2016 by First Class to Manila, Capital Nacional, Philippines (Southeast Asia region, Pacific Asia market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\nQuestion: What are the net sales and profit for order 34758?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 2018,
+            "completion": 93,
+            "reasoning": 57
+          },
+          "latency_ms": 881.0,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_8655ddce88",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {},
+      "model": "openai/gpt-oss-120b",
+      "qid": "D001",
+      "type": "direct_factual",
+      "answerable": true,
+      "wall_ms": 190.8
+    },
+    {
+      "pipeline": "hybrid",
+      "question": "What are the net sales and profit for order 34758?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-34758",
+          "text": "[ORD-34758] Order-level record: order 34758. Order 34758 was placed on 22 May 2016 by a Corporate segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 24.60; 3 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 5% discount of 7.50, net sales 142.50 and profit -14.25; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 1% discount of 1.20, net sales 118.78 and profit 10.45. Order totals: gross sales 669.96, discounts 80.70, net sales 589.26 and profit 20.80. The order was shipped on 26 May 2016 by Standard Class to Dallas, Texas, United States (US Center region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": 0.032787,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-61872",
+          "text": "[ORD-61872] Order-level record: order 61872. Order 61872 was placed on 22 June 2017 by a Corporate segment customer and paid by TRANSFER. Order status: CANCELED. It contained 5 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 25% discount of 100.00, net sales 299.99 and profit 78.00; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 3% discount of 12.00, net sales 387.96 and profit 131.13; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 3% discount of 7.50, net sales 242.40 and profit 94.54; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 6% discount of 11.00, net sales 188.99 and profit 69.93; 2 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 25% discount of 20.00, net sales 59.99 and profit 5.28. Order totals: gross sales 1,329.81, discounts 150.50, net sales 1,179.33 and profit 378.88. The order was shipped on 25 June 2017 by Standard Class to Viena, Viena, Austria (Western Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.029851,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-5843",
+          "text": "[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.029274,
+          "rank": 3
+        },
+        {
+          "doc_id": "ORD-29455",
+          "text": "[ORD-29455] Order-level record: order 29455. Order 29455 was placed on 5 March 2016 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 5 items: 1 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 5% discount of 5.00, net sales 94.99 and profit 10.73; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 6% discount of 22.00, net sales 377.96 and profit 188.98; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 12% discount of 29.99, net sales 219.91 and profit 105.56; 4 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 3% discount of 6.00, net sales 193.92 and profit 21.91; 2 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 2% discount of 1.60, net sales 78.38 and profit 4.94. Order totals: gross sales 1,029.75, discounts 64.59, net sales 965.16 and profit 332.12. The order was shipped on 7 March 2016 by First Class to Manila, Capital Nacional, Philippines (Southeast Asia region, Pacific Asia market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 0.028783,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-35580",
+          "text": "[ORD-35580] Order-level record: order 35580. Order 35580 was placed on 3 June 2016 by a Consumer segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 5 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 6% discount of 16.50, net sales 283.48 and profit 14.17; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 4% discount of 16.00, net sales 383.98 and profit 103.67; 1 x Glove It Imperial Golf Towel (Trade-In category, Outdoors department) at a unit price of 15.99 with a 3% discount of 0.48, net sales 15.51 and profit 7.44; 1 x Nike Men's CJ Elite 2 TD Football Cleat (Men's Footwear category, Apparel department) at a unit price of 129.99 with a 17% discount of 22.10, net sales 107.89 and profit 51.79; 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 5% discount of 10.00, net sales 190.00 and profit 1.90. Order totals: gross sales 1,045.94, discounts 65.08, net sales 980.86 and profit 178.97. The order was shipped on 5 June 2016 by First Class to Indianapolis, Indiana, United States (US Center region, USCA market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 0.028577,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-34758",
+        "ORD-61872",
+        "ORD-5843",
+        "ORD-29455",
+        "ORD-35580"
+      ],
+      "answer": "Order 34758 recorded net sales of 589.26 and a profit of 20.80 [ORD-34758].",
+      "refused": false,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 225.56,
+        "expansion": 0.0,
+        "rerank": 0.0,
+        "generation": 697.4,
+        "total": 922.96
+      },
+      "tokens": {
+        "answer_prompt": 2236,
+        "answer_completion": 96,
+        "answer_reasoning": 60,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-34758] Order-level record: order 34758. Order 34758 was placed on 22 May 2016 by a Corporate segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 24.60; 3 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 5% discount of 7.50, net sales 142.50 and profit -14.25; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 1% discount of 1.20, net sales 118.78 and profit 10.45. Order totals: gross sales 669.96, discounts 80.70, net sales 589.26 and profit 20.80. The order was shipped on 26 May 2016 by Standard Class to Dallas, Texas, United States (US Center region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\n[ORD-61872] Order-level record: order 61872. Order 61872 was placed on 22 June 2017 by a Corporate segment customer and paid by TRANSFER. Order status: CANCELED. It contained 5 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 25% discount of 100.00, net sales 299.99 and profit 78.00; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 3% discount of 12.00, net sales 387.96 and profit 131.13; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 3% discount of 7.50, net sales 242.40 and profit 94.54; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 6% discount of 11.00, net sales 188.99 and profit 69.93; 2 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 25% discount of 20.00, net sales 59.99 and profit 5.28. Order totals: gross sales 1,329.81, discounts 150.50, net sales 1,179.33 and profit 378.88. The order was shipped on 25 June 2017 by Standard Class to Viena, Viena, Austria (Western Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[ORD-29455] Order-level record: order 29455. Order 29455 was placed on 5 March 2016 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 5 items: 1 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 5% discount of 5.00, net sales 94.99 and profit 10.73; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 6% discount of 22.00, net sales 377.96 and profit 188.98; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 12% discount of 29.99, net sales 219.91 and profit 105.56; 4 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 3% discount of 6.00, net sales 193.92 and profit 21.91; 2 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 2% discount of 1.60, net sales 78.38 and profit 4.94. Order totals: gross sales 1,029.75, discounts 64.59, net sales 965.16 and profit 332.12. The order was shipped on 7 March 2016 by First Class to Manila, Capital Nacional, Philippines (Southeast Asia region, Pacific Asia market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-35580] Order-level record: order 35580. Order 35580 was placed on 3 June 2016 by a Consumer segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 5 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 6% discount of 16.50, net sales 283.48 and profit 14.17; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 4% discount of 16.00, net sales 383.98 and profit 103.67; 1 x Glove It Imperial Golf Towel (Trade-In category, Outdoors department) at a unit price of 15.99 with a 3% discount of 0.48, net sales 15.51 and profit 7.44; 1 x Nike Men's CJ Elite 2 TD Football Cleat (Men's Footwear category, Apparel department) at a unit price of 129.99 with a 17% discount of 22.10, net sales 107.89 and profit 51.79; 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 5% discount of 10.00, net sales 190.00 and profit 1.90. Order totals: gross sales 1,045.94, discounts 65.08, net sales 980.86 and profit 178.97. The order was shipped on 5 June 2016 by First Class to Indianapolis, Indiana, United States (US Center region, USCA market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\nQuestion: What are the net sales and profit for order 34758?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 2236,
+            "completion": 96,
+            "reasoning": 60
+          },
+          "latency_ms": 697.4,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_df9620fe21",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "dense_top": [
+          "ORD-34758",
+          "ORD-38238",
+          "ORD-33962",
+          "ORD-29455",
+          "ORD-5843"
+        ],
+        "bm25_top": [
+          "ORD-34758",
+          "ORD-7441",
+          "ORD-39584",
+          "ORD-13052",
+          "ORD-7329"
+        ]
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D001",
+      "type": "direct_factual",
+      "answerable": true,
+      "wall_ms": 231.6
+    },
+    {
+      "pipeline": "multiquery",
+      "question": "What are the net sales and profit for order 34758?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-34758",
+          "text": "[ORD-34758] Order-level record: order 34758. Order 34758 was placed on 22 May 2016 by a Corporate segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 24.60; 3 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 5% discount of 7.50, net sales 142.50 and profit -14.25; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 1% discount of 1.20, net sales 118.78 and profit 10.45. Order totals: gross sales 669.96, discounts 80.70, net sales 589.26 and profit 20.80. The order was shipped on 26 May 2016 by Standard Class to Dallas, Texas, United States (US Center region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": 0.849834,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-33962",
+          "text": "[ORD-33962] Order-level record: order 33962. Order 33962 was placed on 10 May 2016 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 3 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 1% discount of 3.00, net sales 296.98 and profit -207.89; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 16% discount of 64.00, net sales 335.98 and profit 121.96; 2 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 3% discount of 6.00, net sales 193.98 and profit 24.25. Order totals: gross sales 899.94, discounts 73.00, net sales 826.94 and profit -61.68. The order was shipped on 13 May 2016 by Standard Class to Memphis, Tennessee, United States (South of USA region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.8413,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-38238",
+          "text": "[ORD-38238] Order-level record: order 38238. Order 38238 was placed on 12 July 2016 by a Corporate segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 20% discount of 80.00, net sales 319.98 and profit -495.98; 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit 83.52; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 16% discount of 15.99, net sales 83.97 and profit 6.55. Order totals: gross sales 699.94, discounts 121.99, net sales 577.95 and profit -405.91. The order was shipped on 16 July 2016 by Second Class to New York City, Nueva York, United States (East of USA region, USCA market). Scheduled shipping time was 2 days and actual shipping time was 4 days, 2 days later than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.838904,
+          "rank": 3
+        },
+        {
+          "doc_id": "ORD-34422",
+          "text": "[ORD-34422] Order-level record: order 34422. Order 34422 was placed on 17 May 2016 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 3 items: 1 x Nike Men's CJ Elite 2 TD Football Cleat (Men's Footwear category, Apparel department) at a unit price of 129.99 with a 6% discount of 7.15, net sales 122.84 and profit 33.17; 2 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 1% discount of 1.00, net sales 99.00 and profit 45.54; 5 x Nike Women's Tempo Shorts (Cardio Equipment category, Footwear department) at a unit price of 30.00 with a 5% discount of 7.50, net sales 142.50 and profit 4.28. Order totals: gross sales 379.99, discounts 15.65, net sales 364.34 and profit 82.99. The order was shipped on 20 May 2016 by Standard Class to Lakeland, Florida, United States (South of USA region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.834626,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-51711",
+          "text": "[ORD-51711] Order-level record: order 51711. Order 51711 was placed on 24 January 2017 by a Corporate segment customer and paid by DEBIT. Order status: COMPLETE. It contained 2 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 2% discount of 6.00, net sales 293.98 and profit 85.25; 5 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 25% discount of 124.99, net sales 374.96 and profit 93.74. Order totals: gross sales 799.93, discounts 130.99, net sales 668.94 and profit 178.99. The order was shipped on 26 January 2017 by Standard Class to Fort-de-France, Martinica, Martinique (Caribbean region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 2 days, 2 days earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.8335,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-34758",
+        "ORD-33962",
+        "ORD-38238",
+        "ORD-34422",
+        "ORD-51711"
+      ],
+      "answer": "Order 34758 recorded net sales of 589.26 and a profit of 20.80【ORD-34758】.",
+      "refused": false,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 672.36,
+        "expansion": 990.2,
+        "rerank": 0.0,
+        "generation": 740.3,
+        "total": 2402.86
+      },
+      "tokens": {
+        "answer_prompt": 1785,
+        "answer_completion": 92,
+        "answer_reasoning": 56,
+        "rewrite_prompt": 184,
+        "rewrite_completion": 187,
+        "rewrite_reasoning": 141
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-34758] Order-level record: order 34758. Order 34758 was placed on 22 May 2016 by a Corporate segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 24.60; 3 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 5% discount of 7.50, net sales 142.50 and profit -14.25; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 1% discount of 1.20, net sales 118.78 and profit 10.45. Order totals: gross sales 669.96, discounts 80.70, net sales 589.26 and profit 20.80. The order was shipped on 26 May 2016 by Standard Class to Dallas, Texas, United States (US Center region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\n[ORD-33962] Order-level record: order 33962. Order 33962 was placed on 10 May 2016 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 3 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 1% discount of 3.00, net sales 296.98 and profit -207.89; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 16% discount of 64.00, net sales 335.98 and profit 121.96; 2 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 3% discount of 6.00, net sales 193.98 and profit 24.25. Order totals: gross sales 899.94, discounts 73.00, net sales 826.94 and profit -61.68. The order was shipped on 13 May 2016 by Standard Class to Memphis, Tennessee, United States (South of USA region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[ORD-38238] Order-level record: order 38238. Order 38238 was placed on 12 July 2016 by a Corporate segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 20% discount of 80.00, net sales 319.98 and profit -495.98; 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit 83.52; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 16% discount of 15.99, net sales 83.97 and profit 6.55. Order totals: gross sales 699.94, discounts 121.99, net sales 577.95 and profit -405.91. The order was shipped on 16 July 2016 by Second Class to New York City, Nueva York, United States (East of USA region, USCA market). Scheduled shipping time was 2 days and actual shipping time was 4 days, 2 days later than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[ORD-34422] Order-level record: order 34422. Order 34422 was placed on 17 May 2016 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 3 items: 1 x Nike Men's CJ Elite 2 TD Football Cleat (Men's Footwear category, Apparel department) at a unit price of 129.99 with a 6% discount of 7.15, net sales 122.84 and profit 33.17; 2 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 1% discount of 1.00, net sales 99.00 and profit 45.54; 5 x Nike Women's Tempo Shorts (Cardio Equipment category, Footwear department) at a unit price of 30.00 with a 5% discount of 7.50, net sales 142.50 and profit 4.28. Order totals: gross sales 379.99, discounts 15.65, net sales 364.34 and profit 82.99. The order was shipped on 20 May 2016 by Standard Class to Lakeland, Florida, United States (South of USA region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[ORD-51711] Order-level record: order 51711. Order 51711 was placed on 24 January 2017 by a Corporate segment customer and paid by DEBIT. Order status: COMPLETE. It contained 2 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 2% discount of 6.00, net sales 293.98 and profit 85.25; 5 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 25% discount of 124.99, net sales 374.96 and profit 93.74. Order totals: gross sales 799.93, discounts 130.99, net sales 668.94 and profit 178.99. The order was shipped on 26 January 2017 by Standard Class to Fort-de-France, Martinica, Martinique (Caribbean region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 2 days, 2 days earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\nQuestion: What are the net sales and profit for order 34758?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "query_rewrite",
+          "usage": {
+            "prompt": 184,
+            "completion": 187,
+            "reasoning": 141
+          },
+          "latency_ms": 990.2,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_1d982b31b2",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 1785,
+            "completion": 92,
+            "reasoning": 56
+          },
+          "latency_ms": 740.3,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_e5b4e54fbb",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "rewrites": [
+          "Net sales and profit details for order 34758",
+          "Retrieve the net sales amount and profit for order 34758",
+          "What is the total sales and profit for order ID 34758"
+        ],
+        "n_rewrites": 3
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D001",
+      "type": "direct_factual",
+      "answerable": true,
+      "wall_ms": 678.9
+    },
+    {
+      "pipeline": "rerank",
+      "question": "What are the net sales and profit for order 34758?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-34758",
+          "text": "[ORD-34758] Order-level record: order 34758. Order 34758 was placed on 22 May 2016 by a Corporate segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 24.60; 3 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 5% discount of 7.50, net sales 142.50 and profit -14.25; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 1% discount of 1.20, net sales 118.78 and profit 10.45. Order totals: gross sales 669.96, discounts 80.70, net sales 589.26 and profit 20.80. The order was shipped on 26 May 2016 by Standard Class to Dallas, Texas, United States (US Center region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": 6.554313,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-36609",
+          "text": "[ORD-36609] Order-level record: order 36609. Order 36609 was placed on 18 June 2016 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 5 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 13% discount of 52.00, net sales 347.98 and profit 60.90; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 15% discount of 7.50, net sales 42.50 and profit -74.38; 2 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 1% discount of 2.00, net sales 197.98 and profit -494.95; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 25% discount of 99.99, net sales 299.97 and profit 62.99; 1 x Titleist Pro V1x High Numbers Golf Balls (Electronics category, Outdoors department) at a unit price of 47.99 with a 25% discount of 12.00, net sales 35.99 and profit 10.80. Order totals: gross sales 1,097.91, discounts 173.49, net sales 924.42 and profit -434.64. The order was shipped on 23 June 2016 by Standard Class to Greenville, Carolina del Norte, United States (South of USA region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 5 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 2.550036,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-4910",
+          "text": "[ORD-4910] Order-level record: order 4910. Order 4910 was placed on 13 March 2015 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 5% discount of 15.00, net sales 284.98 and profit 71.25; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 13% discount of 52.00, net sales 347.98 and profit 20.88; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 1% discount of 0.50, net sales 49.50 and profit 23.76; 4 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 20% discount of 39.98, net sales 159.94 and profit 8.00. Order totals: gross sales 949.88, discounts 107.48, net sales 842.40 and profit 123.89. The order was shipped on 19 March 2015 by Second Class to Madero, Tamaulipas, Mexico (Central America region, LATAM market). Scheduled shipping time was 2 days and actual shipping time was 6 days, 4 days later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 1.405508,
+          "rank": 3
+        },
+        {
+          "doc_id": "ORD-42859",
+          "text": "[ORD-42859] Order-level record: order 42859. Order 42859 was placed on 17 September 2016 by a Corporate segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 2 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 20% discount of 20.00, net sales 80.00 and profit -140.00; 2 x Nike Women's Legend V-Neck T-Shirt (Hockey category, Fitness department) at a unit price of 25.00 with a 5% discount of 2.50, net sales 47.50 and profit 5.94; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 17% discount of 34.00, net sales 165.99 and profit 16.60. Order totals: gross sales 349.99, discounts 56.50, net sales 293.49 and profit -117.46. The order was shipped on 22 September 2016 by Standard Class to Lagos, Lagos, Nigeria (West Africa region, Africa market). Scheduled shipping time was 4 days and actual shipping time was 5 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 1.337196,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-38238",
+          "text": "[ORD-38238] Order-level record: order 38238. Order 38238 was placed on 12 July 2016 by a Corporate segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 20% discount of 80.00, net sales 319.98 and profit -495.98; 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit 83.52; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 16% discount of 15.99, net sales 83.97 and profit 6.55. Order totals: gross sales 699.94, discounts 121.99, net sales 577.95 and profit -405.91. The order was shipped on 16 July 2016 by Second Class to New York City, Nueva York, United States (East of USA region, USCA market). Scheduled shipping time was 2 days and actual shipping time was 4 days, 2 days later than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.929443,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-34758",
+        "ORD-36609",
+        "ORD-4910",
+        "ORD-42859",
+        "ORD-38238"
+      ],
+      "answer": "Order 34758 recorded net sales of 589.26 and a profit of 20.80【ORD-34758】.",
+      "refused": false,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 164.93,
+        "expansion": 0.0,
+        "rerank": 4927.84,
+        "generation": 881.6,
+        "total": 5974.37
+      },
+      "tokens": {
+        "answer_prompt": 2003,
+        "answer_completion": 95,
+        "answer_reasoning": 59,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-34758] Order-level record: order 34758. Order 34758 was placed on 22 May 2016 by a Corporate segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 24.60; 3 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 5% discount of 7.50, net sales 142.50 and profit -14.25; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 1% discount of 1.20, net sales 118.78 and profit 10.45. Order totals: gross sales 669.96, discounts 80.70, net sales 589.26 and profit 20.80. The order was shipped on 26 May 2016 by Standard Class to Dallas, Texas, United States (US Center region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\n[ORD-36609] Order-level record: order 36609. Order 36609 was placed on 18 June 2016 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 5 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 13% discount of 52.00, net sales 347.98 and profit 60.90; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 15% discount of 7.50, net sales 42.50 and profit -74.38; 2 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 1% discount of 2.00, net sales 197.98 and profit -494.95; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 25% discount of 99.99, net sales 299.97 and profit 62.99; 1 x Titleist Pro V1x High Numbers Golf Balls (Electronics category, Outdoors department) at a unit price of 47.99 with a 25% discount of 12.00, net sales 35.99 and profit 10.80. Order totals: gross sales 1,097.91, discounts 173.49, net sales 924.42 and profit -434.64. The order was shipped on 23 June 2016 by Standard Class to Greenville, Carolina del Norte, United States (South of USA region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 5 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-4910] Order-level record: order 4910. Order 4910 was placed on 13 March 2015 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 5% discount of 15.00, net sales 284.98 and profit 71.25; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 13% discount of 52.00, net sales 347.98 and profit 20.88; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 1% discount of 0.50, net sales 49.50 and profit 23.76; 4 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 20% discount of 39.98, net sales 159.94 and profit 8.00. Order totals: gross sales 949.88, discounts 107.48, net sales 842.40 and profit 123.89. The order was shipped on 19 March 2015 by Second Class to Madero, Tamaulipas, Mexico (Central America region, LATAM market). Scheduled shipping time was 2 days and actual shipping time was 6 days, 4 days later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-42859] Order-level record: order 42859. Order 42859 was placed on 17 September 2016 by a Corporate segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 2 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 20% discount of 20.00, net sales 80.00 and profit -140.00; 2 x Nike Women's Legend V-Neck T-Shirt (Hockey category, Fitness department) at a unit price of 25.00 with a 5% discount of 2.50, net sales 47.50 and profit 5.94; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 17% discount of 34.00, net sales 165.99 and profit 16.60. Order totals: gross sales 349.99, discounts 56.50, net sales 293.49 and profit -117.46. The order was shipped on 22 September 2016 by Standard Class to Lagos, Lagos, Nigeria (West Africa region, Africa market). Scheduled shipping time was 4 days and actual shipping time was 5 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-38238] Order-level record: order 38238. Order 38238 was placed on 12 July 2016 by a Corporate segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 20% discount of 80.00, net sales 319.98 and profit -495.98; 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit 83.52; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 16% discount of 15.99, net sales 83.97 and profit 6.55. Order totals: gross sales 699.94, discounts 121.99, net sales 577.95 and profit -405.91. The order was shipped on 16 July 2016 by Second Class to New York City, Nueva York, United States (East of USA region, USCA market). Scheduled shipping time was 2 days and actual shipping time was 4 days, 2 days later than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\nQuestion: What are the net sales and profit for order 34758?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 2003,
+            "completion": 95,
+            "reasoning": 59
+          },
+          "latency_ms": 881.6,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_a655021f7d",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "first_stage_top": [
+          "ORD-34758",
+          "ORD-38238",
+          "ORD-33962",
+          "ORD-29455",
+          "ORD-5843"
+        ]
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D001",
+      "type": "direct_factual",
+      "answerable": true,
+      "wall_ms": 5116.4
+    },
+    {
+      "pipeline": "baseline",
+      "question": "What are the net sales and profit for order 34758?",
+      "retrieved": [],
+      "retrieved_ids": [],
+      "answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+      "refused": true,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 0.0,
+        "expansion": 0.0,
+        "rerank": 0.0,
+        "generation": 626.7,
+        "total": 626.7
+      },
+      "tokens": {
+        "answer_prompt": 280,
+        "answer_completion": 64,
+        "answer_reasoning": 38,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\nNo documents were retrieved.\n\nQuestion: What are the net sales and profit for order 34758?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 280,
+            "completion": 64,
+            "reasoning": 38
+          },
+          "latency_ms": 626.7,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_87b3c396db",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {},
+      "model": "openai/gpt-oss-120b",
+      "qid": "D001",
+      "type": "direct_factual",
+      "answerable": true,
+      "wall_ms": 1.8
+    }
+  ],
+  "scores": [
+    {
+      "qid": "D001",
+      "pipeline": "naive",
+      "type": "direct_factual",
+      "answerable": true,
+      "refused": false,
+      "semantic_sim": 0.9515273571,
+      "answer_correctness": 0.718187921,
+      "num_precision": 1.0,
+      "num_recall": 1.0,
+      "n_generated_numbers": 2,
+      "n_reference_numbers": 2,
+      "n_citations": 1,
+      "citation_validity": 1.0,
+      "citation_support": 1.0,
+      "evidence_hit": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_mrr": 1.0,
+      "correct": 1,
+      "false_refusal": 0,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 183.47,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 0.0,
+      "latency_generation_ms": 881.0,
+      "latency_total_ms": 1064.47,
+      "tokens_answer_prompt": 2018,
+      "tokens_answer_completion": 93,
+      "tokens_answer_reasoning": 57,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_total": 2168,
+      "cached": true,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9836411679,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "grounded_faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "hallucinated": 0.0
+    },
+    {
+      "qid": "D001",
+      "pipeline": "hybrid",
+      "type": "direct_factual",
+      "answerable": true,
+      "refused": false,
+      "semantic_sim": 0.9525907636,
+      "answer_correctness": 0.7187196242,
+      "num_precision": 1.0,
+      "num_recall": 1.0,
+      "n_generated_numbers": 2,
+      "n_reference_numbers": 2,
+      "n_citations": 1,
+      "citation_validity": 1.0,
+      "citation_support": 1.0,
+      "evidence_hit": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_mrr": 1.0,
+      "correct": 1,
+      "false_refusal": 0,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 225.56,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 0.0,
+      "latency_generation_ms": 697.4,
+      "latency_total_ms": 922.96,
+      "tokens_answer_prompt": 2236,
+      "tokens_answer_completion": 96,
+      "tokens_answer_reasoning": 60,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_total": 2392,
+      "cached": true,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9783015869,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "grounded_faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "hallucinated": 0.0
+    },
+    {
+      "qid": "D001",
+      "pipeline": "multiquery",
+      "type": "direct_factual",
+      "answerable": true,
+      "refused": false,
+      "semantic_sim": 0.9546512365,
+      "answer_correctness": 0.7197498607,
+      "num_precision": 1.0,
+      "num_recall": 1.0,
+      "n_generated_numbers": 2,
+      "n_reference_numbers": 2,
+      "n_citations": 1,
+      "citation_validity": 1.0,
+      "citation_support": 1.0,
+      "evidence_hit": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_mrr": 1.0,
+      "correct": 1,
+      "false_refusal": 0,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 672.36,
+      "latency_expansion_ms": 990.2,
+      "latency_rerank_ms": 0.0,
+      "latency_generation_ms": 740.3,
+      "latency_total_ms": 2402.86,
+      "tokens_answer_prompt": 1785,
+      "tokens_answer_completion": 92,
+      "tokens_answer_reasoning": 56,
+      "tokens_rewrite_prompt": 184.0,
+      "tokens_rewrite_completion": 187.0,
+      "tokens_rewrite_reasoning": 141.0,
+      "tokens_total": 2445,
+      "cached": true,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9783015869,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "grounded_faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "hallucinated": 0.0
+    },
+    {
+      "qid": "D001",
+      "pipeline": "rerank",
+      "type": "direct_factual",
+      "answerable": true,
+      "refused": false,
+      "semantic_sim": 0.9546512365,
+      "answer_correctness": 0.7197498607,
+      "num_precision": 1.0,
+      "num_recall": 1.0,
+      "n_generated_numbers": 2,
+      "n_reference_numbers": 2,
+      "n_citations": 1,
+      "citation_validity": 1.0,
+      "citation_support": 1.0,
+      "evidence_hit": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_mrr": 1.0,
+      "correct": 1,
+      "false_refusal": 0,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 164.93,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 4927.84,
+      "latency_generation_ms": 881.6,
+      "latency_total_ms": 5974.37,
+      "tokens_answer_prompt": 2003,
+      "tokens_answer_completion": 95,
+      "tokens_answer_reasoning": 59,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_total": 2157,
+      "cached": true,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9783015869,
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "grounded_faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "hallucinated": 0.0
+    },
+    {
+      "qid": "D001",
+      "pipeline": "baseline",
+      "type": "direct_factual",
+      "answerable": true,
+      "refused": true,
+      "semantic_sim": 0.67342031,
+      "answer_correctness": 0.0,
+      "num_precision": null,
+      "num_recall": 0.0,
+      "n_generated_numbers": 0,
+      "n_reference_numbers": 2,
+      "n_citations": 0,
+      "citation_validity": null,
+      "citation_support": null,
+      "evidence_hit": null,
+      "evidence_recall": null,
+      "evidence_mrr": null,
+      "correct": 0,
+      "false_refusal": 1,
+      "decision_correct": 0,
+      "latency_retrieval_ms": 0.0,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 0.0,
+      "latency_generation_ms": 626.7,
+      "latency_total_ms": 626.7,
+      "tokens_answer_prompt": 280,
+      "tokens_answer_completion": 64,
+      "tokens_answer_reasoning": 38,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_total": 382,
+      "cached": true,
+      "faithfulness": null,
+      "answer_relevancy": 0.0,
+      "context_precision": null,
+      "context_recall": null,
+      "grounded_faithfulness": 1.0,
+      "hallucination_rate": null,
+      "hallucinated": 0.0
+    }
+  ]
+}

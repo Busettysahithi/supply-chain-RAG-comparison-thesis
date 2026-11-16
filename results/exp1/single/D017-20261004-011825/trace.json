@@ -1,0 +1,1005 @@
+{
+  "qid": "D017",
+  "split": "dev",
+  "created_utc": "2026-10-03T19:48:25+00:00",
+  "config_hash": "20d6c877cfed",
+  "preflight": {
+    "kb_sha256": "591e77269578b4420797a8b29b8d002c9c8ae9b8950d4e1ce6e6618f3828c21e",
+    "golden_sha256": "4119f85d357ecd0fdbc7d6608ee1e177b167af86dac8bd4bbc71195fabec4760",
+    "checks": {
+      "kb_matches_manifest": true,
+      "golden_built_on_this_kb": true,
+      "index_built_on_this_kb": true,
+      "golden_matches_manifest": true,
+      "config_frozen_by_pilot": true
+    }
+  },
+  "ragas_status": {
+    "ragas": false
+  },
+  "golden": {
+    "qid": "D017",
+    "split": "dev",
+    "type": "unanswerable",
+    "subtype": "absent_attribute",
+    "question": "What is the shipping insurance cost for order 14790?",
+    "reference_answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+    "reference_claims": [],
+    "reference_numbers": [],
+    "evidence_doc_ids": [],
+    "answerable": false,
+    "unanswerable_kind": "absent_attribute",
+    "facts": {
+      "context": [
+        [
+          "subject",
+          "order 14790"
+        ],
+        [
+          "requested information",
+          "the shipping insurance cost"
+        ]
+      ],
+      "answer": []
+    },
+    "pandas_query": "n/a: attribute not present in DataCo",
+    "author_model": "gemini-3.5-flash",
+    "attempts": 1,
+    "fact_sheet_hash": "c136928b291ab534"
+  },
+  "responses": [
+    {
+      "pipeline": "naive",
+      "question": "What is the shipping insurance cost for order 14790?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-14790",
+          "text": "[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 0.853124,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-5843",
+          "text": "[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.84777,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-12558",
+          "text": "[ORD-12558] Order-level record: order 12558. Order 12558 was placed on 3 July 2015 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 10% discount of 40.00, net sales 359.98 and profit 7.20; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 12% discount of 48.00, net sales 351.98 and profit 161.91; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 12% discount of 12.00, net sales 87.96 and profit 8.80. Order totals: gross sales 899.92, discounts 100.00, net sales 799.92 and profit 177.91. The order was shipped on 7 July 2015 by Standard Class to Birmingham, Inglaterra, United Kingdom (Northern Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": 0.846718,
+          "rank": 3
+        },
+        {
+          "doc_id": "ORD-6782",
+          "text": "[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.841129,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-17881",
+          "text": "[ORD-17881] Order-level record: order 17881. Order 17881 was placed on 19 September 2015 by a Consumer segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 4 items: 2 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 15% discount of 15.00, net sales 85.00 and profit 27.63; 3 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 12% discount of 36.00, net sales 263.97 and profit 118.79; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 15% discount of 37.49, net sales 212.42 and profit 69.03; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 6% discount of 11.00, net sales 188.99 and profit 88.83. Order totals: gross sales 849.86, discounts 99.49, net sales 750.38 and profit 304.28. The order was shipped on 21 September 2015 by Second Class to Cologne, Renania del Norte-Westfalia, Germany (Western Europe region, Europe market). Scheduled shipping time was 2 days and actual shipping time was 2 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": 0.840889,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-14790",
+        "ORD-5843",
+        "ORD-12558",
+        "ORD-6782",
+        "ORD-17881"
+      ],
+      "answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+      "refused": true,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 38.72,
+        "expansion": 0.0,
+        "rerank": 0.0,
+        "grading": 0.0,
+        "generation": 1022.6,
+        "total": 1061.32
+      },
+      "tokens": {
+        "answer_prompt": 1813,
+        "answer_completion": 122,
+        "answer_reasoning": 96,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[ORD-12558] Order-level record: order 12558. Order 12558 was placed on 3 July 2015 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 10% discount of 40.00, net sales 359.98 and profit 7.20; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 12% discount of 48.00, net sales 351.98 and profit 161.91; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 12% discount of 12.00, net sales 87.96 and profit 8.80. Order totals: gross sales 899.92, discounts 100.00, net sales 799.92 and profit 177.91. The order was shipped on 7 July 2015 by Standard Class to Birmingham, Inglaterra, United Kingdom (Northern Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\n[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[ORD-17881] Order-level record: order 17881. Order 17881 was placed on 19 September 2015 by a Consumer segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 4 items: 2 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 15% discount of 15.00, net sales 85.00 and profit 27.63; 3 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 12% discount of 36.00, net sales 263.97 and profit 118.79; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 15% discount of 37.49, net sales 212.42 and profit 69.03; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 6% discount of 11.00, net sales 188.99 and profit 88.83. Order totals: gross sales 849.86, discounts 99.49, net sales 750.38 and profit 304.28. The order was shipped on 21 September 2015 by Second Class to Cologne, Renania del Norte-Westfalia, Germany (Western Europe region, Europe market). Scheduled shipping time was 2 days and actual shipping time was 2 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\nQuestion: What is the shipping insurance cost for order 14790?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 1813,
+            "completion": 122,
+            "reasoning": 96
+          },
+          "latency_ms": 1022.6,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_02b0d31eca",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {},
+      "model": "openai/gpt-oss-120b",
+      "qid": "D017",
+      "type": "unanswerable",
+      "answerable": false,
+      "wall_ms": 46.9
+    },
+    {
+      "pipeline": "hybrid",
+      "question": "What is the shipping insurance cost for order 14790?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-14790",
+          "text": "[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 0.032787,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-26276",
+          "text": "[ORD-26276] Order-level record: order 26276. Order 26276 was placed on 19 January 2016 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 2 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 15% discount of 60.00, net sales 339.98 and profit 51.00; 5 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 7% discount of 21.00, net sales 278.95 and profit 133.90. Order totals: gross sales 699.93, discounts 81.00, net sales 618.93 and profit 184.90. The order was shipped on 21 January 2016 by Second Class to Daca, Daca, Bangladesh (South Asia region, Pacific Asia market). Scheduled shipping time was 2 days and actual shipping time was 2 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": 0.028665,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-6782",
+          "text": "[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.028125,
+          "rank": 3
+        },
+        {
+          "doc_id": "ORD-12059",
+          "text": "[ORD-12059] Order-level record: order 12059. Order 12059 was placed on 26 June 2015 by a Consumer segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 1 item: 1 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 10% discount of 4.00, net sales 35.99 and profit 11.70. The order was shipped on 1 July 2015 by Standard Class to Le Mans, Países del Loira, France (Western Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 5 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 0.027826,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-39059",
+          "text": "[ORD-39059] Order-level record: order 39059. Order 39059 was placed on 24 July 2016 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 1 item: 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 0% discount of 0.00, net sales 249.90 and profit 67.47. The order was shipped on 29 July 2016 by Standard Class to Salem, Oregón, United States (West of USA region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 5 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 0.026145,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-14790",
+        "ORD-26276",
+        "ORD-6782",
+        "ORD-12059",
+        "ORD-39059"
+      ],
+      "answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+      "refused": true,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 77.52,
+        "expansion": 0.0,
+        "rerank": 0.0,
+        "grading": 0.0,
+        "generation": 1039.3,
+        "total": 1116.82
+      },
+      "tokens": {
+        "answer_prompt": 1367,
+        "answer_completion": 108,
+        "answer_reasoning": 82,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-26276] Order-level record: order 26276. Order 26276 was placed on 19 January 2016 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 2 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 15% discount of 60.00, net sales 339.98 and profit 51.00; 5 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 7% discount of 21.00, net sales 278.95 and profit 133.90. Order totals: gross sales 699.93, discounts 81.00, net sales 618.93 and profit 184.90. The order was shipped on 21 January 2016 by Second Class to Daca, Daca, Bangladesh (South Asia region, Pacific Asia market). Scheduled shipping time was 2 days and actual shipping time was 2 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\n[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[ORD-12059] Order-level record: order 12059. Order 12059 was placed on 26 June 2015 by a Consumer segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 1 item: 1 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 10% discount of 4.00, net sales 35.99 and profit 11.70. The order was shipped on 1 July 2015 by Standard Class to Le Mans, Países del Loira, France (Western Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 5 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-39059] Order-level record: order 39059. Order 39059 was placed on 24 July 2016 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 1 item: 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 0% discount of 0.00, net sales 249.90 and profit 67.47. The order was shipped on 29 July 2016 by Standard Class to Salem, Oregón, United States (West of USA region, USCA market). Scheduled shipping time was 4 days and actual shipping time was 5 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\nQuestion: What is the shipping insurance cost for order 14790?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 1367,
+            "completion": 108,
+            "reasoning": 82
+          },
+          "latency_ms": 1039.3,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_93703442d9",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "dense_top": [
+          "ORD-14790",
+          "ORD-5843",
+          "ORD-12558",
+          "ORD-6782",
+          "ORD-17881"
+        ],
+        "bm25_top": [
+          "ORD-14790",
+          "ORD-73123",
+          "ORD-67597",
+          "ORD-65623",
+          "ORD-61077"
+        ]
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D017",
+      "type": "unanswerable",
+      "answerable": false,
+      "wall_ms": 91.1
+    },
+    {
+      "pipeline": "multiquery",
+      "question": "What is the shipping insurance cost for order 14790?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-14790",
+          "text": "[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 0.853124,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-5843",
+          "text": "[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.84777,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-12558",
+          "text": "[ORD-12558] Order-level record: order 12558. Order 12558 was placed on 3 July 2015 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 10% discount of 40.00, net sales 359.98 and profit 7.20; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 12% discount of 48.00, net sales 351.98 and profit 161.91; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 12% discount of 12.00, net sales 87.96 and profit 8.80. Order totals: gross sales 899.92, discounts 100.00, net sales 799.92 and profit 177.91. The order was shipped on 7 July 2015 by Standard Class to Birmingham, Inglaterra, United Kingdom (Northern Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": 0.846718,
+          "rank": 3
+        },
+        {
+          "doc_id": "ORD-6782",
+          "text": "[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.841189,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-17881",
+          "text": "[ORD-17881] Order-level record: order 17881. Order 17881 was placed on 19 September 2015 by a Consumer segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 4 items: 2 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 15% discount of 15.00, net sales 85.00 and profit 27.63; 3 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 12% discount of 36.00, net sales 263.97 and profit 118.79; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 15% discount of 37.49, net sales 212.42 and profit 69.03; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 6% discount of 11.00, net sales 188.99 and profit 88.83. Order totals: gross sales 849.86, discounts 99.49, net sales 750.38 and profit 304.28. The order was shipped on 21 September 2015 by Second Class to Cologne, Renania del Norte-Westfalia, Germany (Western Europe region, Europe market). Scheduled shipping time was 2 days and actual shipping time was 2 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": 0.840889,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-14790",
+        "ORD-5843",
+        "ORD-12558",
+        "ORD-6782",
+        "ORD-17881"
+      ],
+      "answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+      "refused": true,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 217.06,
+        "expansion": 1010.5,
+        "rerank": 0.0,
+        "grading": 0.0,
+        "generation": 1022.6,
+        "total": 2250.16
+      },
+      "tokens": {
+        "answer_prompt": 1813,
+        "answer_completion": 122,
+        "answer_reasoning": 96,
+        "rewrite_prompt": 183,
+        "rewrite_completion": 167,
+        "rewrite_reasoning": 118,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[ORD-12558] Order-level record: order 12558. Order 12558 was placed on 3 July 2015 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 10% discount of 40.00, net sales 359.98 and profit 7.20; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 12% discount of 48.00, net sales 351.98 and profit 161.91; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 12% discount of 12.00, net sales 87.96 and profit 8.80. Order totals: gross sales 899.92, discounts 100.00, net sales 799.92 and profit 177.91. The order was shipped on 7 July 2015 by Standard Class to Birmingham, Inglaterra, United Kingdom (Northern Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\n[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[ORD-17881] Order-level record: order 17881. Order 17881 was placed on 19 September 2015 by a Consumer segment customer and paid by DEBIT. Order status: ON_HOLD. It contained 4 items: 2 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 15% discount of 15.00, net sales 85.00 and profit 27.63; 3 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 12% discount of 36.00, net sales 263.97 and profit 118.79; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 15% discount of 37.49, net sales 212.42 and profit 69.03; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 6% discount of 11.00, net sales 188.99 and profit 88.83. Order totals: gross sales 849.86, discounts 99.49, net sales 750.38 and profit 304.28. The order was shipped on 21 September 2015 by Second Class to Cologne, Renania del Norte-Westfalia, Germany (Western Europe region, Europe market). Scheduled shipping time was 2 days and actual shipping time was 2 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\nQuestion: What is the shipping insurance cost for order 14790?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "query_rewrite",
+          "usage": {
+            "prompt": 183,
+            "completion": 167,
+            "reasoning": 118
+          },
+          "latency_ms": 1010.5,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_9241e9962b",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 1813,
+            "completion": 122,
+            "reasoning": 96
+          },
+          "latency_ms": 1022.6,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_02b0d31eca",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "rewrites": [
+          "What is the cost of shipping insurance for order 14790?",
+          "Show the shipping insurance amount for order 14790.",
+          "Retrieve the insurance cost applied to the shipping of order 14790."
+        ],
+        "n_rewrites": 3
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D017",
+      "type": "unanswerable",
+      "answerable": false,
+      "wall_ms": 232.5
+    },
+    {
+      "pipeline": "rerank",
+      "question": "What is the shipping insurance cost for order 14790?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-14790",
+          "text": "[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 5.42238,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-4910",
+          "text": "[ORD-4910] Order-level record: order 4910. Order 4910 was placed on 13 March 2015 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 5% discount of 15.00, net sales 284.98 and profit 71.25; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 13% discount of 52.00, net sales 347.98 and profit 20.88; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 1% discount of 0.50, net sales 49.50 and profit 23.76; 4 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 20% discount of 39.98, net sales 159.94 and profit 8.00. Order totals: gross sales 949.88, discounts 107.48, net sales 842.40 and profit 123.89. The order was shipped on 19 March 2015 by Second Class to Madero, Tamaulipas, Mexico (Central America region, LATAM market). Scheduled shipping time was 2 days and actual shipping time was 6 days, 4 days later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": -4.006199,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-30973",
+          "text": "[ORD-30973] Order-level record: order 30973. Order 30973 was placed on 28 March 2016 by a Corporate segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 5% discount of 20.00, net sales 379.98 and profit 123.49; 5 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 7% discount of 17.50, net sales 232.50 and profit -170.42; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 18% discount of 32.39, net sales 147.58 and profit 38.37. Order totals: gross sales 829.95, discounts 69.89, net sales 760.06 and profit -8.56. The order was shipped on 30 March 2016 by First Class to Manukau City, Auckland, New Zealand (Oceania region, Pacific Asia market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": -4.143465,
+          "rank": 3
+        },
+        {
+          "doc_id": "ORD-61872",
+          "text": "[ORD-61872] Order-level record: order 61872. Order 61872 was placed on 22 June 2017 by a Corporate segment customer and paid by TRANSFER. Order status: CANCELED. It contained 5 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 25% discount of 100.00, net sales 299.99 and profit 78.00; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 3% discount of 12.00, net sales 387.96 and profit 131.13; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 3% discount of 7.50, net sales 242.40 and profit 94.54; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 6% discount of 11.00, net sales 188.99 and profit 69.93; 2 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 25% discount of 20.00, net sales 59.99 and profit 5.28. Order totals: gross sales 1,329.81, discounts 150.50, net sales 1,179.33 and profit 378.88. The order was shipped on 25 June 2017 by Standard Class to Viena, Viena, Austria (Western Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": -4.236154,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-12558",
+          "text": "[ORD-12558] Order-level record: order 12558. Order 12558 was placed on 3 July 2015 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 10% discount of 40.00, net sales 359.98 and profit 7.20; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 12% discount of 48.00, net sales 351.98 and profit 161.91; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 12% discount of 12.00, net sales 87.96 and profit 8.80. Order totals: gross sales 899.92, discounts 100.00, net sales 799.92 and profit 177.91. The order was shipped on 7 July 2015 by Standard Class to Birmingham, Inglaterra, United Kingdom (Northern Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": -4.245761,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-14790",
+        "ORD-4910",
+        "ORD-30973",
+        "ORD-61872",
+        "ORD-12558"
+      ],
+      "answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+      "refused": true,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 50.54,
+        "expansion": 0.0,
+        "rerank": 1529.09,
+        "grading": 0.0,
+        "generation": 856.3,
+        "total": 2435.93
+      },
+      "tokens": {
+        "answer_prompt": 1871,
+        "answer_completion": 67,
+        "answer_reasoning": 41,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-4910] Order-level record: order 4910. Order 4910 was placed on 13 March 2015 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 5% discount of 15.00, net sales 284.98 and profit 71.25; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 13% discount of 52.00, net sales 347.98 and profit 20.88; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 1% discount of 0.50, net sales 49.50 and profit 23.76; 4 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 20% discount of 39.98, net sales 159.94 and profit 8.00. Order totals: gross sales 949.88, discounts 107.48, net sales 842.40 and profit 123.89. The order was shipped on 19 March 2015 by Second Class to Madero, Tamaulipas, Mexico (Central America region, LATAM market). Scheduled shipping time was 2 days and actual shipping time was 6 days, 4 days later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-30973] Order-level record: order 30973. Order 30973 was placed on 28 March 2016 by a Corporate segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 5% discount of 20.00, net sales 379.98 and profit 123.49; 5 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 7% discount of 17.50, net sales 232.50 and profit -170.42; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 18% discount of 32.39, net sales 147.58 and profit 38.37. Order totals: gross sales 829.95, discounts 69.89, net sales 760.06 and profit -8.56. The order was shipped on 30 March 2016 by First Class to Manukau City, Auckland, New Zealand (Oceania region, Pacific Asia market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[ORD-61872] Order-level record: order 61872. Order 61872 was placed on 22 June 2017 by a Corporate segment customer and paid by TRANSFER. Order status: CANCELED. It contained 5 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 25% discount of 100.00, net sales 299.99 and profit 78.00; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 3% discount of 12.00, net sales 387.96 and profit 131.13; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 3% discount of 7.50, net sales 242.40 and profit 94.54; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 6% discount of 11.00, net sales 188.99 and profit 69.93; 2 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 25% discount of 20.00, net sales 59.99 and profit 5.28. Order totals: gross sales 1,329.81, discounts 150.50, net sales 1,179.33 and profit 378.88. The order was shipped on 25 June 2017 by Standard Class to Viena, Viena, Austria (Western Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[ORD-12558] Order-level record: order 12558. Order 12558 was placed on 3 July 2015 by a Consumer segment customer and paid by TRANSFER. Order status: PENDING. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 10% discount of 40.00, net sales 359.98 and profit 7.20; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 12% discount of 48.00, net sales 351.98 and profit 161.91; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 12% discount of 12.00, net sales 87.96 and profit 8.80. Order totals: gross sales 899.92, discounts 100.00, net sales 799.92 and profit 177.91. The order was shipped on 7 July 2015 by Standard Class to Birmingham, Inglaterra, United Kingdom (Northern Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\nQuestion: What is the shipping insurance cost for order 14790?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 1871,
+            "completion": 67,
+            "reasoning": 41
+          },
+          "latency_ms": 856.3,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_c3da0d4bb9",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "first_stage_top": [
+          "ORD-14790",
+          "ORD-5843",
+          "ORD-12558",
+          "ORD-6782",
+          "ORD-17881"
+        ]
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D017",
+      "type": "unanswerable",
+      "answerable": false,
+      "wall_ms": 1599.2
+    },
+    {
+      "pipeline": "baseline",
+      "question": "What is the shipping insurance cost for order 14790?",
+      "retrieved": [],
+      "retrieved_ids": [],
+      "answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+      "refused": true,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 0.0,
+        "expansion": 0.0,
+        "rerank": 0.0,
+        "grading": 0.0,
+        "generation": 756.4,
+        "total": 756.4
+      },
+      "tokens": {
+        "answer_prompt": 279,
+        "answer_completion": 64,
+        "answer_reasoning": 38,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\nNo documents were retrieved.\n\nQuestion: What is the shipping insurance cost for order 14790?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 279,
+            "completion": 64,
+            "reasoning": 38
+          },
+          "latency_ms": 756.4,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_47082602e2",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {},
+      "model": "openai/gpt-oss-120b",
+      "qid": "D017",
+      "type": "unanswerable",
+      "answerable": false,
+      "wall_ms": 10.5
+    },
+    {
+      "pipeline": "crag",
+      "question": "What is the shipping insurance cost for order 14790?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-14790",
+          "text": "[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 0.853124,
+          "rank": 1
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-14790"
+      ],
+      "answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+      "refused": true,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 124.12,
+        "expansion": 518.8,
+        "rerank": 0.0,
+        "grading": 2991.3,
+        "generation": 728.8,
+        "total": 4374.86
+      },
+      "tokens": {
+        "answer_prompt": 449,
+        "answer_completion": 131,
+        "answer_reasoning": 105,
+        "rewrite_prompt": 183,
+        "rewrite_completion": 48,
+        "rewrite_reasoning": 27,
+        "grade_prompt": 5939,
+        "grade_completion": 783,
+        "grade_reasoning": 418
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\nQuestion: What is the shipping insurance cost for order 14790?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "retrieval_grade",
+          "usage": {
+            "prompt": 3410,
+            "completion": 436,
+            "reasoning": 254
+          },
+          "latency_ms": 1617.7,
+          "cached": false,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_96d96a151c",
+          "model": "openai/gpt-oss-120b",
+          "text": "{\"grades\": [{\"doc_id\": \"ORD-14790\", \"grade\": \"partial\"}, {\"doc_id\": \"ORD-5843\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-12558\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-6782\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-17881\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-38238\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-4910\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-61872\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-12059\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-30973\", \"grade\": \"irrelevant\"}]}"
+        },
+        {
+          "call_role": "query_rewrite",
+          "usage": {
+            "prompt": 183,
+            "completion": 48,
+            "reasoning": 27
+          },
+          "latency_ms": 518.8,
+          "cached": false,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_02b0d31eca",
+          "model": "openai/gpt-oss-120b",
+          "text": "What is the insurance fee for shipping order 14790?"
+        },
+        {
+          "call_role": "retrieval_grade",
+          "usage": {
+            "prompt": 2529,
+            "completion": 347,
+            "reasoning": 164
+          },
+          "latency_ms": 1373.6,
+          "cached": false,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_0adba2bb92",
+          "model": "openai/gpt-oss-120b",
+          "text": "{\"grades\": [{\"doc_id\": \"ORD-26276\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-39059\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-34758\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-73123\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-67597\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-65623\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-61077\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-51711\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-55082\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-59937\", \"grade\": \"irrelevant\"}]}"
+        },
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 449,
+            "completion": 131,
+            "reasoning": 105
+          },
+          "latency_ms": 728.8,
+          "cached": false,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_dee443f41b",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": false,
+      "extra": {
+        "crag_action": "ambiguous",
+        "crag_rounds": [
+          {
+            "round": 1,
+            "query": "What is the shipping insurance cost for order 14790?",
+            "grades": {
+              "ORD-14790": "partial",
+              "ORD-5843": "irrelevant",
+              "ORD-12558": "irrelevant",
+              "ORD-6782": "irrelevant",
+              "ORD-17881": "irrelevant",
+              "ORD-38238": "irrelevant",
+              "ORD-4910": "irrelevant",
+              "ORD-61872": "irrelevant",
+              "ORD-12059": "irrelevant",
+              "ORD-30973": "irrelevant"
+            },
+            "parse_ok": true
+          },
+          {
+            "round": 2,
+            "query": "What is the insurance fee for shipping order 14790?",
+            "grades": {
+              "ORD-26276": "irrelevant",
+              "ORD-39059": "irrelevant",
+              "ORD-34758": "irrelevant",
+              "ORD-73123": "irrelevant",
+              "ORD-67597": "irrelevant",
+              "ORD-65623": "irrelevant",
+              "ORD-61077": "irrelevant",
+              "ORD-51711": "irrelevant",
+              "ORD-55082": "irrelevant",
+              "ORD-59937": "irrelevant"
+            },
+            "parse_ok": true
+          }
+        ],
+        "crag_grading_parse_ok": true,
+        "n_relevant": 0,
+        "n_partial": 1
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D017",
+      "type": "unanswerable",
+      "answerable": false,
+      "wall_ms": 4375.0
+    },
+    {
+      "pipeline": "hybrid_rerank",
+      "question": "What is the shipping insurance cost for order 14790?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-14790",
+          "text": "[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": 5.42238,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-73123",
+          "text": "[ORD-73123] Order-level record: order 73123. Order 73123 was placed on 3 December 2017 by a Consumer segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 1 item: 1 x Smart watch (Sporting Goods category, Fitness department) at a unit price of 327.75 with a 9% discount of 29.50, net sales 298.25 and profit 29.83. The order was shipped on 7 December 2017 by Standard Class to Bundaberg, Queensland, Australia (Oceania region, Pacific Asia market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": -3.935948,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-4910",
+          "text": "[ORD-4910] Order-level record: order 4910. Order 4910 was placed on 13 March 2015 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 5% discount of 15.00, net sales 284.98 and profit 71.25; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 13% discount of 52.00, net sales 347.98 and profit 20.88; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 1% discount of 0.50, net sales 49.50 and profit 23.76; 4 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 20% discount of 39.98, net sales 159.94 and profit 8.00. Order totals: gross sales 949.88, discounts 107.48, net sales 842.40 and profit 123.89. The order was shipped on 19 March 2015 by Second Class to Madero, Tamaulipas, Mexico (Central America region, LATAM market). Scheduled shipping time was 2 days and actual shipping time was 6 days, 4 days later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).",
+          "score": -4.006199,
+          "rank": 3
+        },
+        {
+          "doc_id": "ORD-30973",
+          "text": "[ORD-30973] Order-level record: order 30973. Order 30973 was placed on 28 March 2016 by a Corporate segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 5% discount of 20.00, net sales 379.98 and profit 123.49; 5 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 7% discount of 17.50, net sales 232.50 and profit -170.42; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 18% discount of 32.39, net sales 147.58 and profit 38.37. Order totals: gross sales 829.95, discounts 69.89, net sales 760.06 and profit -8.56. The order was shipped on 30 March 2016 by First Class to Manukau City, Auckland, New Zealand (Oceania region, Pacific Asia market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": -4.143465,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-61872",
+          "text": "[ORD-61872] Order-level record: order 61872. Order 61872 was placed on 22 June 2017 by a Corporate segment customer and paid by TRANSFER. Order status: CANCELED. It contained 5 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 25% discount of 100.00, net sales 299.99 and profit 78.00; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 3% discount of 12.00, net sales 387.96 and profit 131.13; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 3% discount of 7.50, net sales 242.40 and profit 94.54; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 6% discount of 11.00, net sales 188.99 and profit 69.93; 2 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 25% discount of 20.00, net sales 59.99 and profit 5.28. Order totals: gross sales 1,329.81, discounts 150.50, net sales 1,179.33 and profit 378.88. The order was shipped on 25 June 2017 by Standard Class to Viena, Viena, Austria (Western Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": -4.236154,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-14790",
+        "ORD-73123",
+        "ORD-4910",
+        "ORD-30973",
+        "ORD-61872"
+      ],
+      "answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+      "refused": true,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 46.96,
+        "expansion": 0.0,
+        "rerank": 1474.01,
+        "grading": 0.0,
+        "generation": 1035.6,
+        "total": 2561.59
+      },
+      "tokens": {
+        "answer_prompt": 1727,
+        "answer_completion": 109,
+        "answer_reasoning": 83,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-14790] Order-level record: order 14790. Order 14790 was placed on 4 August 2015 by a Home Office segment customer and paid by CASH. Order status: CLOSED. It contained 1 item: 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 15% discount of 27.00, net sales 152.97 and profit 38.24. The order was shipped on 6 August 2015 by First Class to Calais, Norte-Paso de Calais-Picardía, France (Western Europe region, Europe market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-73123] Order-level record: order 73123. Order 73123 was placed on 3 December 2017 by a Consumer segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 1 item: 1 x Smart watch (Sporting Goods category, Fitness department) at a unit price of 327.75 with a 9% discount of 29.50, net sales 298.25 and profit 29.83. The order was shipped on 7 December 2017 by Standard Class to Bundaberg, Queensland, Australia (Oceania region, Pacific Asia market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\n[ORD-4910] Order-level record: order 4910. Order 4910 was placed on 13 March 2015 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 5% discount of 15.00, net sales 284.98 and profit 71.25; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 13% discount of 52.00, net sales 347.98 and profit 20.88; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 1% discount of 0.50, net sales 49.50 and profit 23.76; 4 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 20% discount of 39.98, net sales 159.94 and profit 8.00. Order totals: gross sales 949.88, discounts 107.48, net sales 842.40 and profit 123.89. The order was shipped on 19 March 2015 by Second Class to Madero, Tamaulipas, Mexico (Central America region, LATAM market). Scheduled shipping time was 2 days and actual shipping time was 6 days, 4 days later than scheduled. Delivery status: Late delivery (late-delivery risk flag 1).\n\n[ORD-30973] Order-level record: order 30973. Order 30973 was placed on 28 March 2016 by a Corporate segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 5% discount of 20.00, net sales 379.98 and profit 123.49; 5 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 7% discount of 17.50, net sales 232.50 and profit -170.42; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 18% discount of 32.39, net sales 147.58 and profit 38.37. Order totals: gross sales 829.95, discounts 69.89, net sales 760.06 and profit -8.56. The order was shipped on 30 March 2016 by First Class to Manukau City, Auckland, New Zealand (Oceania region, Pacific Asia market). Scheduled shipping time was 1 days and actual shipping time was 2 days, 1 day later than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[ORD-61872] Order-level record: order 61872. Order 61872 was placed on 22 June 2017 by a Corporate segment customer and paid by TRANSFER. Order status: CANCELED. It contained 5 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 25% discount of 100.00, net sales 299.99 and profit 78.00; 4 x Nike Men's Free 5.0+ Running Shoe (Cardio Equipment category, Footwear department) at a unit price of 99.99 with a 3% discount of 12.00, net sales 387.96 and profit 131.13; 5 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 3% discount of 7.50, net sales 242.40 and profit 94.54; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 6% discount of 11.00, net sales 188.99 and profit 69.93; 2 x Under Armour Girls' Toddler Spine Surge Runni (Shop By Sport category, Golf department) at a unit price of 39.99 with a 25% discount of 20.00, net sales 59.99 and profit 5.28. Order totals: gross sales 1,329.81, discounts 150.50, net sales 1,179.33 and profit 378.88. The order was shipped on 25 June 2017 by Standard Class to Viena, Viena, Austria (Western Europe region, Europe market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\nQuestion: What is the shipping insurance cost for order 14790?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 1727,
+            "completion": 109,
+            "reasoning": 83
+          },
+          "latency_ms": 1035.6,
+          "cached": false,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_02b0d31eca",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": false,
+      "extra": {
+        "dense_top": [
+          "ORD-14790",
+          "ORD-5843",
+          "ORD-12558",
+          "ORD-6782",
+          "ORD-17881"
+        ],
+        "bm25_top": [
+          "ORD-14790",
+          "ORD-73123",
+          "ORD-67597",
+          "ORD-65623",
+          "ORD-61077"
+        ],
+        "fused_top": [
+          "ORD-14790",
+          "ORD-26276",
+          "ORD-6782",
+          "ORD-12059",
+          "ORD-39059"
+        ]
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D017",
+      "type": "unanswerable",
+      "answerable": false,
+      "wall_ms": 2561.7
+    }
+  ],
+  "scores": [
+    {
+      "qid": "D017",
+      "pipeline": "naive",
+      "type": "unanswerable",
+      "answerable": false,
+      "refused": true,
+      "correct_refusal": 1,
+      "correct": 1,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 38.72,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 0.0,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 1022.6,
+      "latency_total_ms": 1061.32,
+      "tokens_answer_prompt": 1813,
+      "tokens_answer_completion": 122,
+      "tokens_answer_reasoning": 96,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 2031,
+      "cached": true
+    },
+    {
+      "qid": "D017",
+      "pipeline": "hybrid",
+      "type": "unanswerable",
+      "answerable": false,
+      "refused": true,
+      "correct_refusal": 1,
+      "correct": 1,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 77.52,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 0.0,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 1039.3,
+      "latency_total_ms": 1116.82,
+      "tokens_answer_prompt": 1367,
+      "tokens_answer_completion": 108,
+      "tokens_answer_reasoning": 82,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 1557,
+      "cached": true
+    },
+    {
+      "qid": "D017",
+      "pipeline": "multiquery",
+      "type": "unanswerable",
+      "answerable": false,
+      "refused": true,
+      "correct_refusal": 1,
+      "correct": 1,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 217.06,
+      "latency_expansion_ms": 1010.5,
+      "latency_rerank_ms": 0.0,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 1022.6,
+      "latency_total_ms": 2250.16,
+      "tokens_answer_prompt": 1813,
+      "tokens_answer_completion": 122,
+      "tokens_answer_reasoning": 96,
+      "tokens_rewrite_prompt": 183.0,
+      "tokens_rewrite_completion": 167.0,
+      "tokens_rewrite_reasoning": 118.0,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 2499,
+      "cached": true
+    },
+    {
+      "qid": "D017",
+      "pipeline": "rerank",
+      "type": "unanswerable",
+      "answerable": false,
+      "refused": true,
+      "correct_refusal": 1,
+      "correct": 1,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 50.54,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 1529.09,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 856.3,
+      "latency_total_ms": 2435.93,
+      "tokens_answer_prompt": 1871,
+      "tokens_answer_completion": 67,
+      "tokens_answer_reasoning": 41,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 1979,
+      "cached": true
+    },
+    {
+      "qid": "D017",
+      "pipeline": "baseline",
+      "type": "unanswerable",
+      "answerable": false,
+      "refused": true,
+      "correct_refusal": 1,
+      "correct": 1,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 0.0,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 0.0,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 756.4,
+      "latency_total_ms": 756.4,
+      "tokens_answer_prompt": 279,
+      "tokens_answer_completion": 64,
+      "tokens_answer_reasoning": 38,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 381,
+      "cached": true
+    },
+    {
+      "qid": "D017",
+      "pipeline": "crag",
+      "type": "unanswerable",
+      "answerable": false,
+      "refused": true,
+      "correct_refusal": 1,
+      "correct": 1,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 124.12,
+      "latency_expansion_ms": 518.8,
+      "latency_rerank_ms": 0.0,
+      "latency_grading_ms": 2991.3,
+      "latency_generation_ms": 728.8,
+      "latency_total_ms": 4374.86,
+      "tokens_answer_prompt": 449,
+      "tokens_answer_completion": 131,
+      "tokens_answer_reasoning": 105,
+      "tokens_rewrite_prompt": 183.0,
+      "tokens_rewrite_completion": 48.0,
+      "tokens_rewrite_reasoning": 27.0,
+      "tokens_grade_prompt": 5939.0,
+      "tokens_grade_completion": 783.0,
+      "tokens_grade_reasoning": 418.0,
+      "tokens_total": 8083,
+      "cached": false
+    },
+    {
+      "qid": "D017",
+      "pipeline": "hybrid_rerank",
+      "type": "unanswerable",
+      "answerable": false,
+      "refused": true,
+      "correct_refusal": 1,
+      "correct": 1,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 46.96,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 1474.01,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 1035.6,
+      "latency_total_ms": 2561.59,
+      "tokens_answer_prompt": 1727,
+      "tokens_answer_completion": 109,
+      "tokens_answer_reasoning": 83,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 1919,
+      "cached": false
+    }
+  ]
+}

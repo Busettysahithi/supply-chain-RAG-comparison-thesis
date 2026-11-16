@@ -1,0 +1,1219 @@
+{
+  "qid": "D013",
+  "split": "dev",
+  "created_utc": "2026-10-03T20:53:51+00:00",
+  "config_hash": "9ef9a119d53c",
+  "preflight": {
+    "kb_sha256": "591e77269578b4420797a8b29b8d002c9c8ae9b8950d4e1ce6e6618f3828c21e",
+    "golden_sha256": "4119f85d357ecd0fdbc7d6608ee1e177b167af86dac8bd4bbc71195fabec4760",
+    "checks": {
+      "kb_matches_manifest": true,
+      "golden_built_on_this_kb": true,
+      "index_built_on_this_kb": true,
+      "golden_matches_manifest": true,
+      "config_frozen_by_pilot": true
+    }
+  },
+  "ragas_status": {
+    "ragas": true,
+    "evaluator": "non-LLM (RAGAS non-LLM metrics + NLI/number faithfulness)",
+    "nli_model": "cross-encoder/nli-deberta-v3-base",
+    "entailment_threshold": 0.5,
+    "rows": 7,
+    "failed_cells": {
+      "semantic_similarity": 0,
+      "rouge_l": 0,
+      "bleu": 0,
+      "string_similarity": 0,
+      "answer_relevancy": 0,
+      "grounded_faithfulness": 2,
+      "grounded_n_claims": 0,
+      "grounded_n_supported": 0,
+      "faithfulness": 2,
+      "n_claims": 2,
+      "n_supported": 2,
+      "numeric_grounding": 2,
+      "context_precision": 1,
+      "context_recall": 1,
+      "context_precision_text": 1,
+      "context_recall_text": 1
+    },
+    "complete": false
+  },
+  "golden": {
+    "qid": "D013",
+    "split": "dev",
+    "type": "multi_condition",
+    "subtype": "order:shipping_mode+order_country",
+    "question": "In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?",
+    "reference_answer": "The order was placed on 27 March 2015 and was shipped on 27 March 2015.",
+    "reference_claims": [
+      "The order was placed on 27 March 2015.",
+      "The order was shipped on 27 March 2015."
+    ],
+    "reference_numbers": [
+      27.0,
+      2015.0,
+      27.0,
+      2015.0
+    ],
+    "evidence_doc_ids": [
+      "ORD-5843"
+    ],
+    "answerable": true,
+    "unanswerable_kind": null,
+    "facts": {
+      "context": [
+        [
+          "shipping mode",
+          "Same Day"
+        ],
+        [
+          "destination country",
+          "Honduras"
+        ]
+      ],
+      "answer": [
+        [
+          "order date",
+          "27 March 2015"
+        ],
+        [
+          "shipping date",
+          "27 March 2015"
+        ]
+      ]
+    },
+    "pandas_query": "orders[(shipping_mode == 'Same Day') & (order_country == 'Honduras')] -> dates",
+    "author_model": "gemini-3.5-flash",
+    "attempts": 1,
+    "fact_sheet_hash": "3a09aaa63bba0e20"
+  },
+  "responses": [
+    {
+      "pipeline": "naive",
+      "question": "In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-6782",
+          "text": "[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.839753,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-55082",
+          "text": "[ORD-55082] Order-level record: order 55082. Order 55082 was placed on 15 March 2017 by a Consumer segment customer and paid by CASH. Order status: CLOSED. It contained 2 items: 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit -269.70; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 1% discount of 1.00, net sales 98.96 and profit -272.14. Order totals: gross sales 299.96, discounts 27.00, net sales 272.96 and profit -541.84. The order was shipped on 18 March 2017 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.838232,
+          "rank": 2
+        },
+        {
+          "doc_id": "REG-central-america",
+          "text": "[REG-central-america] Region summary: Central America. This summary describes all 28,341 order items (9,396 orders) delivered to the Central America region in the DataCo dataset, with order dates from 1 January 2015 to 13 June 2017, representing 15.7% of all order items. Of these items, 15,518 (54.8%) were delivered late, 6,566 (23.2%) were shipped in advance, 5,090 (18.0%) were shipped on time and 1,167 (4.1%) were cancelled. The late-delivery rate of 54.8% is 0.0 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 2.95 days and actual shipping time averaged 3.51 days, an average difference of +0.56 days. By shipping mode, late-delivery rates were 38.5% for Standard Class, 75.0% for Second Class, 95.5% for First Class and 45.7% for Same Day. Gross sales totalled 5,665,711.99, discounts 571,869.41, net sales 5,093,849.66 and total profit 616,341.57, a profit margin of 12.1% of net sales. Average profit per item was 21.77 for late deliveries and 21.71 for deliveries that were not late. 5,268 items (18.6%) were sold at a loss. The most frequent product categories were Cleats (4,035 items), Men's Footwear (3,620 items) and Women's Apparel (3,404 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.832821,
+          "rank": 3
+        },
+        {
+          "doc_id": "ORD-5843",
+          "text": "[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.828515,
+          "rank": 4
+        },
+        {
+          "doc_id": "SHIP-same-day",
+          "text": "[SHIP-same-day] Shipping mode summary: Same Day. This summary describes all 9,737 order items (3,571 orders) shipped by Same Day in the DataCo dataset, with order dates from 2 January 2015 to 31 January 2018, representing 5.4% of all order items. Of these items, 4,454 (45.7%) were delivered late, 0 (0.0%) were shipped in advance, 4,839 (49.7%) were shipped on time and 444 (4.6%) were cancelled. The late-delivery rate of 45.7% is 9.1 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 0.00 days and actual shipping time averaged 0.48 days, an average difference of +0.48 days. By market, late-delivery rates were 44.0% for Africa, 46.4% for Europe, 48.0% for LATAM, 43.5% for Pacific Asia and 44.4% for USCA. Gross sales totalled 1,942,528.52, discounts 197,329.59, net sales 1,745,201.51 and total profit 203,018.43, a profit margin of 11.6% of net sales. Average profit per item was 18.92 for late deliveries and 22.47 for deliveries that were not late. 1,835 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,353 items), Men's Footwear (1,182 items) and Women's Apparel (1,120 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.828007,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-6782",
+        "ORD-55082",
+        "REG-central-america",
+        "ORD-5843",
+        "SHIP-same-day"
+      ],
+      "answer": "The order was placed on 27 March 2015 and was shipped on 27 March 2015 [ORD-5843].",
+      "refused": false,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 67.9,
+        "expansion": 0.0,
+        "rerank": 0.0,
+        "grading": 0.0,
+        "generation": 1221.5,
+        "total": 1289.4
+      },
+      "tokens": {
+        "answer_prompt": 1994,
+        "answer_completion": 137,
+        "answer_reasoning": 98,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[ORD-55082] Order-level record: order 55082. Order 55082 was placed on 15 March 2017 by a Consumer segment customer and paid by CASH. Order status: CLOSED. It contained 2 items: 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit -269.70; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 1% discount of 1.00, net sales 98.96 and profit -272.14. Order totals: gross sales 299.96, discounts 27.00, net sales 272.96 and profit -541.84. The order was shipped on 18 March 2017 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[REG-central-america] Region summary: Central America. This summary describes all 28,341 order items (9,396 orders) delivered to the Central America region in the DataCo dataset, with order dates from 1 January 2015 to 13 June 2017, representing 15.7% of all order items. Of these items, 15,518 (54.8%) were delivered late, 6,566 (23.2%) were shipped in advance, 5,090 (18.0%) were shipped on time and 1,167 (4.1%) were cancelled. The late-delivery rate of 54.8% is 0.0 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 2.95 days and actual shipping time averaged 3.51 days, an average difference of +0.56 days. By shipping mode, late-delivery rates were 38.5% for Standard Class, 75.0% for Second Class, 95.5% for First Class and 45.7% for Same Day. Gross sales totalled 5,665,711.99, discounts 571,869.41, net sales 5,093,849.66 and total profit 616,341.57, a profit margin of 12.1% of net sales. Average profit per item was 21.77 for late deliveries and 21.71 for deliveries that were not late. 5,268 items (18.6%) were sold at a loss. The most frequent product categories were Cleats (4,035 items), Men's Footwear (3,620 items) and Women's Apparel (3,404 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\n[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[SHIP-same-day] Shipping mode summary: Same Day. This summary describes all 9,737 order items (3,571 orders) shipped by Same Day in the DataCo dataset, with order dates from 2 January 2015 to 31 January 2018, representing 5.4% of all order items. Of these items, 4,454 (45.7%) were delivered late, 0 (0.0%) were shipped in advance, 4,839 (49.7%) were shipped on time and 444 (4.6%) were cancelled. The late-delivery rate of 45.7% is 9.1 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 0.00 days and actual shipping time averaged 0.48 days, an average difference of +0.48 days. By market, late-delivery rates were 44.0% for Africa, 46.4% for Europe, 48.0% for LATAM, 43.5% for Pacific Asia and 44.4% for USCA. Gross sales totalled 1,942,528.52, discounts 197,329.59, net sales 1,745,201.51 and total profit 203,018.43, a profit margin of 11.6% of net sales. Average profit per item was 18.92 for late deliveries and 22.47 for deliveries that were not late. 1,835 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,353 items), Men's Footwear (1,182 items) and Women's Apparel (1,120 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\nQuestion: In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 1994,
+            "completion": 137,
+            "reasoning": 98
+          },
+          "latency_ms": 1221.5,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_bb691ea66b",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {},
+      "model": "openai/gpt-oss-120b",
+      "qid": "D013",
+      "type": "multi_condition",
+      "answerable": true,
+      "wall_ms": 69.4
+    },
+    {
+      "pipeline": "hybrid",
+      "question": "In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-55082",
+          "text": "[ORD-55082] Order-level record: order 55082. Order 55082 was placed on 15 March 2017 by a Consumer segment customer and paid by CASH. Order status: CLOSED. It contained 2 items: 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit -269.70; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 1% discount of 1.00, net sales 98.96 and profit -272.14. Order totals: gross sales 299.96, discounts 27.00, net sales 272.96 and profit -541.84. The order was shipped on 18 March 2017 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.032522,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-6782",
+          "text": "[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.032266,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-5843",
+          "text": "[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.031754,
+          "rank": 3
+        },
+        {
+          "doc_id": "SHIP-same-day",
+          "text": "[SHIP-same-day] Shipping mode summary: Same Day. This summary describes all 9,737 order items (3,571 orders) shipped by Same Day in the DataCo dataset, with order dates from 2 January 2015 to 31 January 2018, representing 5.4% of all order items. Of these items, 4,454 (45.7%) were delivered late, 0 (0.0%) were shipped in advance, 4,839 (49.7%) were shipped on time and 444 (4.6%) were cancelled. The late-delivery rate of 45.7% is 9.1 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 0.00 days and actual shipping time averaged 0.48 days, an average difference of +0.48 days. By market, late-delivery rates were 44.0% for Africa, 46.4% for Europe, 48.0% for LATAM, 43.5% for Pacific Asia and 44.4% for USCA. Gross sales totalled 1,942,528.52, discounts 197,329.59, net sales 1,745,201.51 and total profit 203,018.43, a profit margin of 11.6% of net sales. Average profit per item was 18.92 for late deliveries and 22.47 for deliveries that were not late. 1,835 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,353 items), Men's Footwear (1,182 items) and Women's Apparel (1,120 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.03031,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-61077",
+          "text": "[ORD-61077] Order-level record: order 61077. Order 61077 was placed on 10 June 2017 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 2 items: 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 0% discount of 0.00, net sales 199.99 and profit 70.00; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 9% discount of 10.80, net sales 109.18 and profit 52.41. Order totals: gross sales 319.97, discounts 10.80, net sales 309.17 and profit 122.41. The order was shipped on 13 June 2017 by Standard Class to Turmero, Aragua, Venezuela (South America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.02885,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-55082",
+        "ORD-6782",
+        "ORD-5843",
+        "SHIP-same-day",
+        "ORD-61077"
+      ],
+      "answer": "The order shipped by Same Day to Honduras (order 5843) was placed on 27 March 2015 and was also shipped on 27 March 2015【ORD-5843】.",
+      "refused": false,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 93.83,
+        "expansion": 0.0,
+        "rerank": 0.0,
+        "grading": 0.0,
+        "generation": 873.8,
+        "total": 967.63
+      },
+      "tokens": {
+        "answer_prompt": 1866,
+        "answer_completion": 177,
+        "answer_reasoning": 125,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-55082] Order-level record: order 55082. Order 55082 was placed on 15 March 2017 by a Consumer segment customer and paid by CASH. Order status: CLOSED. It contained 2 items: 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit -269.70; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 1% discount of 1.00, net sales 98.96 and profit -272.14. Order totals: gross sales 299.96, discounts 27.00, net sales 272.96 and profit -541.84. The order was shipped on 18 March 2017 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[SHIP-same-day] Shipping mode summary: Same Day. This summary describes all 9,737 order items (3,571 orders) shipped by Same Day in the DataCo dataset, with order dates from 2 January 2015 to 31 January 2018, representing 5.4% of all order items. Of these items, 4,454 (45.7%) were delivered late, 0 (0.0%) were shipped in advance, 4,839 (49.7%) were shipped on time and 444 (4.6%) were cancelled. The late-delivery rate of 45.7% is 9.1 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 0.00 days and actual shipping time averaged 0.48 days, an average difference of +0.48 days. By market, late-delivery rates were 44.0% for Africa, 46.4% for Europe, 48.0% for LATAM, 43.5% for Pacific Asia and 44.4% for USCA. Gross sales totalled 1,942,528.52, discounts 197,329.59, net sales 1,745,201.51 and total profit 203,018.43, a profit margin of 11.6% of net sales. Average profit per item was 18.92 for late deliveries and 22.47 for deliveries that were not late. 1,835 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,353 items), Men's Footwear (1,182 items) and Women's Apparel (1,120 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\n[ORD-61077] Order-level record: order 61077. Order 61077 was placed on 10 June 2017 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 2 items: 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 0% discount of 0.00, net sales 199.99 and profit 70.00; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 9% discount of 10.80, net sales 109.18 and profit 52.41. Order totals: gross sales 319.97, discounts 10.80, net sales 309.17 and profit 122.41. The order was shipped on 13 June 2017 by Standard Class to Turmero, Aragua, Venezuela (South America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\nQuestion: In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 1866,
+            "completion": 177,
+            "reasoning": 125
+          },
+          "latency_ms": 873.8,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_3166198c1d",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "dense_top": [
+          "ORD-6782",
+          "ORD-55082",
+          "REG-central-america",
+          "ORD-5843",
+          "SHIP-same-day"
+        ],
+        "bm25_top": [
+          "ORD-55082",
+          "ORD-5843",
+          "ORD-6782",
+          "ORD-52978",
+          "ORD-59765"
+        ]
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D013",
+      "type": "multi_condition",
+      "answerable": true,
+      "wall_ms": 97.3
+    },
+    {
+      "pipeline": "multiquery",
+      "question": "In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-55082",
+          "text": "[ORD-55082] Order-level record: order 55082. Order 55082 was placed on 15 March 2017 by a Consumer segment customer and paid by CASH. Order status: CLOSED. It contained 2 items: 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit -269.70; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 1% discount of 1.00, net sales 98.96 and profit -272.14. Order totals: gross sales 299.96, discounts 27.00, net sales 272.96 and profit -541.84. The order was shipped on 18 March 2017 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.850619,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-6782",
+          "text": "[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.84829,
+          "rank": 2
+        },
+        {
+          "doc_id": "SHIP-same-day",
+          "text": "[SHIP-same-day] Shipping mode summary: Same Day. This summary describes all 9,737 order items (3,571 orders) shipped by Same Day in the DataCo dataset, with order dates from 2 January 2015 to 31 January 2018, representing 5.4% of all order items. Of these items, 4,454 (45.7%) were delivered late, 0 (0.0%) were shipped in advance, 4,839 (49.7%) were shipped on time and 444 (4.6%) were cancelled. The late-delivery rate of 45.7% is 9.1 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 0.00 days and actual shipping time averaged 0.48 days, an average difference of +0.48 days. By market, late-delivery rates were 44.0% for Africa, 46.4% for Europe, 48.0% for LATAM, 43.5% for Pacific Asia and 44.4% for USCA. Gross sales totalled 1,942,528.52, discounts 197,329.59, net sales 1,745,201.51 and total profit 203,018.43, a profit margin of 11.6% of net sales. Average profit per item was 18.92 for late deliveries and 22.47 for deliveries that were not late. 1,835 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,353 items), Men's Footwear (1,182 items) and Women's Apparel (1,120 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.845841,
+          "rank": 3
+        },
+        {
+          "doc_id": "REG-central-america",
+          "text": "[REG-central-america] Region summary: Central America. This summary describes all 28,341 order items (9,396 orders) delivered to the Central America region in the DataCo dataset, with order dates from 1 January 2015 to 13 June 2017, representing 15.7% of all order items. Of these items, 15,518 (54.8%) were delivered late, 6,566 (23.2%) were shipped in advance, 5,090 (18.0%) were shipped on time and 1,167 (4.1%) were cancelled. The late-delivery rate of 54.8% is 0.0 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 2.95 days and actual shipping time averaged 3.51 days, an average difference of +0.56 days. By shipping mode, late-delivery rates were 38.5% for Standard Class, 75.0% for Second Class, 95.5% for First Class and 45.7% for Same Day. Gross sales totalled 5,665,711.99, discounts 571,869.41, net sales 5,093,849.66 and total profit 616,341.57, a profit margin of 12.1% of net sales. Average profit per item was 21.77 for late deliveries and 21.71 for deliveries that were not late. 5,268 items (18.6%) were sold at a loss. The most frequent product categories were Cleats (4,035 items), Men's Footwear (3,620 items) and Women's Apparel (3,404 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.843653,
+          "rank": 4
+        },
+        {
+          "doc_id": "ORD-61077",
+          "text": "[ORD-61077] Order-level record: order 61077. Order 61077 was placed on 10 June 2017 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 2 items: 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 0% discount of 0.00, net sales 199.99 and profit 70.00; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 9% discount of 10.80, net sales 109.18 and profit 52.41. Order totals: gross sales 319.97, discounts 10.80, net sales 309.17 and profit 122.41. The order was shipped on 13 June 2017 by Standard Class to Turmero, Aragua, Venezuela (South America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).",
+          "score": 0.836552,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-55082",
+        "ORD-6782",
+        "SHIP-same-day",
+        "REG-central-america",
+        "ORD-61077"
+      ],
+      "answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+      "refused": true,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 267.36,
+        "expansion": 859.1,
+        "rerank": 0.0,
+        "grading": 0.0,
+        "generation": 788.5,
+        "total": 1914.96
+      },
+      "tokens": {
+        "answer_prompt": 1874,
+        "answer_completion": 129,
+        "answer_reasoning": 103,
+        "rewrite_prompt": 201,
+        "rewrite_completion": 128,
+        "rewrite_reasoning": 47,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-55082] Order-level record: order 55082. Order 55082 was placed on 15 March 2017 by a Consumer segment customer and paid by CASH. Order status: CLOSED. It contained 2 items: 4 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 13% discount of 26.00, net sales 174.00 and profit -269.70; 2 x O'Brien Men's Neoprene Life Vest (Indoor/Outdoor Games category, Fan Shop department) at a unit price of 49.98 with a 1% discount of 1.00, net sales 98.96 and profit -272.14. Order totals: gross sales 299.96, discounts 27.00, net sales 272.96 and profit -541.84. The order was shipped on 18 March 2017 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[ORD-6782] Order-level record: order 6782. Order 6782 was placed on 9 April 2015 by a Home Office segment customer and paid by PAYMENT. Order status: PENDING_PAYMENT. It contained 3 items: 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 6% discount of 22.00, net sales 377.98 and profit 173.87; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 25% discount of 50.00, net sales 149.99 and profit 73.50; 3 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 17% discount of 30.59, net sales 149.38 and profit -35.55. Order totals: gross sales 779.94, discounts 102.59, net sales 677.35 and profit 211.82. The order was shipped on 12 April 2015 by Standard Class to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\n[SHIP-same-day] Shipping mode summary: Same Day. This summary describes all 9,737 order items (3,571 orders) shipped by Same Day in the DataCo dataset, with order dates from 2 January 2015 to 31 January 2018, representing 5.4% of all order items. Of these items, 4,454 (45.7%) were delivered late, 0 (0.0%) were shipped in advance, 4,839 (49.7%) were shipped on time and 444 (4.6%) were cancelled. The late-delivery rate of 45.7% is 9.1 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 0.00 days and actual shipping time averaged 0.48 days, an average difference of +0.48 days. By market, late-delivery rates were 44.0% for Africa, 46.4% for Europe, 48.0% for LATAM, 43.5% for Pacific Asia and 44.4% for USCA. Gross sales totalled 1,942,528.52, discounts 197,329.59, net sales 1,745,201.51 and total profit 203,018.43, a profit margin of 11.6% of net sales. Average profit per item was 18.92 for late deliveries and 22.47 for deliveries that were not late. 1,835 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,353 items), Men's Footwear (1,182 items) and Women's Apparel (1,120 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\n[REG-central-america] Region summary: Central America. This summary describes all 28,341 order items (9,396 orders) delivered to the Central America region in the DataCo dataset, with order dates from 1 January 2015 to 13 June 2017, representing 15.7% of all order items. Of these items, 15,518 (54.8%) were delivered late, 6,566 (23.2%) were shipped in advance, 5,090 (18.0%) were shipped on time and 1,167 (4.1%) were cancelled. The late-delivery rate of 54.8% is 0.0 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 2.95 days and actual shipping time averaged 3.51 days, an average difference of +0.56 days. By shipping mode, late-delivery rates were 38.5% for Standard Class, 75.0% for Second Class, 95.5% for First Class and 45.7% for Same Day. Gross sales totalled 5,665,711.99, discounts 571,869.41, net sales 5,093,849.66 and total profit 616,341.57, a profit margin of 12.1% of net sales. Average profit per item was 21.77 for late deliveries and 21.71 for deliveries that were not late. 5,268 items (18.6%) were sold at a loss. The most frequent product categories were Cleats (4,035 items), Men's Footwear (3,620 items) and Women's Apparel (3,404 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\n[ORD-61077] Order-level record: order 61077. Order 61077 was placed on 10 June 2017 by a Consumer segment customer and paid by DEBIT. Order status: COMPLETE. It contained 2 items: 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 0% discount of 0.00, net sales 199.99 and profit 70.00; 2 x Perfect Fitness Perfect Rip Deck (Cleats category, Apparel department) at a unit price of 59.99 with a 9% discount of 10.80, net sales 109.18 and profit 52.41. Order totals: gross sales 319.97, discounts 10.80, net sales 309.17 and profit 122.41. The order was shipped on 13 June 2017 by Standard Class to Turmero, Aragua, Venezuela (South America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 3 days, 1 day earlier than scheduled. Delivery status: Advance shipping (late-delivery risk flag 0).\n\nQuestion: In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "query_rewrite",
+          "usage": {
+            "prompt": 201,
+            "completion": 128,
+            "reasoning": 47
+          },
+          "latency_ms": 859.1,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_9241e9962b",
+          "model": "openai/gpt-oss-120b"
+        },
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 1874,
+            "completion": 129,
+            "reasoning": 103
+          },
+          "latency_ms": 788.5,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_3166198c1d",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "rewrites": [
+          "What are the order date and shipping date for orders that use the Same Day shipping mode and are destined for Honduras?",
+          "Retrieve the order date and shipping date for any order with shipping mode set to Same Day and destination country Honduras.",
+          "Show me the order date and shipping date for the order where the shipping mode is Same Day and the destination country is Honduras."
+        ],
+        "n_rewrites": 3
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D013",
+      "type": "multi_condition",
+      "answerable": true,
+      "wall_ms": 269.8
+    },
+    {
+      "pipeline": "rerank",
+      "question": "In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?",
+      "retrieved": [
+        {
+          "doc_id": "SHIP-same-day",
+          "text": "[SHIP-same-day] Shipping mode summary: Same Day. This summary describes all 9,737 order items (3,571 orders) shipped by Same Day in the DataCo dataset, with order dates from 2 January 2015 to 31 January 2018, representing 5.4% of all order items. Of these items, 4,454 (45.7%) were delivered late, 0 (0.0%) were shipped in advance, 4,839 (49.7%) were shipped on time and 444 (4.6%) were cancelled. The late-delivery rate of 45.7% is 9.1 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 0.00 days and actual shipping time averaged 0.48 days, an average difference of +0.48 days. By market, late-delivery rates were 44.0% for Africa, 46.4% for Europe, 48.0% for LATAM, 43.5% for Pacific Asia and 44.4% for USCA. Gross sales totalled 1,942,528.52, discounts 197,329.59, net sales 1,745,201.51 and total profit 203,018.43, a profit margin of 11.6% of net sales. Average profit per item was 18.92 for late deliveries and 22.47 for deliveries that were not late. 1,835 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,353 items), Men's Footwear (1,182 items) and Women's Apparel (1,120 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 2.862821,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-5843",
+          "text": "[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.771872,
+          "rank": 2
+        },
+        {
+          "doc_id": "SHIP-first-class",
+          "text": "[SHIP-first-class] Shipping mode summary: First Class. This summary describes all 27,814 order items (10,079 orders) shipped by First Class in the DataCo dataset, with order dates from 1 January 2015 to 31 January 2018, representing 15.4% of all order items. Of these items, 26,513 (95.3%) were delivered late, 0 (0.0%) were shipped in advance, 0 (0.0%) were shipped on time and 1,301 (4.7%) were cancelled. The late-delivery rate of 95.3% is 40.5 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 1.00 days and actual shipping time averaged 2.00 days, an average difference of +1.00 days. By market, late-delivery rates were 97.0% for Africa, 95.8% for Europe, 94.7% for LATAM, 95.1% for Pacific Asia and 95.2% for USCA. Gross sales totalled 5,674,369.65, discounts 573,925.21, net sales 5,100,451.02 and total profit 643,121.92, a profit margin of 12.6% of net sales. Average profit per item was 23.26 for late deliveries and 20.39 for deliveries that were not late. 5,102 items (18.3%) were sold at a loss. The most frequent product categories were Cleats (3,745 items), Men's Footwear (3,366 items) and Women's Apparel (3,351 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.277094,
+          "rank": 3
+        },
+        {
+          "doc_id": "REG-caribbean",
+          "text": "[REG-caribbean] Region summary: Caribbean. This summary describes all 8,318 order items (2,806 orders) delivered to the Caribbean region in the DataCo dataset, with order dates from 1 January 2015 to 12 June 2017, representing 4.6% of all order items. Of these items, 4,415 (53.1%) were delivered late, 1,997 (24.0%) were shipped in advance, 1,539 (18.5%) were shipped on time and 367 (4.4%) were cancelled. The late-delivery rate of 53.1% is 1.7 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 2.96 days and actual shipping time averaged 3.51 days, an average difference of +0.55 days. By shipping mode, late-delivery rates were 35.3% for Standard Class, 78.3% for Second Class, 94.9% for First Class and 49.7% for Same Day. Gross sales totalled 1,651,019.30, discounts 169,352.55, net sales 1,481,668.67 and total profit 171,825.64, a profit margin of 11.6% of net sales. Average profit per item was 20.01 for late deliveries and 21.38 for deliveries that were not late. 1,566 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,199 items), Men's Footwear (1,056 items) and Women's Apparel (986 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.13465,
+          "rank": 4
+        },
+        {
+          "doc_id": "SHIP-second-class",
+          "text": "[SHIP-second-class] Shipping mode summary: Second Class. This summary describes all 35,216 order items (12,778 orders) shipped by Second Class in the DataCo dataset, with order dates from 1 January 2015 to 31 January 2018, representing 19.5% of all order items. Of these items, 26,987 (76.6%) were delivered late, 0 (0.0%) were shipped in advance, 6,819 (19.4%) were shipped on time and 1,410 (4.0%) were cancelled. The late-delivery rate of 76.6% is 21.8 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 2.00 days and actual shipping time averaged 3.99 days, an average difference of +1.99 days. By market, late-delivery rates were 77.4% for Africa, 77.0% for Europe, 75.6% for LATAM, 77.2% for Pacific Asia and 76.7% for USCA. Gross sales totalled 7,145,444.68, discounts 728,925.33, net sales 6,416,528.47 and total profit 750,308.17, a profit margin of 11.7% of net sales. Average profit per item was 20.92 for late deliveries and 22.58 for deliveries that were not late. 6,529 items (18.5%) were sold at a loss. The most frequent product categories were Cleats (4,816 items), Men's Footwear (4,410 items) and Women's Apparel (4,038 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.12021,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "SHIP-same-day",
+        "ORD-5843",
+        "SHIP-first-class",
+        "REG-caribbean",
+        "SHIP-second-class"
+      ],
+      "answer": "The order was placed on 27 March 2015 and was shipped on 27 March 2015 [ORD-5843].",
+      "refused": false,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 81.65,
+        "expansion": 0.0,
+        "rerank": 1693.35,
+        "grading": 0.0,
+        "generation": 953.5,
+        "total": 2728.5
+      },
+      "tokens": {
+        "answer_prompt": 2175,
+        "answer_completion": 161,
+        "answer_reasoning": 122,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[SHIP-same-day] Shipping mode summary: Same Day. This summary describes all 9,737 order items (3,571 orders) shipped by Same Day in the DataCo dataset, with order dates from 2 January 2015 to 31 January 2018, representing 5.4% of all order items. Of these items, 4,454 (45.7%) were delivered late, 0 (0.0%) were shipped in advance, 4,839 (49.7%) were shipped on time and 444 (4.6%) were cancelled. The late-delivery rate of 45.7% is 9.1 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 0.00 days and actual shipping time averaged 0.48 days, an average difference of +0.48 days. By market, late-delivery rates were 44.0% for Africa, 46.4% for Europe, 48.0% for LATAM, 43.5% for Pacific Asia and 44.4% for USCA. Gross sales totalled 1,942,528.52, discounts 197,329.59, net sales 1,745,201.51 and total profit 203,018.43, a profit margin of 11.6% of net sales. Average profit per item was 18.92 for late deliveries and 22.47 for deliveries that were not late. 1,835 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,353 items), Men's Footwear (1,182 items) and Women's Apparel (1,120 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\n[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[SHIP-first-class] Shipping mode summary: First Class. This summary describes all 27,814 order items (10,079 orders) shipped by First Class in the DataCo dataset, with order dates from 1 January 2015 to 31 January 2018, representing 15.4% of all order items. Of these items, 26,513 (95.3%) were delivered late, 0 (0.0%) were shipped in advance, 0 (0.0%) were shipped on time and 1,301 (4.7%) were cancelled. The late-delivery rate of 95.3% is 40.5 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 1.00 days and actual shipping time averaged 2.00 days, an average difference of +1.00 days. By market, late-delivery rates were 97.0% for Africa, 95.8% for Europe, 94.7% for LATAM, 95.1% for Pacific Asia and 95.2% for USCA. Gross sales totalled 5,674,369.65, discounts 573,925.21, net sales 5,100,451.02 and total profit 643,121.92, a profit margin of 12.6% of net sales. Average profit per item was 23.26 for late deliveries and 20.39 for deliveries that were not late. 5,102 items (18.3%) were sold at a loss. The most frequent product categories were Cleats (3,745 items), Men's Footwear (3,366 items) and Women's Apparel (3,351 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\n[REG-caribbean] Region summary: Caribbean. This summary describes all 8,318 order items (2,806 orders) delivered to the Caribbean region in the DataCo dataset, with order dates from 1 January 2015 to 12 June 2017, representing 4.6% of all order items. Of these items, 4,415 (53.1%) were delivered late, 1,997 (24.0%) were shipped in advance, 1,539 (18.5%) were shipped on time and 367 (4.4%) were cancelled. The late-delivery rate of 53.1% is 1.7 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 2.96 days and actual shipping time averaged 3.51 days, an average difference of +0.55 days. By shipping mode, late-delivery rates were 35.3% for Standard Class, 78.3% for Second Class, 94.9% for First Class and 49.7% for Same Day. Gross sales totalled 1,651,019.30, discounts 169,352.55, net sales 1,481,668.67 and total profit 171,825.64, a profit margin of 11.6% of net sales. Average profit per item was 20.01 for late deliveries and 21.38 for deliveries that were not late. 1,566 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,199 items), Men's Footwear (1,056 items) and Women's Apparel (986 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\n[SHIP-second-class] Shipping mode summary: Second Class. This summary describes all 35,216 order items (12,778 orders) shipped by Second Class in the DataCo dataset, with order dates from 1 January 2015 to 31 January 2018, representing 19.5% of all order items. Of these items, 26,987 (76.6%) were delivered late, 0 (0.0%) were shipped in advance, 6,819 (19.4%) were shipped on time and 1,410 (4.0%) were cancelled. The late-delivery rate of 76.6% is 21.8 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 2.00 days and actual shipping time averaged 3.99 days, an average difference of +1.99 days. By market, late-delivery rates were 77.4% for Africa, 77.0% for Europe, 75.6% for LATAM, 77.2% for Pacific Asia and 76.7% for USCA. Gross sales totalled 7,145,444.68, discounts 728,925.33, net sales 6,416,528.47 and total profit 750,308.17, a profit margin of 11.7% of net sales. Average profit per item was 20.92 for late deliveries and 22.58 for deliveries that were not late. 6,529 items (18.5%) were sold at a loss. The most frequent product categories were Cleats (4,816 items), Men's Footwear (4,410 items) and Women's Apparel (4,038 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\nQuestion: In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 2175,
+            "completion": 161,
+            "reasoning": 122
+          },
+          "latency_ms": 953.5,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_c3da0d4bb9",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "first_stage_top": [
+          "ORD-6782",
+          "ORD-55082",
+          "REG-central-america",
+          "ORD-5843",
+          "SHIP-same-day"
+        ]
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D013",
+      "type": "multi_condition",
+      "answerable": true,
+      "wall_ms": 1776.2
+    },
+    {
+      "pipeline": "baseline",
+      "question": "In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?",
+      "retrieved": [],
+      "retrieved_ids": [],
+      "answer": "I cannot answer this question because the retrieved DataCo evidence does not contain enough information.",
+      "refused": true,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 0.0,
+        "expansion": 0.0,
+        "rerank": 0.0,
+        "grading": 0.0,
+        "generation": 580.8,
+        "total": 580.8
+      },
+      "tokens": {
+        "answer_prompt": 297,
+        "answer_completion": 65,
+        "answer_reasoning": 39,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\nNo documents were retrieved.\n\nQuestion: In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 297,
+            "completion": 65,
+            "reasoning": 39
+          },
+          "latency_ms": 580.8,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_0708ac49a5",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {},
+      "model": "openai/gpt-oss-120b",
+      "qid": "D013",
+      "type": "multi_condition",
+      "answerable": true,
+      "wall_ms": 0.5
+    },
+    {
+      "pipeline": "crag",
+      "question": "In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?",
+      "retrieved": [
+        {
+          "doc_id": "ORD-5843",
+          "text": "[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.828515,
+          "rank": 1
+        },
+        {
+          "doc_id": "REG-central-america",
+          "text": "[REG-central-america] Region summary: Central America. This summary describes all 28,341 order items (9,396 orders) delivered to the Central America region in the DataCo dataset, with order dates from 1 January 2015 to 13 June 2017, representing 15.7% of all order items. Of these items, 15,518 (54.8%) were delivered late, 6,566 (23.2%) were shipped in advance, 5,090 (18.0%) were shipped on time and 1,167 (4.1%) were cancelled. The late-delivery rate of 54.8% is 0.0 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 2.95 days and actual shipping time averaged 3.51 days, an average difference of +0.56 days. By shipping mode, late-delivery rates were 38.5% for Standard Class, 75.0% for Second Class, 95.5% for First Class and 45.7% for Same Day. Gross sales totalled 5,665,711.99, discounts 571,869.41, net sales 5,093,849.66 and total profit 616,341.57, a profit margin of 12.1% of net sales. Average profit per item was 21.77 for late deliveries and 21.71 for deliveries that were not late. 5,268 items (18.6%) were sold at a loss. The most frequent product categories were Cleats (4,035 items), Men's Footwear (3,620 items) and Women's Apparel (3,404 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.832821,
+          "rank": 2
+        }
+      ],
+      "retrieved_ids": [
+        "ORD-5843",
+        "REG-central-america"
+      ],
+      "answer": "The order was placed on 27 March 2015 and shipped on 27 March 2015 by Same Day to Honduras [ORD-5843].",
+      "refused": false,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 71.26,
+        "expansion": 0.0,
+        "rerank": 0.0,
+        "grading": 1.54,
+        "generation": 503.5,
+        "total": 576.3
+      },
+      "tokens": {
+        "answer_prompt": 1042,
+        "answer_completion": 134,
+        "answer_reasoning": 89,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": 3623,
+        "grade_completion": 859,
+        "grade_reasoning": 680
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[REG-central-america] Region summary: Central America. This summary describes all 28,341 order items (9,396 orders) delivered to the Central America region in the DataCo dataset, with order dates from 1 January 2015 to 13 June 2017, representing 15.7% of all order items. Of these items, 15,518 (54.8%) were delivered late, 6,566 (23.2%) were shipped in advance, 5,090 (18.0%) were shipped on time and 1,167 (4.1%) were cancelled. The late-delivery rate of 54.8% is 0.0 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 2.95 days and actual shipping time averaged 3.51 days, an average difference of +0.56 days. By shipping mode, late-delivery rates were 38.5% for Standard Class, 75.0% for Second Class, 95.5% for First Class and 45.7% for Same Day. Gross sales totalled 5,665,711.99, discounts 571,869.41, net sales 5,093,849.66 and total profit 616,341.57, a profit margin of 12.1% of net sales. Average profit per item was 21.77 for late deliveries and 21.71 for deliveries that were not late. 5,268 items (18.6%) were sold at a loss. The most frequent product categories were Cleats (4,035 items), Men's Footwear (3,620 items) and Women's Apparel (3,404 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\nQuestion: In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "retrieval_grade",
+          "usage": {
+            "prompt": 3623,
+            "completion": 859,
+            "reasoning": 680
+          },
+          "latency_ms": 2574.7,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_4200b3f836",
+          "model": "openai/gpt-oss-120b",
+          "text": "{\"grades\": [{\"doc_id\": \"ORD-6782\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-55082\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"REG-central-america\", \"grade\": \"partial\"}, {\"doc_id\": \"ORD-5843\", \"grade\": \"relevant\"}, {\"doc_id\": \"SHIP-same-day\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-61077\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"ORD-26276\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"REG-caribbean\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"SHIP-standard-class\", \"grade\": \"irrelevant\"}, {\"doc_id\": \"SHIP-first-class\", \"grade\": \"irrelevant\"}]}"
+        },
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 1042,
+            "completion": 134,
+            "reasoning": 89
+          },
+          "latency_ms": 503.5,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_b9a23305b9",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "crag_action": "correct",
+        "crag_rounds": [
+          {
+            "round": 1,
+            "query": "In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?",
+            "grades": {
+              "ORD-6782": "irrelevant",
+              "ORD-55082": "irrelevant",
+              "REG-central-america": "partial",
+              "ORD-5843": "relevant",
+              "SHIP-same-day": "irrelevant",
+              "ORD-61077": "irrelevant",
+              "ORD-26276": "irrelevant",
+              "REG-caribbean": "irrelevant",
+              "SHIP-standard-class": "irrelevant",
+              "SHIP-first-class": "irrelevant"
+            },
+            "parse_ok": true
+          }
+        ],
+        "crag_grading_parse_ok": true,
+        "n_relevant": 1,
+        "n_partial": 1
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D013",
+      "type": "multi_condition",
+      "answerable": true,
+      "wall_ms": 74.6
+    },
+    {
+      "pipeline": "hybrid_rerank",
+      "question": "In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?",
+      "retrieved": [
+        {
+          "doc_id": "SHIP-same-day",
+          "text": "[SHIP-same-day] Shipping mode summary: Same Day. This summary describes all 9,737 order items (3,571 orders) shipped by Same Day in the DataCo dataset, with order dates from 2 January 2015 to 31 January 2018, representing 5.4% of all order items. Of these items, 4,454 (45.7%) were delivered late, 0 (0.0%) were shipped in advance, 4,839 (49.7%) were shipped on time and 444 (4.6%) were cancelled. The late-delivery rate of 45.7% is 9.1 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 0.00 days and actual shipping time averaged 0.48 days, an average difference of +0.48 days. By market, late-delivery rates were 44.0% for Africa, 46.4% for Europe, 48.0% for LATAM, 43.5% for Pacific Asia and 44.4% for USCA. Gross sales totalled 1,942,528.52, discounts 197,329.59, net sales 1,745,201.51 and total profit 203,018.43, a profit margin of 11.6% of net sales. Average profit per item was 18.92 for late deliveries and 22.47 for deliveries that were not late. 1,835 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,353 items), Men's Footwear (1,182 items) and Women's Apparel (1,120 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 2.862821,
+          "rank": 1
+        },
+        {
+          "doc_id": "ORD-52978",
+          "text": "[ORD-52978] Order-level record: order 52978. Order 52978 was placed on 12 February 2017 by a Corporate segment customer and paid by TRANSFER. Order status: PENDING. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 5% discount of 15.00, net sales 284.98 and profit 82.64; 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 6% discount of 16.50, net sales 283.48 and profit 85.04; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 16% discount of 64.00, net sales 335.98 and profit 113.56; 2 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 18% discount of 18.00, net sales 82.00 and profit 29.52. Order totals: gross sales 1,099.94, discounts 113.50, net sales 986.44 and profit 310.76. The order was shipped on 16 February 2017 by Standard Class to La Ceiba, Atlántida, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).",
+          "score": 0.880736,
+          "rank": 2
+        },
+        {
+          "doc_id": "ORD-5843",
+          "text": "[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).",
+          "score": 0.771872,
+          "rank": 3
+        },
+        {
+          "doc_id": "PROF-shipping-on-time",
+          "text": "[PROF-shipping-on-time] Profitability summary by delivery status: Shipping on time. This summary describes all 32,196 order items (11,722 orders) with delivery status Shipping on time in the DataCo dataset, with order dates from 1 January 2015 to 31 January 2018, representing 17.8% of all order items. Scheduled shipping time averaged 2.98 days and actual shipping time averaged 2.98 days, an average difference of +0.00 days. By shipping mode, these items were 63.8% Standard Class, 21.2% Second Class and 15.0% Same Day. Gross sales totalled 6,570,026.37, discounts 664,263.54, net sales 5,905,770.97 and total profit 731,143.67, a profit margin of 12.4% of net sales. Average profit per item was 22.71, compared with 21.97 across the whole dataset. 5,970 items (18.5%) were sold at a loss. The most frequent product categories were Cleats (4,448 items), Men's Footwear (4,038 items) and Women's Apparel (3,754 items). By customer segment, items were 52.1% Consumer, 30.1% Corporate and 17.8% Home Office. The most common order statuses were COMPLETE (34.7%), PENDING_PAYMENT (22.7%) and PROCESSING (12.5%). The average discount rate was 10.1% and the average quantity per item was 2.12. These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.436181,
+          "rank": 4
+        },
+        {
+          "doc_id": "SHIP-first-class",
+          "text": "[SHIP-first-class] Shipping mode summary: First Class. This summary describes all 27,814 order items (10,079 orders) shipped by First Class in the DataCo dataset, with order dates from 1 January 2015 to 31 January 2018, representing 15.4% of all order items. Of these items, 26,513 (95.3%) were delivered late, 0 (0.0%) were shipped in advance, 0 (0.0%) were shipped on time and 1,301 (4.7%) were cancelled. The late-delivery rate of 95.3% is 40.5 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 1.00 days and actual shipping time averaged 2.00 days, an average difference of +1.00 days. By market, late-delivery rates were 97.0% for Africa, 95.8% for Europe, 94.7% for LATAM, 95.1% for Pacific Asia and 95.2% for USCA. Gross sales totalled 5,674,369.65, discounts 573,925.21, net sales 5,100,451.02 and total profit 643,121.92, a profit margin of 12.6% of net sales. Average profit per item was 23.26 for late deliveries and 20.39 for deliveries that were not late. 5,102 items (18.3%) were sold at a loss. The most frequent product categories were Cleats (3,745 items), Men's Footwear (3,366 items) and Women's Apparel (3,351 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.",
+          "score": 0.277094,
+          "rank": 5
+        }
+      ],
+      "retrieved_ids": [
+        "SHIP-same-day",
+        "ORD-52978",
+        "ORD-5843",
+        "PROF-shipping-on-time",
+        "SHIP-first-class"
+      ],
+      "answer": "The order placed on 27 March 2015 was shipped on 27 March 2015 by Same Day to Honduras (Tegucigalpa, Francisco Morazán)【ORD-5843】.",
+      "refused": false,
+      "finish_reason": "stop",
+      "timing_ms": {
+        "retrieval": 71.85,
+        "expansion": 0.0,
+        "rerank": 1665.4,
+        "grading": 0.0,
+        "generation": 896.8,
+        "total": 2634.05
+      },
+      "tokens": {
+        "answer_prompt": 2151,
+        "answer_completion": 152,
+        "answer_reasoning": 96,
+        "rewrite_prompt": null,
+        "rewrite_completion": null,
+        "rewrite_reasoning": null,
+        "grade_prompt": null,
+        "grade_completion": null,
+        "grade_reasoning": null
+      },
+      "prompt_messages": [
+        {
+          "role": "system",
+          "content": "You are a supply-chain delivery-risk analyst. You answer questions using ONLY the DataCo documents provided in the user message.\n\nRules:\n1. Use only facts stated in the provided documents. Do not use outside knowledge and do not make assumptions.\n2. After every factual statement, cite the supporting document ID in square brackets exactly as it appears at the start of that document, for example [SHIP-first-class] or [ORD-12345]. Cite only IDs of documents that were provided.\n3. Report numbers exactly as written in the documents.\n4. Describe observed patterns only. Do not claim that any factor caused a delay or a loss.\n5. If the provided documents do not contain the information needed to answer the question, reply with exactly the following sentence and nothing else:\nI cannot answer this question because the retrieved DataCo evidence does not contain enough information.\n6. Be concise: answer in at most five sentences."
+        },
+        {
+          "role": "user",
+          "content": "Documents:\n\n[SHIP-same-day] Shipping mode summary: Same Day. This summary describes all 9,737 order items (3,571 orders) shipped by Same Day in the DataCo dataset, with order dates from 2 January 2015 to 31 January 2018, representing 5.4% of all order items. Of these items, 4,454 (45.7%) were delivered late, 0 (0.0%) were shipped in advance, 4,839 (49.7%) were shipped on time and 444 (4.6%) were cancelled. The late-delivery rate of 45.7% is 9.1 percentage points lower than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 0.00 days and actual shipping time averaged 0.48 days, an average difference of +0.48 days. By market, late-delivery rates were 44.0% for Africa, 46.4% for Europe, 48.0% for LATAM, 43.5% for Pacific Asia and 44.4% for USCA. Gross sales totalled 1,942,528.52, discounts 197,329.59, net sales 1,745,201.51 and total profit 203,018.43, a profit margin of 11.6% of net sales. Average profit per item was 18.92 for late deliveries and 22.47 for deliveries that were not late. 1,835 items (18.8%) were sold at a loss. The most frequent product categories were Cleats (1,353 items), Men's Footwear (1,182 items) and Women's Apparel (1,120 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\n[ORD-52978] Order-level record: order 52978. Order 52978 was placed on 12 February 2017 by a Corporate segment customer and paid by TRANSFER. Order status: PENDING. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 5% discount of 15.00, net sales 284.98 and profit 82.64; 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 6% discount of 16.50, net sales 283.48 and profit 85.04; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 16% discount of 64.00, net sales 335.98 and profit 113.56; 2 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 18% discount of 18.00, net sales 82.00 and profit 29.52. Order totals: gross sales 1,099.94, discounts 113.50, net sales 986.44 and profit 310.76. The order was shipped on 16 February 2017 by Standard Class to La Ceiba, Atlántida, Honduras (Central America region, LATAM market). Scheduled shipping time was 4 days and actual shipping time was 4 days, exactly as scheduled. Delivery status: Shipping on time (late-delivery risk flag 0).\n\n[ORD-5843] Order-level record: order 5843. Order 5843 was placed on 27 March 2015 by a Consumer segment customer and paid by TRANSFER. Order status: SUSPECTED_FRAUD. It contained 4 items: 1 x Diamondback Women's Serene Classic Comfort Bi (Camping & Hiking category, Fan Shop department) at a unit price of 299.98 with a 15% discount of 45.00, net sales 254.98 and profit 76.49; 1 x Field & Stream Sportsman 16 Gun Fire Safe (Fishing category, Fan Shop department) at a unit price of 399.98 with a 18% discount of 72.00, net sales 327.98 and profit 157.43; 1 x Nike Men's Dri-FIT Victory Golf Polo (Women's Apparel category, Golf department) at a unit price of 50.00 with a 25% discount of 12.50, net sales 37.50 and profit 18.00; 1 x Pelican Sunstream 100 Kayak (Water Sports category, Fan Shop department) at a unit price of 199.99 with a 5% discount of 10.00, net sales 189.99 and profit -13.49. Order totals: gross sales 949.95, discounts 139.50, net sales 810.45 and profit 238.43. The order was shipped on 27 March 2015 by Same Day to Tegucigalpa, Francisco Morazán, Honduras (Central America region, LATAM market). Scheduled shipping time was 0 days and actual shipping time was 0 days, exactly as scheduled. Delivery status: Shipping canceled (late-delivery risk flag 0).\n\n[PROF-shipping-on-time] Profitability summary by delivery status: Shipping on time. This summary describes all 32,196 order items (11,722 orders) with delivery status Shipping on time in the DataCo dataset, with order dates from 1 January 2015 to 31 January 2018, representing 17.8% of all order items. Scheduled shipping time averaged 2.98 days and actual shipping time averaged 2.98 days, an average difference of +0.00 days. By shipping mode, these items were 63.8% Standard Class, 21.2% Second Class and 15.0% Same Day. Gross sales totalled 6,570,026.37, discounts 664,263.54, net sales 5,905,770.97 and total profit 731,143.67, a profit margin of 12.4% of net sales. Average profit per item was 22.71, compared with 21.97 across the whole dataset. 5,970 items (18.5%) were sold at a loss. The most frequent product categories were Cleats (4,448 items), Men's Footwear (4,038 items) and Women's Apparel (3,754 items). By customer segment, items were 52.1% Consumer, 30.1% Corporate and 17.8% Home Office. The most common order statuses were COMPLETE (34.7%), PENDING_PAYMENT (22.7%) and PROCESSING (12.5%). The average discount rate was 10.1% and the average quantity per item was 2.12. These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\n[SHIP-first-class] Shipping mode summary: First Class. This summary describes all 27,814 order items (10,079 orders) shipped by First Class in the DataCo dataset, with order dates from 1 January 2015 to 31 January 2018, representing 15.4% of all order items. Of these items, 26,513 (95.3%) were delivered late, 0 (0.0%) were shipped in advance, 0 (0.0%) were shipped on time and 1,301 (4.7%) were cancelled. The late-delivery rate of 95.3% is 40.5 percentage points higher than the dataset-wide rate of 54.8%. Scheduled shipping time averaged 1.00 days and actual shipping time averaged 2.00 days, an average difference of +1.00 days. By market, late-delivery rates were 97.0% for Africa, 95.8% for Europe, 94.7% for LATAM, 95.1% for Pacific Asia and 95.2% for USCA. Gross sales totalled 5,674,369.65, discounts 573,925.21, net sales 5,100,451.02 and total profit 643,121.92, a profit margin of 12.6% of net sales. Average profit per item was 23.26 for late deliveries and 20.39 for deliveries that were not late. 5,102 items (18.3%) were sold at a loss. The most frequent product categories were Cleats (3,745 items), Men's Footwear (3,366 items) and Women's Apparel (3,351 items). These figures describe observed patterns in the DataCo data and do not by themselves establish the cause of late deliveries.\n\nQuestion: In the order records, what are the order date and shipping date for the order with a shipping mode of Same Day and a destination country of Honduras?"
+        }
+      ],
+      "llm_calls": [
+        {
+          "call_role": "answer_generation",
+          "usage": {
+            "prompt": 2151,
+            "completion": 152,
+            "reasoning": 96
+          },
+          "latency_ms": 896.8,
+          "cached": true,
+          "finish_reason": "stop",
+          "system_fingerprint": "fp_e1a78f200e",
+          "model": "openai/gpt-oss-120b"
+        }
+      ],
+      "cached": true,
+      "extra": {
+        "dense_top": [
+          "ORD-6782",
+          "ORD-55082",
+          "REG-central-america",
+          "ORD-5843",
+          "SHIP-same-day"
+        ],
+        "bm25_top": [
+          "ORD-55082",
+          "ORD-5843",
+          "ORD-6782",
+          "ORD-52978",
+          "ORD-59765"
+        ],
+        "fused_top": [
+          "ORD-55082",
+          "ORD-6782",
+          "ORD-5843",
+          "SHIP-same-day",
+          "ORD-61077"
+        ]
+      },
+      "model": "openai/gpt-oss-120b",
+      "qid": "D013",
+      "type": "multi_condition",
+      "answerable": true,
+      "wall_ms": 1739.4
+    }
+  ],
+  "scores": [
+    {
+      "qid": "D013",
+      "pipeline": "naive",
+      "type": "multi_condition",
+      "answerable": true,
+      "refused": false,
+      "semantic_sim": 0.9642629027,
+      "answer_correctness": 0.9821314514,
+      "num_precision": 1.0,
+      "num_recall": 1.0,
+      "n_generated_numbers": 4,
+      "n_reference_numbers": 4,
+      "n_citations": 1,
+      "citation_validity": 1.0,
+      "citation_support": 1.0,
+      "evidence_hit": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_mrr": 0.25,
+      "correct": 1,
+      "false_refusal": 0,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 67.9,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 0.0,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 1221.5,
+      "latency_total_ms": 1289.4,
+      "tokens_answer_prompt": 1994,
+      "tokens_answer_completion": 137,
+      "tokens_answer_reasoning": 98,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 2229,
+      "cached": true,
+      "semantic_similarity": 0.9642627871,
+      "rouge_l": 0.9375,
+      "bleu": 0.7828785637,
+      "string_similarity": 0.7926829268,
+      "answer_relevancy": 0.8066366315,
+      "grounded_faithfulness": 1.0,
+      "grounded_n_claims": 1,
+      "grounded_n_supported": 1,
+      "faithfulness": 1.0,
+      "n_claims": 1.0,
+      "n_supported": 1.0,
+      "numeric_grounding": 1.0,
+      "context_precision": 0.2,
+      "context_recall": 1.0,
+      "context_precision_text": 0.9166666666,
+      "context_recall_text": 1.0,
+      "hallucination_rate": 0.0,
+      "hallucinated": 0.0
+    },
+    {
+      "qid": "D013",
+      "pipeline": "hybrid",
+      "type": "multi_condition",
+      "answerable": true,
+      "refused": false,
+      "semantic_sim": 0.87593925,
+      "answer_correctness": 0.8225850096,
+      "num_precision": 1.0,
+      "num_recall": 1.0,
+      "n_generated_numbers": 4,
+      "n_reference_numbers": 4,
+      "n_citations": 1,
+      "citation_validity": 1.0,
+      "citation_support": 1.0,
+      "evidence_hit": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_mrr": 0.3333333333,
+      "correct": 1,
+      "false_refusal": 0,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 93.83,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 0.0,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 873.8,
+      "latency_total_ms": 967.63,
+      "tokens_answer_prompt": 1866,
+      "tokens_answer_completion": 177,
+      "tokens_answer_reasoning": 125,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 2168,
+      "cached": true,
+      "semantic_similarity": 0.8759392216,
+      "rouge_l": 0.7317073171,
+      "bleu": 0.3703046834,
+      "string_similarity": 0.4961832061,
+      "answer_relevancy": 0.8683863878,
+      "grounded_faithfulness": 1.0,
+      "grounded_n_claims": 1,
+      "grounded_n_supported": 1,
+      "faithfulness": 1.0,
+      "n_claims": 1.0,
+      "n_supported": 1.0,
+      "numeric_grounding": 1.0,
+      "context_precision": 0.2,
+      "context_recall": 1.0,
+      "context_precision_text": 0.95,
+      "context_recall_text": 1.0,
+      "hallucination_rate": 0.0,
+      "hallucinated": 0.0
+    },
+    {
+      "qid": "D013",
+      "pipeline": "multiquery",
+      "type": "multi_condition",
+      "answerable": true,
+      "refused": true,
+      "semantic_sim": 0.7153547406,
+      "answer_correctness": 0.0,
+      "num_precision": null,
+      "num_recall": 0.0,
+      "n_generated_numbers": 0,
+      "n_reference_numbers": 4,
+      "n_citations": 0,
+      "citation_validity": null,
+      "citation_support": null,
+      "evidence_hit": 0.0,
+      "evidence_recall": 0.0,
+      "evidence_mrr": 0.0,
+      "correct": 0,
+      "false_refusal": 1,
+      "decision_correct": 0,
+      "latency_retrieval_ms": 267.36,
+      "latency_expansion_ms": 859.1,
+      "latency_rerank_ms": 0.0,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 788.5,
+      "latency_total_ms": 1914.96,
+      "tokens_answer_prompt": 1874,
+      "tokens_answer_completion": 129,
+      "tokens_answer_reasoning": 103,
+      "tokens_rewrite_prompt": 201.0,
+      "tokens_rewrite_completion": 128.0,
+      "tokens_rewrite_reasoning": 47.0,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 2482,
+      "cached": true,
+      "semantic_similarity": 0.7153546785,
+      "rouge_l": 0.0666666667,
+      "bleu": 0.0244559394,
+      "string_similarity": 0.2307692308,
+      "answer_relevancy": 0.0,
+      "grounded_faithfulness": 1.0,
+      "grounded_n_claims": 0,
+      "grounded_n_supported": 0,
+      "faithfulness": 1.0,
+      "n_claims": null,
+      "n_supported": null,
+      "numeric_grounding": null,
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "context_precision_text": 0.8666666666,
+      "context_recall_text": 1.0,
+      "hallucination_rate": 0.0,
+      "hallucinated": 0.0
+    },
+    {
+      "qid": "D013",
+      "pipeline": "rerank",
+      "type": "multi_condition",
+      "answerable": true,
+      "refused": false,
+      "semantic_sim": 0.9642629027,
+      "answer_correctness": 0.9821314514,
+      "num_precision": 1.0,
+      "num_recall": 1.0,
+      "n_generated_numbers": 4,
+      "n_reference_numbers": 4,
+      "n_citations": 1,
+      "citation_validity": 1.0,
+      "citation_support": 1.0,
+      "evidence_hit": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_mrr": 0.5,
+      "correct": 1,
+      "false_refusal": 0,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 81.65,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 1693.35,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 953.5,
+      "latency_total_ms": 2728.5,
+      "tokens_answer_prompt": 2175,
+      "tokens_answer_completion": 161,
+      "tokens_answer_reasoning": 122,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 2458,
+      "cached": true,
+      "semantic_similarity": 0.9642627871,
+      "rouge_l": 0.9375,
+      "bleu": 0.7828785637,
+      "string_similarity": 0.7926829268,
+      "answer_relevancy": 0.8066366315,
+      "grounded_faithfulness": 1.0,
+      "grounded_n_claims": 1,
+      "grounded_n_supported": 1,
+      "faithfulness": 1.0,
+      "n_claims": 1.0,
+      "n_supported": 1.0,
+      "numeric_grounding": 1.0,
+      "context_precision": 0.2,
+      "context_recall": 1.0,
+      "context_precision_text": 0.5,
+      "context_recall_text": 1.0,
+      "hallucination_rate": 0.0,
+      "hallucinated": 0.0
+    },
+    {
+      "qid": "D013",
+      "pipeline": "baseline",
+      "type": "multi_condition",
+      "answerable": true,
+      "refused": true,
+      "semantic_sim": 0.7153547406,
+      "answer_correctness": 0.0,
+      "num_precision": null,
+      "num_recall": 0.0,
+      "n_generated_numbers": 0,
+      "n_reference_numbers": 4,
+      "n_citations": 0,
+      "citation_validity": null,
+      "citation_support": null,
+      "evidence_hit": null,
+      "evidence_recall": null,
+      "evidence_mrr": null,
+      "correct": 0,
+      "false_refusal": 1,
+      "decision_correct": 0,
+      "latency_retrieval_ms": 0.0,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 0.0,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 580.8,
+      "latency_total_ms": 580.8,
+      "tokens_answer_prompt": 297,
+      "tokens_answer_completion": 65,
+      "tokens_answer_reasoning": 39,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 401,
+      "cached": true,
+      "semantic_similarity": 0.7153546785,
+      "rouge_l": 0.0666666667,
+      "bleu": 0.0244559394,
+      "string_similarity": 0.2307692308,
+      "answer_relevancy": 0.0,
+      "grounded_faithfulness": 1.0,
+      "grounded_n_claims": 0,
+      "grounded_n_supported": 0,
+      "faithfulness": null,
+      "n_claims": null,
+      "n_supported": null,
+      "numeric_grounding": null,
+      "context_precision": null,
+      "context_recall": null,
+      "context_precision_text": null,
+      "context_recall_text": null,
+      "hallucination_rate": null,
+      "hallucinated": 0.0
+    },
+    {
+      "qid": "D013",
+      "pipeline": "crag",
+      "type": "multi_condition",
+      "answerable": true,
+      "refused": false,
+      "semantic_sim": 0.9004428387,
+      "answer_correctness": 0.8619861252,
+      "num_precision": 1.0,
+      "num_recall": 1.0,
+      "n_generated_numbers": 4,
+      "n_reference_numbers": 4,
+      "n_citations": 1,
+      "citation_validity": 1.0,
+      "citation_support": 1.0,
+      "evidence_hit": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_mrr": 1.0,
+      "correct": 1,
+      "false_refusal": 0,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 71.26,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 0.0,
+      "latency_grading_ms": 1.54,
+      "latency_generation_ms": 503.5,
+      "latency_total_ms": 576.3,
+      "tokens_answer_prompt": 1042,
+      "tokens_answer_completion": 134,
+      "tokens_answer_reasoning": 89,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": 3623.0,
+      "tokens_grade_completion": 859.0,
+      "tokens_grade_reasoning": 680.0,
+      "tokens_total": 6427,
+      "cached": true,
+      "semantic_similarity": 0.9004427412,
+      "rouge_l": 0.7777777778,
+      "bleu": 0.5102002549,
+      "string_similarity": 0.5588235294,
+      "answer_relevancy": 0.8721579313,
+      "grounded_faithfulness": 1.0,
+      "grounded_n_claims": 1,
+      "grounded_n_supported": 1,
+      "faithfulness": 1.0,
+      "n_claims": 1.0,
+      "n_supported": 1.0,
+      "numeric_grounding": 1.0,
+      "context_precision": 0.5,
+      "context_recall": 1.0,
+      "context_precision_text": 0.9999999999,
+      "context_recall_text": 1.0,
+      "hallucination_rate": 0.0,
+      "hallucinated": 0.0
+    },
+    {
+      "qid": "D013",
+      "pipeline": "hybrid_rerank",
+      "type": "multi_condition",
+      "answerable": true,
+      "refused": false,
+      "semantic_sim": 0.8753067851,
+      "answer_correctness": 0.7890047439,
+      "num_precision": 1.0,
+      "num_recall": 1.0,
+      "n_generated_numbers": 4,
+      "n_reference_numbers": 4,
+      "n_citations": 1,
+      "citation_validity": 1.0,
+      "citation_support": 1.0,
+      "evidence_hit": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_mrr": 0.3333333333,
+      "correct": 1,
+      "false_refusal": 0,
+      "decision_correct": 1,
+      "latency_retrieval_ms": 71.85,
+      "latency_expansion_ms": 0.0,
+      "latency_rerank_ms": 1665.4,
+      "latency_grading_ms": 0.0,
+      "latency_generation_ms": 896.8,
+      "latency_total_ms": 2634.05,
+      "tokens_answer_prompt": 2151,
+      "tokens_answer_completion": 152,
+      "tokens_answer_reasoning": 96,
+      "tokens_rewrite_prompt": null,
+      "tokens_rewrite_completion": null,
+      "tokens_rewrite_reasoning": null,
+      "tokens_grade_prompt": null,
+      "tokens_grade_completion": null,
+      "tokens_grade_reasoning": null,
+      "tokens_total": 2399,
+      "cached": true,
+      "semantic_similarity": 0.8753067562,
+      "rouge_l": 0.6666666667,
+      "bleu": 0.3418502575,
+      "string_similarity": 0.3769230769,
+      "answer_relevancy": 0.8609721065,
+      "grounded_faithfulness": 1.0,
+      "grounded_n_claims": 1,
+      "grounded_n_supported": 1,
+      "faithfulness": 1.0,
+      "n_claims": 1.0,
+      "n_supported": 1.0,
+      "numeric_grounding": 1.0,
+      "context_precision": 0.2,
+      "context_recall": 1.0,
+      "context_precision_text": 0.5833333333,
+      "context_recall_text": 1.0,
+      "hallucination_rate": 0.0,
+      "hallucinated": 0.0
+    }
+  ]
+}
