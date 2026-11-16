@@ -1,0 +1,6 @@
+﻿condition_label,correct,answer_correctness,num_precision,num_recall,citation_validity,citation_support,evidence_hit,evidence_recall,refused,latency_retrieval_ms,latency_expansion_ms,latency_generation_ms,latency_total_ms,tokens_total
+Baseline - no retrieval,0.2,0.0,,0.0,,,,,1.0,0.0,0.0,655.54,661.284,390.2
+RAG 1 - Naive,0.8,0.8245890569506269,0.95,0.975,1.0,1.0,1.0,1.0,0.2,178.726,0.0,1120.26,1302.916,2335.2
+RAG 2 - Hybrid,0.8,0.7721687551527034,0.9444444444444444,0.95,1.0,0.8928571428571428,1.0,1.0,0.2,155.67000000000002,0.0,1065.34,1228.89,2302.2
+RAG 3 - Multi-Query,0.6,0.5738314040195145,0.8717948717948718,0.725,1.0,1.0,0.75,0.75,0.4,688.3779999999999,981.5799999999999,1038.16,2735.248,2813.2
+RAG 4 - Reranking,0.8,0.8158104500429515,0.9318181818181819,0.975,1.0,1.0,1.0,1.0,0.2,139.982,0.0,1172.66,6122.562,2472.8
