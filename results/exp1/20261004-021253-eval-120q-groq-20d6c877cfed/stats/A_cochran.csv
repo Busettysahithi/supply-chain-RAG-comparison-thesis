@@ -1,0 +1,7 @@
+metric,primary,n,Q,p,rates
+correct,True,120,6.267605633802817,0.2810436975767584,"{""naive"": 0.7, ""hybrid"": 0.75, ""multiquery"": 0.7333, ""rerank"": 0.7167, ""crag"": 0.7833, ""hybrid_rerank"": 0.7333}"
+hallucinated,False,96,14.72508591065292,0.011603915296184798,"{""naive"": 0.3021, ""hybrid"": 0.2604, ""multiquery"": 0.3333, ""rerank"": 0.2396, ""crag"": 0.3958, ""hybrid_rerank"": 0.2917}"
+decision_correct,False,120,16.39917695473251,0.005792169509793558,"{""naive"": 0.8167, ""hybrid"": 0.8333, ""multiquery"": 0.8667, ""rerank"": 0.825, ""crag"": 0.9333, ""hybrid_rerank"": 0.8667}"
+correct_refusal,False,24,8.076923076923077,0.15204689000577415,"{""naive"": 0.9167, ""hybrid"": 0.9167, ""multiquery"": 0.9167, ""rerank"": 0.9583, ""crag"": 1.0, ""hybrid_rerank"": 0.9167}"
+false_refusal,False,96,14.0,0.01560941610026691,"{""naive"": 0.2083, ""hybrid"": 0.1875, ""multiquery"": 0.1458, ""rerank"": 0.2083, ""crag"": 0.0833, ""hybrid_rerank"": 0.1458}"
+evidence_hit,False,96,28.03921568627451,3.576187362373903e-05,"{""naive"": 0.8646, ""hybrid"": 0.9583, ""multiquery"": 0.8958, ""rerank"": 0.9167, ""crag"": 0.9792, ""hybrid_rerank"": 0.9688}"

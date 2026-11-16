@@ -1,0 +1,357 @@
+# Statistical summary: run 20261004-021253-eval-120q-groq-20d6c877cfed
+
+## Analysis A: 4 RAG architectures (Friedman / Cochran's Q, alpha = 0.05)
+
+| metric                 | primary   |   n |   k |     chi2 |          p |   kendall_w | mean_ranks                                                                                                           |
+|:-----------------------|:----------|----:|----:|---------:|-----------:|------------:|:---------------------------------------------------------------------------------------------------------------------|
+| faithfulness           | True      |  96 |   6 |  21.99   | 0.000526   |    0.04581  | {"naive": 3.6146, "hybrid": 3.7031, "multiquery": 3.4219, "rerank": 3.7448, "crag": 3.1198, "hybrid_rerank": 3.3958} |
+| hallucination_rate     | False     |  96 |   6 |  21.99   | 0.000526   |    0.04581  | {"naive": 3.3854, "hybrid": 3.2969, "multiquery": 3.5781, "rerank": 3.2552, "crag": 3.8802, "hybrid_rerank": 3.6042} |
+| grounded_faithfulness  | False     |  96 |   6 |  18.5    | 0.002386   |    0.03853  | {"naive": 3.599, "hybrid": 3.6719, "multiquery": 3.4479, "rerank": 3.724, "crag": 3.1146, "hybrid_rerank": 3.4427}   |
+| answer_relevancy       | False     |  96 |   6 |   7.152  | 0.2096     |    0.0149   | {"naive": 3.25, "hybrid": 3.349, "multiquery": 3.5469, "rerank": 3.3854, "crag": 3.8333, "hybrid_rerank": 3.6354}    |
+| context_precision      | True      |  96 |   6 | 291.4    | 7.003e-61  |    0.6071   | {"naive": 3.0781, "hybrid": 3.0052, "multiquery": 3.1875, "rerank": 3.0521, "crag": 5.5, "hybrid_rerank": 3.1771}    |
+| context_recall         | True      |  96 |   6 |  20.36   | 0.001069   |    0.04242  | {"naive": 3.4115, "hybrid": 3.3438, "multiquery": 3.5365, "rerank": 3.3906, "crag": 3.7865, "hybrid_rerank": 3.5312} |
+| answer_correctness     | True      |  96 |   6 |   0.8093 | 0.9764     |    0.001686 | {"naive": 3.4323, "hybrid": 3.5052, "multiquery": 3.4792, "rerank": 3.4167, "crag": 3.5885, "hybrid_rerank": 3.5781} |
+| num_precision          | False     |  59 |   6 |   1.739  | 0.8839     |    0.005895 | {"naive": 3.5593, "hybrid": 3.5085, "multiquery": 3.4661, "rerank": 3.5593, "crag": 3.4576, "hybrid_rerank": 3.4492} |
+| num_recall             | False     |  93 |   6 |   7.157  | 0.2092     |    0.01539  | {"naive": 3.4677, "hybrid": 3.3387, "multiquery": 3.543, "rerank": 3.4086, "crag": 3.7204, "hybrid_rerank": 3.5215}  |
+| citation_validity      | False     |  59 |   6 |   0      | 1          |    0        | {}                                                                                                                   |
+| citation_support       | False     |  59 |   6 |  11.25   | 0.04664    |    0.03814  | {"naive": 3.5678, "hybrid": 3.322, "multiquery": 3.5678, "rerank": 3.5763, "crag": 3.5, "hybrid_rerank": 3.4661}     |
+| evidence_recall        | False     |  96 |   6 |  20.36   | 0.001069   |    0.04242  | {"naive": 3.4115, "hybrid": 3.3438, "multiquery": 3.5365, "rerank": 3.3906, "crag": 3.7865, "hybrid_rerank": 3.5312} |
+| evidence_mrr           | False     |  96 |   6 |  25.33   | 0.0001201  |    0.05278  | {"naive": 3.3698, "hybrid": 3.5573, "multiquery": 3.3073, "rerank": 3.375, "crag": 3.8125, "hybrid_rerank": 3.5781}  |
+| numeric_grounding      | False     |  61 |   6 |   3.143  | 0.678      |    0.0103   | {"naive": 3.4836, "hybrid": 3.4344, "multiquery": 3.5, "rerank": 3.5984, "crag": 3.4508, "hybrid_rerank": 3.5328}    |
+| context_precision_text | False     |  96 |   6 |   9.984  | 0.07568    |    0.0208   | {"naive": 3.75, "hybrid": 3.2708, "multiquery": 3.4479, "rerank": 3.7604, "crag": 3.2083, "hybrid_rerank": 3.5625}   |
+| context_recall_text    | False     |  96 |   6 |  21.93   | 0.0005391  |    0.04569  | {"naive": 3.3802, "hybrid": 3.599, "multiquery": 3.3802, "rerank": 3.474, "crag": 3.599, "hybrid_rerank": 3.5677}    |
+| semantic_similarity    | False     |  96 |   6 |   1.899  | 0.863      |    0.003955 | {"naive": 3.3646, "hybrid": 3.4479, "multiquery": 3.5833, "rerank": 3.401, "crag": 3.6354, "hybrid_rerank": 3.5677}  |
+| rouge_l                | False     |  96 |   6 |   4.821  | 0.4381     |    0.01004  | {"naive": 3.2656, "hybrid": 3.5469, "multiquery": 3.7344, "rerank": 3.3281, "crag": 3.5573, "hybrid_rerank": 3.5677} |
+| bleu                   | False     |  96 |   6 |   1.295  | 0.9354     |    0.002698 | {"naive": 3.4219, "hybrid": 3.4948, "multiquery": 3.5365, "rerank": 3.401, "crag": 3.6458, "hybrid_rerank": 3.5}     |
+| string_similarity      | False     |  96 |   6 |   8.05   | 0.1535     |    0.01677  | {"naive": 3.1771, "hybrid": 3.4479, "multiquery": 3.5156, "rerank": 3.401, "crag": 3.8646, "hybrid_rerank": 3.5938}  |
+| latency_total_ms       | False     | 120 |   6 | 505.3    | 5.868e-107 |    0.8421   | {"naive": 1.4667, "hybrid": 1.6167, "multiquery": 3.075, "rerank": 4.6333, "crag": 5.575, "hybrid_rerank": 4.6333}   |
+| latency_retrieval_ms   | False     | 120 |   6 | 281.1    | 1.142e-58  |    0.4685   | {"naive": 2.7083, "hybrid": 2.6917, "multiquery": 5.9833, "rerank": 2.7, "crag": 3.6917, "hybrid_rerank": 3.225}     |
+| tokens_total           | False     | 120 |   6 | 440.5    | 5.477e-93  |    0.7342   | {"naive": 2.7625, "hybrid": 2.1042, "multiquery": 4.9833, "rerank": 2.7292, "crag": 6.0, "hybrid_rerank": 2.4208}    |
+
+| metric           | primary   |   n |      Q |         p | rates                                                                                                                |
+|:-----------------|:----------|----:|-------:|----------:|:---------------------------------------------------------------------------------------------------------------------|
+| correct          | True      | 120 |  6.268 | 0.281     | {"naive": 0.7, "hybrid": 0.75, "multiquery": 0.7333, "rerank": 0.7167, "crag": 0.7833, "hybrid_rerank": 0.7333}      |
+| hallucinated     | False     |  96 | 14.73  | 0.0116    | {"naive": 0.3021, "hybrid": 0.2604, "multiquery": 0.3333, "rerank": 0.2396, "crag": 0.3958, "hybrid_rerank": 0.2917} |
+| decision_correct | False     | 120 | 16.4   | 0.005792  | {"naive": 0.8167, "hybrid": 0.8333, "multiquery": 0.8667, "rerank": 0.825, "crag": 0.9333, "hybrid_rerank": 0.8667}  |
+| correct_refusal  | False     |  24 |  8.077 | 0.152     | {"naive": 0.9167, "hybrid": 0.9167, "multiquery": 0.9167, "rerank": 0.9583, "crag": 1.0, "hybrid_rerank": 0.9167}    |
+| false_refusal    | False     |  96 | 14     | 0.01561   | {"naive": 0.2083, "hybrid": 0.1875, "multiquery": 0.1458, "rerank": 0.2083, "crag": 0.0833, "hybrid_rerank": 0.1458} |
+| evidence_hit     | False     |  96 | 28.04  | 3.576e-05 | {"naive": 0.8646, "hybrid": 0.9583, "multiquery": 0.8958, "rerank": 0.9167, "crag": 0.9792, "hybrid_rerank": 0.9688} |
+
+### Pairwise (Holm-adjusted), only where the omnibus test was significant
+
+| metric                | a          | b             |   n |   median_diff |    mean_diff |      W |         p |   rank_biserial |   rb_ci_low |   rb_ci_high |    p_holm | significant   |
+|:----------------------|:-----------|:--------------|----:|--------------:|-------------:|-------:|----------:|----------------:|------------:|-------------:|----------:|:--------------|
+| faithfulness          | naive      | hybrid        |  96 |         0     |    -0.04045  |  940.5 | 0.328     |       -0.3867   |   -0.7143   |      0.03823 | 1         | False         |
+| faithfulness          | naive      | multiquery    |  96 |         0     |     0.01545  |  842   | 0.4075    |        0.1867   |   -0.2692   |      0.6496  | 1         | False         |
+| faithfulness          | naive      | rerank        |  96 |         0     |    -0.03132  |  894   | 0.3703    |       -0.2934   |   -0.6834   |      0.1834  | 1         | False         |
+| faithfulness          | naive      | crag          |  96 |         0     |     0.06555  |  583.5 | 0.001458  |        0.492    |    0.1253   |      0.8254  | 0.01895   | True          |
+| faithfulness          | naive      | hybrid_rerank |  96 |         0     |     0.02014  |  928   | 0.2396    |        0.1218   |   -0.3134   |      0.5238  | 1         | False         |
+| faithfulness          | hybrid     | multiquery    |  96 |         0     |     0.0559   |  778   | 0.03529   |        0.4839   |    0.1034   |      0.7931  | 0.3882    | False         |
+| faithfulness          | hybrid     | rerank        |  96 |         0     |     0.009127 |  953   | 0.769     |        0.07333  |   -0.4072   |      0.4971  | 1         | False         |
+| faithfulness          | hybrid     | crag          |  96 |         0     |     0.106    |  587.5 | 0.001546  |        0.7023   |    0.3979   |      0.9198  | 0.01895   | True          |
+| faithfulness          | hybrid     | hybrid_rerank |  96 |         0     |     0.06059  |  724   | 0.06713   |        0.455    |    0.03886  |      0.7908  | 0.6042    | False         |
+| faithfulness          | multiquery | rerank        |  96 |         0     |    -0.04678  |  722.5 | 0.0486    |       -0.4557   |   -0.78     |     -0.064   | 0.486     | False         |
+| faithfulness          | multiquery | crag          |  96 |         0     |     0.0501   |  792.5 | 0.074     |        0.4368   |    0.04359  |      0.7607  | 0.6042    | False         |
+| faithfulness          | multiquery | hybrid_rerank |  96 |         0     |     0.004687 | 1286   | 0.8832    |        0.008913 |   -0.3915   |      0.381   | 1         | False         |
+| faithfulness          | rerank     | crag          |  96 |         0     |     0.09688  |  394   | 0.0003406 |        0.7287   |    0.4322   |      0.9376  | 0.005109  | True          |
+| faithfulness          | rerank     | hybrid_rerank |  96 |         0     |     0.05146  |   87   | 0.001287  |        0.9048   |    0.6      |      1       | 0.01802   | True          |
+| faithfulness          | crag       | hybrid_rerank |  96 |         0     |    -0.04541  |  817.5 | 0.09413   |       -0.3218   |   -0.7056   |      0.08824 | 0.6589    | False         |
+| hallucination_rate    | naive      | hybrid        |  96 |         0     |     0.04045  |  940.5 | 0.328     |        0.3867   |   -0.03823  |      0.7143  | 1         | False         |
+| hallucination_rate    | naive      | multiquery    |  96 |         0     |    -0.01545  |  842   | 0.4075    |       -0.1867   |   -0.6496   |      0.2692  | 1         | False         |
+| hallucination_rate    | naive      | rerank        |  96 |         0     |     0.03132  |  894   | 0.3703    |        0.2934   |   -0.1834   |      0.6834  | 1         | False         |
+| hallucination_rate    | naive      | crag          |  96 |         0     |    -0.06555  |  583.5 | 0.001458  |       -0.492    |   -0.8254   |     -0.1253  | 0.01895   | True          |
+| hallucination_rate    | naive      | hybrid_rerank |  96 |         0     |    -0.02014  |  927.5 | 0.2387    |       -0.1241   |   -0.5248   |      0.3101  | 1         | False         |
+| hallucination_rate    | hybrid     | multiquery    |  96 |         0     |    -0.0559   |  778   | 0.03529   |       -0.4839   |   -0.7931   |     -0.1034  | 0.3882    | False         |
+| hallucination_rate    | hybrid     | rerank        |  96 |         0     |    -0.009127 |  953.5 | 0.7708    |       -0.07667  |   -0.5      |      0.4072  | 1         | False         |
+| hallucination_rate    | hybrid     | crag          |  96 |         0     |    -0.106    |  587.5 | 0.001546  |       -0.7023   |   -0.9198   |     -0.3979  | 0.01895   | True          |
+| hallucination_rate    | hybrid     | hybrid_rerank |  96 |         0     |    -0.06059  |  724   | 0.06713   |       -0.455    |   -0.7908   |     -0.03886 | 0.6042    | False         |
+| hallucination_rate    | multiquery | rerank        |  96 |         0     |     0.04678  |  725.5 | 0.05018   |        0.4409   |    0.05271  |      0.7778  | 0.5018    | False         |
+| hallucination_rate    | multiquery | crag          |  96 |         0     |    -0.0501   |  793   | 0.07437   |       -0.4345   |   -0.7563   |     -0.03663 | 0.6042    | False         |
+| hallucination_rate    | multiquery | hybrid_rerank |  96 |         0     |    -0.004688 | 1282   | 0.8696    |       -0.02317  |   -0.3967   |      0.3786  | 1         | False         |
+| hallucination_rate    | rerank     | crag          |  96 |         0     |    -0.09687  |  394   | 0.0003406 |       -0.7287   |   -0.9376   |     -0.4322  | 0.005109  | True          |
+| hallucination_rate    | rerank     | hybrid_rerank |  96 |         0     |    -0.05146  |   87   | 0.001287  |       -0.9048   |   -1        |     -0.6     | 0.01802   | True          |
+| hallucination_rate    | crag       | hybrid_rerank |  96 |         0     |     0.04541  |  817.5 | 0.09413   |        0.3218   |   -0.08824  |      0.7056  | 0.6589    | False         |
+| grounded_faithfulness | naive      | hybrid        |  96 |         0     |    -0.0401   | 1012   | 0.2821    |       -0.3286   |   -0.6559   |      0.0634  | 1         | False         |
+| grounded_faithfulness | naive      | multiquery    |  96 |         0     |     0.01181  |  848.5 | 0.528     |        0.1413   |   -0.3334   |      0.6124  | 1         | False         |
+| grounded_faithfulness | naive      | rerank        |  96 |         0     |    -0.03393  | 1020   | 0.4477    |       -0.3126   |   -0.6862   |      0.1068  | 1         | False         |
+| grounded_faithfulness | naive      | crag          |  96 |         0     |     0.06868  |  590.5 | 0.001618  |        0.467    |    0.09672  |      0.8006  | 0.02265   | True          |
+| grounded_faithfulness | naive      | hybrid_rerank |  96 |         0     |     0.01701  | 1068   | 0.4072    |        0.1028   |   -0.336    |      0.4923  | 1         | False         |
+| grounded_faithfulness | hybrid     | multiquery    |  96 |         0     |     0.05191  |  927.5 | 0.08982   |        0.3886   |    0.001739 |      0.6996  | 0.8982    | False         |
+| grounded_faithfulness | hybrid     | rerank        |  96 |         0     |     0.006176 |  952.5 | 0.6436    |        0.05538  |   -0.4154   |      0.4762  | 1         | False         |
+| grounded_faithfulness | hybrid     | crag          |  96 |         0     |     0.1088   |  723   | 0.003672  |        0.6306   |    0.3172   |      0.8599  | 0.04773   | True          |
+| grounded_faithfulness | hybrid     | hybrid_rerank |  96 |         0     |     0.05712  |  865   | 0.186     |        0.4236   |   -0.005709 |      0.76    | 1         | False         |
+| grounded_faithfulness | multiquery | rerank        |  96 |         0     |    -0.04573  |  855.5 | 0.102     |       -0.443    |   -0.7611   |     -0.08269 | 0.8982    | False         |
+| grounded_faithfulness | multiquery | crag          |  96 |         0     |     0.05687  |  791.5 | 0.04082   |        0.4294   |    0.03915  |      0.7652  | 0.449     | False         |
+| grounded_faithfulness | multiquery | hybrid_rerank |  96 |         0     |     0.005208 | 1360   | 0.9256    |        0.02698  |   -0.3646   |      0.3885  | 1         | False         |
+| grounded_faithfulness | rerank     | crag          |  96 |         0     |     0.1026   |  466.5 | 0.000505  |        0.6915   |    0.3828   |      0.9169  | 0.007575  | True          |
+| grounded_faithfulness | rerank     | hybrid_rerank |  96 |         0     |     0.05094  |  172   | 0.006693  |        0.8476   |    0.4544   |      1       | 0.08032   | False         |
+| grounded_faithfulness | crag       | hybrid_rerank |  96 |         0     |    -0.05166  |  882   | 0.09966   |       -0.3266   |   -0.6971   |      0.06597 | 0.8982    | False         |
+| context_precision     | naive      | hybrid        |  96 |         0     |     0.00625  |  855   | 0.6702    |        0.09091  |   -0.3587   |      0.52    | 1         | False         |
+| context_precision     | naive      | multiquery    |  96 |         0     |    -0.008333 |    0   | 0.0455    |       -1        |   -1        |     -1       | 0.455     | False         |
+| context_precision     | naive      | rerank        |  96 |         0     |     0.002083 |  455   | 0.7631    |        0.09091  |   -0.5758   |      0.7112  | 1         | False         |
+| context_precision     | naive      | crag          |  96 |        -0.6   |    -0.5186   |   23.5 | 2.4e-16   |       -0.9964   |   -1        |     -0.9835  | 2.88e-15  | True          |
+| context_precision     | naive      | hybrid_rerank |  96 |         0     |    -0.00625  |  541   | 0.3456    |       -0.1029   |   -0.6471   |      0.4545  | 1         | False         |
+| context_precision     | hybrid     | multiquery    |  96 |         0     |    -0.01458  |  605.5 | 0.1802    |       -0.3      |   -0.7143   |      0.1579  | 1         | False         |
+| context_precision     | hybrid     | rerank        |  96 |         0     |    -0.004167 |  543   | 0.6181    |       -0.02857  |   -0.6044   |      0.5238  | 1         | False         |
+| context_precision     | hybrid     | crag          |  96 |        -0.8   |    -0.5248   |   23   | 6.661e-17 |       -0.9952   |   -1        |     -0.9807  | 9.992e-16 | True          |
+| context_precision     | hybrid     | hybrid_rerank |  96 |         0     |    -0.0125   |  274.5 | 0.08682   |       -0.4231   |   -1        |      0.2     | 0.7814    | False         |
+| context_precision     | multiquery | rerank        |  96 |         0     |     0.01042  |  184   | 0.09565   |        0.5556   |   -0.1111   |      1       | 0.7814    | False         |
+| context_precision     | multiquery | crag          |  96 |        -0.6   |    -0.5102   |   24   | 2.884e-16 |       -0.9967   |   -1        |     -0.9841  | 3.173e-15 | True          |
+| context_precision     | multiquery | hybrid_rerank |  96 |         0     |     0.002083 |  619.5 | 0.9667    |        0.1333   |   -0.4444   |      0.6539  | 1         | False         |
+| context_precision     | rerank     | crag          |  96 |        -0.6   |    -0.5207   |   21   | 1.11e-16  |       -0.9969   |   -1        |     -0.9862  | 1.554e-15 | True          |
+| context_precision     | rerank     | hybrid_rerank |  96 |         0     |    -0.008333 |   93.5 | 0.1025    |       -0.6667   |   -1        |      0.2     | 0.7814    | False         |
+| context_precision     | crag       | hybrid_rerank |  96 |         0.6   |     0.5123   |   40   | 1.693e-16 |        0.9951   |    0.981    |      1       | 2.2e-15   | True          |
+| context_recall        | naive      | hybrid        |  96 |         0     |    -0.0408   |  910   | 0.8794    |       -0.3439   |   -0.7255   |      0.1667  | 1         | False         |
+| context_recall        | naive      | multiquery    |  96 |         0     |    -0.03646  |    0   | 0.04551   |       -1        |   -1        |     -1       | 0.4551    | False         |
+| context_recall        | naive      | rerank        |  96 |         0     |    -0.02517  |  470   | 0.8399    |       -0.3636   |   -0.8462   |      0.5     | 1         | False         |
+| context_recall        | naive      | crag          |  96 |         0     |    -0.1198   |   90   | 0.001358  |       -0.8476   |   -1        |     -0.5     | 0.01765   | True          |
+| context_recall        | naive      | hybrid_rerank |  96 |         0     |    -0.07378  |  501   | 0.2427    |       -0.6912   |   -0.9368   |     -0.1513  | 1         | False         |
+| context_recall        | hybrid     | multiquery    |  96 |         0     |     0.00434  |  647.5 | 0.2617    |        0.1      |   -0.4714   |      0.5714  | 1         | False         |
+| context_recall        | hybrid     | rerank        |  96 |         0     |     0.01562  |  555.5 | 0.6718    |        0.2095   |   -0.4911   |      0.7143  | 1         | False         |
+| context_recall        | hybrid     | crag          |  96 |         0     |    -0.07899  |   94.5 | 0.0005361 |       -0.7868   |   -1        |     -0.3143  | 0.008041  | True          |
+| context_recall        | hybrid     | hybrid_rerank |  96 |         0     |    -0.03299  |  277   | 0.0899    |       -0.359    |   -1        |      0.2834  | 0.8091    | False         |
+| context_recall        | multiquery | rerank        |  96 |         0     |     0.01128  |  191   | 0.1062    |        0.2444   |   -0.4545   |      1       | 0.8091    | False         |
+| context_recall        | multiquery | crag          |  96 |         0     |    -0.08333  |   91.5 | 0.01141   |       -0.8      |   -1        |     -0.3333  | 0.1369    | False         |
+| context_recall        | multiquery | hybrid_rerank |  96 |         0     |    -0.03733  |  602   | 0.8838    |       -0.4667   |   -0.8667   |      0.2444  | 1         | False         |
+| context_recall        | rerank     | crag          |  96 |         0     |    -0.09462  |   92.5 | 0.0008589 |       -0.8083   |   -1        |     -0.3778  | 0.01202   | True          |
+| context_recall        | rerank     | hybrid_rerank |  96 |         0     |    -0.04861  |   91   | 0.09798   |       -0.9048   |   -1        |     -0.2     | 0.8091    | False         |
+| context_recall        | crag       | hybrid_rerank |  96 |         0     |     0.04601  |  188   | 0.02362   |        0.4872   |   -0.1637   |      1       | 0.2598    | False         |
+| citation_support      | naive      | hybrid        |  59 |         0     |     0.02139  |    0   | 0.02539   |        1        |    1        |      1       | 0.3809    | False         |
+| citation_support      | naive      | multiquery    |  59 |         0     |     0        |    0   | 1         |        0        |    0        |      0       | 1         | False         |
+| citation_support      | naive      | rerank        |  59 |         0     |    -0.000565 |   58   | 0.9904    |       -0.3333   |   -1        |      1       | 1         | False         |
+| citation_support      | naive      | crag          |  59 |         0     |     0.01695  |   57.5 | 0.557     |        0.5      |   -1        |      1       | 1         | False         |
+| citation_support      | naive      | hybrid_rerank |  59 |         0     |     0.009605 |   57.5 | 0.3174    |        0.5      |   -1        |      1       | 1         | False         |
+| citation_support      | hybrid     | multiquery    |  59 |         0     |    -0.02139  |    0   | 0.02539   |       -1        |   -1        |     -1       | 0.3809    | False         |
+| citation_support      | hybrid     | rerank        |  59 |         0     |    -0.02195  |    0   | 0.02539   |       -1        |   -1        |     -1       | 0.3809    | False         |
+| citation_support      | hybrid     | crag          |  59 |         0     |    -0.004439 |   59   | 0.1105    |       -0.4286   |   -1        |      0.4444  | 1         | False         |
+| citation_support      | hybrid     | hybrid_rerank |  59 |         0     |    -0.01178  |  109   | 0.3822    |       -0.7143   |   -1        |      0.3333  | 1         | False         |
+| citation_support      | multiquery | rerank        |  59 |         0     |    -0.000565 |   58   | 0.9904    |       -0.3333   |   -1        |      1       | 1         | False         |
+| citation_support      | multiquery | crag          |  59 |         0     |     0.01695  |   57.5 | 0.557     |        0.5      |   -1        |      1       | 1         | False         |
+| citation_support      | multiquery | hybrid_rerank |  59 |         0     |     0.009605 |   57.5 | 0.3174    |        0.5      |   -1        |      1       | 1         | False         |
+| citation_support      | rerank     | crag          |  59 |         0     |     0.01751  |    0   | 0.1573    |        1        |    0        |      1       | 1         | False         |
+| citation_support      | rerank     | hybrid_rerank |  59 |         0     |     0.01017  |    0   | 0.1573    |        1        |    0        |      1       | 1         | False         |
+| citation_support      | crag       | hybrid_rerank |  59 |         0     |    -0.007345 |  115   | 1         |        0        |   -1        |      1       | 1         | False         |
+| evidence_recall       | naive      | hybrid        |  96 |         0     |    -0.0408   |  910   | 0.8794    |       -0.3439   |   -0.7255   |      0.1667  | 1         | False         |
+| evidence_recall       | naive      | multiquery    |  96 |         0     |    -0.03646  |    0   | 0.04551   |       -1        |   -1        |     -1       | 0.4551    | False         |
+| evidence_recall       | naive      | rerank        |  96 |         0     |    -0.02517  |  470   | 0.8399    |       -0.3636   |   -0.8462   |      0.5     | 1         | False         |
+| evidence_recall       | naive      | crag          |  96 |         0     |    -0.1198   |   90   | 0.001358  |       -0.8476   |   -1        |     -0.5     | 0.01765   | True          |
+| evidence_recall       | naive      | hybrid_rerank |  96 |         0     |    -0.07378  |  501   | 0.2427    |       -0.6912   |   -0.9368   |     -0.1513  | 1         | False         |
+| evidence_recall       | hybrid     | multiquery    |  96 |         0     |     0.00434  |  647.5 | 0.2617    |        0.1      |   -0.4714   |      0.5714  | 1         | False         |
+| evidence_recall       | hybrid     | rerank        |  96 |         0     |     0.01562  |  555.5 | 0.6718    |        0.2095   |   -0.4911   |      0.7143  | 1         | False         |
+| evidence_recall       | hybrid     | crag          |  96 |         0     |    -0.07899  |   94.5 | 0.0005361 |       -0.7868   |   -1        |     -0.3143  | 0.008041  | True          |
+| evidence_recall       | hybrid     | hybrid_rerank |  96 |         0     |    -0.03299  |  277   | 0.0899    |       -0.359    |   -1        |      0.2834  | 0.8091    | False         |
+| evidence_recall       | multiquery | rerank        |  96 |         0     |     0.01128  |  191   | 0.1062    |        0.2444   |   -0.4545   |      1       | 0.8091    | False         |
+| evidence_recall       | multiquery | crag          |  96 |         0     |    -0.08333  |   91.5 | 0.01141   |       -0.8      |   -1        |     -0.3333  | 0.1369    | False         |
+| evidence_recall       | multiquery | hybrid_rerank |  96 |         0     |    -0.03733  |  602   | 0.8838    |       -0.4667   |   -0.8667   |      0.2444  | 1         | False         |
+| evidence_recall       | rerank     | crag          |  96 |         0     |    -0.09462  |   92.5 | 0.0008589 |       -0.8083   |   -1        |     -0.3778  | 0.01202   | True          |
+| evidence_recall       | rerank     | hybrid_rerank |  96 |         0     |    -0.04861  |   91   | 0.09798   |       -0.9048   |   -1        |     -0.2     | 0.8091    | False         |
+| evidence_recall       | crag       | hybrid_rerank |  96 |         0     |     0.04601  |  188   | 0.02362   |        0.4872   |   -0.1637   |      1       | 0.2598    | False         |
+| evidence_mrr          | naive      | hybrid        |  96 |         0     |    -0.02448  |  368   | 0.05506   |       -0.2941   |   -0.853    |      0.2807  | 0.4715    | False         |
+| evidence_mrr          | naive      | multiquery    |  96 |         0     |     0.01406  |  360.5 | 0.6983    |        0.4444   |   -0.4      |      0.9556  | 1         | False         |
+| evidence_mrr          | naive      | rerank        |  96 |         0     |    -0.009722 |  618   | 0.9596    |       -0.1619   |   -0.7033   |      0.5     | 1         | False         |
+| evidence_mrr          | naive      | crag          |  96 |         0     |    -0.1193   |  173   | 0.002522  |       -0.8088   |   -1        |     -0.4508  | 0.03279   | True          |
+| evidence_mrr          | naive      | hybrid_rerank |  96 |         0     |    -0.06181  |  508.5 | 0.1334    |       -0.5263   |   -0.8681   |      0       | 0.6671    | False         |
+| evidence_mrr          | hybrid     | multiquery    |  96 |         0     |     0.03854  |  347   | 0.01783   |        0.5906   |    0.0666   |      0.9913  | 0.1961    | False         |
+| evidence_mrr          | hybrid     | rerank        |  96 |         0     |     0.01476  |  364   | 0.07858   |        0.3333   |   -0.2967   |      0.9474  | 0.4715    | False         |
+| evidence_mrr          | hybrid     | crag          |  96 |         0     |    -0.09479  |  185   | 0.003167  |       -0.6324   |   -1        |     -0.1     | 0.03801   | True          |
+| evidence_mrr          | hybrid     | hybrid_rerank |  96 |         0     |    -0.03733  |  599   | 0.5385    |       -0.4265   |   -0.8243   |      0.1918  | 1         | False         |
+| evidence_mrr          | multiquery | rerank        |  96 |         0     |    -0.02378  |  609.5 | 0.5784    |       -0.2721   |   -0.7648   |      0.2859  | 1         | False         |
+| evidence_mrr          | multiquery | crag          |  96 |         0     |    -0.1333   |  176.5 | 0.0003811 |       -0.7667   |   -1        |     -0.3904  | 0.005716  | True          |
+| evidence_mrr          | multiquery | hybrid_rerank |  96 |         0     |    -0.07587  |  497   | 0.05762   |       -0.6095   |   -0.915    |     -0.1633  | 0.4715    | False         |
+| evidence_mrr          | rerank     | crag          |  96 |         0     |    -0.1095   |  179   | 0.001735  |       -0.7255   |   -1        |     -0.2747  | 0.02429   | True          |
+| evidence_mrr          | rerank     | hybrid_rerank |  96 |         0     |    -0.05208  |   89.5 | 0.03206   |       -0.9167   |   -1        |     -0.4286  | 0.3206    | False         |
+| evidence_mrr          | crag       | hybrid_rerank |  96 |         0     |     0.05747  |  270   | 0.05239   |        0.5385   |   -0.0641   |      1       | 0.4715    | False         |
+| context_recall_text   | naive      | hybrid        |  96 |         0     |    -0.07292  |    0   | 0.008151  |       -1        |   -1        |     -1       | 0.1223    | False         |
+| context_recall_text   | naive      | multiquery    |  96 |         0     |     0        |  189   | 1         |        0        |   -1        |      1       | 1         | False         |
+| context_recall_text   | naive      | rerank        |  96 |         0     |    -0.03125  |   94   | 0.1797    |       -0.6      |   -1        |      0.3333  | 0.8986    | False         |
+| context_recall_text   | naive      | crag          |  96 |         0     |    -0.07292  |   92   | 0.01963   |       -0.7778   |   -1        |     -0.25    | 0.2159    | False         |
+| context_recall_text   | naive      | hybrid_rerank |  96 |         0     |    -0.0625   |    0   | 0.01431   |       -1        |   -1        |     -1       | 0.186     | False         |
+| context_recall_text   | hybrid     | multiquery    |  96 |         0     |     0.07292  |    0   | 0.008151  |        1        |    1        |      1       | 0.1223    | False         |
+| context_recall_text   | hybrid     | rerank        |  96 |         0     |     0.04167  |    0   | 0.0455    |        1        |    1        |      1       | 0.4095    | False         |
+| context_recall_text   | hybrid     | crag          |  96 |         0     |     0        |   95.5 | 1         |        0        |   -1        |      1       | 1         | False         |
+| context_recall_text   | hybrid     | hybrid_rerank |  96 |         0     |     0.01042  |    0   | 0.3173    |        1        |    0        |      1       | 1         | False         |
+| context_recall_text   | multiquery | rerank        |  96 |         0     |    -0.03125  |    0   | 0.08326   |       -1        |   -1        |      0       | 0.6661    | False         |
+| context_recall_text   | multiquery | crag          |  96 |         0     |    -0.07292  |   92   | 0.01963   |       -0.7778   |   -1        |     -0.25    | 0.2159    | False         |
+| context_recall_text   | multiquery | hybrid_rerank |  96 |         0     |    -0.0625   |    0   | 0.01431   |       -1        |   -1        |     -1       | 0.186     | False         |
+| context_recall_text   | rerank     | crag          |  96 |         0     |    -0.04167  |   93.5 | 0.1025    |       -0.6667   |   -1        |      0.1119  | 0.6661    | False         |
+| context_recall_text   | rerank     | hybrid_rerank |  96 |         0     |    -0.03125  |    0   | 0.08326   |       -1        |   -1        |      0       | 0.6661    | False         |
+| context_recall_text   | crag       | hybrid_rerank |  96 |         0     |     0.01042  |   95   | 0.5637    |        0.3333   |   -1        |      1       | 1         | False         |
+| latency_total_ms      | naive      | hybrid        | 120 |       -57.73  |   -31.65     | 3153   | 0.2116    |       -0.1314   |   -0.3438   |      0.07549 | 0.4232    | False         |
+| latency_total_ms      | naive      | multiquery    | 120 |     -1138     | -1145        |   52   | 7.232e-21 |       -0.9857   |   -1        |     -0.9529  | 5.785e-20 | True          |
+| latency_total_ms      | naive      | rerank        | 120 |     -2030     | -2579        |    0   | 1.972e-21 |       -1        |   -1        |     -1       | 2.958e-20 | True          |
+| latency_total_ms      | naive      | crag          | 120 |     -2897     | -3767        |    0   | 1.972e-21 |       -1        |   -1        |     -1       | 2.958e-20 | True          |
+| latency_total_ms      | naive      | hybrid_rerank | 120 |     -2077     | -2127        |    0   | 1.972e-21 |       -1        |   -1        |     -1       | 2.958e-20 | True          |
+| latency_total_ms      | hybrid     | multiquery    | 120 |     -1064     | -1113        |  134   | 5.407e-20 |       -0.9631   |   -0.9997   |     -0.8846  | 3.785e-19 | True          |
+| latency_total_ms      | hybrid     | rerank        | 120 |     -2009     | -2548        |    6   | 2.293e-21 |       -0.9983   |   -1        |     -0.9928  | 2.958e-20 | True          |
+| latency_total_ms      | hybrid     | crag          | 120 |     -3009     | -3735        |    0   | 1.972e-21 |       -1        |   -1        |     -1       | 2.958e-20 | True          |
+| latency_total_ms      | hybrid     | hybrid_rerank | 120 |     -2057     | -2095        |    8   | 2.411e-21 |       -0.9978   |   -1        |     -0.9909  | 2.958e-20 | True          |
+| latency_total_ms      | multiquery | rerank        | 120 |      -990.9   | -1434        |  327   | 5.144e-18 |       -0.9099   |   -0.9777   |     -0.8245  | 2.572e-17 | True          |
+| latency_total_ms      | multiquery | crag          | 120 |     -1790     | -2622        |   33   | 4.508e-21 |       -0.9909   |   -1        |     -0.9678  | 4.057e-20 | True          |
+| latency_total_ms      | multiquery | hybrid_rerank | 120 |      -950.8   |  -981.9      |  317   | 4.088e-18 |       -0.9127   |   -0.9807   |     -0.8275  | 2.453e-17 | True          |
+| latency_total_ms      | rerank     | crag          | 120 |      -841.3   | -1187        | 1269   | 6.283e-10 |       -0.6504   |   -0.7926   |     -0.4928  | 1.885e-09 | True          |
+| latency_total_ms      | rerank     | hybrid_rerank | 120 |       -27.81  |   452.5      | 3415   | 0.5734    |        0.05923  |   -0.1568   |      0.2532  | 0.5734    | False         |
+| latency_total_ms      | crag       | hybrid_rerank | 120 |       889     |  1640        |  697   | 1.577e-14 |        0.808    |    0.6939   |      0.9     | 6.307e-14 | True          |
+| latency_retrieval_ms  | naive      | hybrid        | 120 |         1.01  |     0.337    | 3416   | 0.5752    |        0.05895  |   -0.1521   |      0.2607  | 1         | False         |
+| latency_retrieval_ms  | naive      | multiquery    | 120 |      -194.4   |  -199.6      |    0   | 1.972e-21 |       -1        |   -1        |     -1       | 2.958e-20 | True          |
+| latency_retrieval_ms  | naive      | rerank        | 120 |         0.845 |     0.1467   | 3582   | 0.901     |        0.01309  |   -0.198    |      0.2174  | 1         | False         |
+| latency_retrieval_ms  | naive      | crag          | 120 |       -10.03  |   -28.92     | 1458   | 1.284e-08 |       -0.5983   |   -0.74     |     -0.4507  | 1.284e-07 | True          |
+| latency_retrieval_ms  | naive      | hybrid_rerank | 120 |        -4.125 |    -7.964    | 2524   | 0.003758  |       -0.3048   |   -0.494    |     -0.1008  | 0.01503   | True          |
+| latency_retrieval_ms  | hybrid     | multiquery    | 120 |      -190.9   |  -199.9      |    0   | 1.972e-21 |       -1        |   -1        |     -1       | 2.958e-20 | True          |
+| latency_retrieval_ms  | hybrid     | rerank        | 120 |        -0.325 |    -0.1903   | 3532   | 0.7974    |       -0.027    |   -0.2339   |      0.1824  | 1         | False         |
+| latency_retrieval_ms  | hybrid     | crag          | 120 |       -13.64  |   -29.26     | 1470   | 1.543e-08 |       -0.595    |   -0.7392   |     -0.4286  | 1.388e-07 | True          |
+| latency_retrieval_ms  | hybrid     | hybrid_rerank | 120 |        -5.23  |    -8.301    | 2474   | 0.002467  |       -0.3185   |   -0.5047   |     -0.1096  | 0.01233   | True          |
+| latency_retrieval_ms  | multiquery | rerank        | 120 |       188.9   |   199.8      |    0   | 1.972e-21 |        1        |    1        |      1       | 2.958e-20 | True          |
+| latency_retrieval_ms  | multiquery | crag          | 120 |       177.6   |   170.7      |    4   | 2.181e-21 |        0.9989   |    0.9942   |      1       | 2.958e-20 | True          |
+| latency_retrieval_ms  | multiquery | hybrid_rerank | 120 |       183.5   |   191.6      |    0   | 1.972e-21 |        1        |    1        |      1       | 2.958e-20 | True          |
+| latency_retrieval_ms  | rerank     | crag          | 120 |       -11.8   |   -29.07     | 1486   | 1.982e-08 |       -0.5905   |   -0.7345   |     -0.4362  | 1.586e-07 | True          |
+| latency_retrieval_ms  | rerank     | hybrid_rerank | 120 |        -3.63  |    -8.111    | 2348   | 0.0007905 |       -0.353    |   -0.5378   |     -0.1575  | 0.004743  | True          |
+| latency_retrieval_ms  | crag       | hybrid_rerank | 120 |         6.67  |    20.96     | 2264   | 0.0003471 |        0.3763   |    0.182    |      0.5518  | 0.002429  | True          |
+| tokens_total          | naive      | hybrid        | 120 |        59     |   115.6      | 1877   | 4.441e-06 |        0.4849   |    0.3081   |      0.6457  | 2.22e-05  | True          |
+| tokens_total          | naive      | multiquery    | 120 |      -555.5   |  -586.4      |    1   | 2.02e-21  |       -0.9997   |   -1        |     -0.9983  | 2.957e-20 | True          |
+| tokens_total          | naive      | rerank        | 120 |         0.5   |    -8.392    | 3618   | 0.9749    |        0.003221 |   -0.2029   |      0.2025  | 0.9749    | False         |
+| tokens_total          | naive      | crag          | 120 |     -4418     | -5430        |    0   | 1.972e-21 |       -1        |   -1        |     -1       | 2.957e-20 | True          |
+| tokens_total          | naive      | hybrid_rerank | 120 |        23     |    53.57     | 2862   | 0.04429   |        0.2127   |    0.007018 |      0.4119  | 0.08858   | False         |
+| tokens_total          | hybrid     | multiquery    | 120 |      -647.5   |  -702        |    0   | 1.971e-21 |       -1        |   -1        |     -1       | 2.957e-20 | True          |
+| tokens_total          | hybrid     | rerank        | 120 |       -74     |  -124        | 1856   | 3.364e-06 |       -0.4888   |   -0.6486   |     -0.3081  | 2.019e-05 | True          |
+| tokens_total          | hybrid     | crag          | 120 |     -4428     | -5546        |    0   | 1.972e-21 |       -1        |   -1        |     -1       | 2.957e-20 | True          |
+| tokens_total          | hybrid     | hybrid_rerank | 120 |       -51     |   -62.01     | 2683   | 0.01313   |       -0.2609   |   -0.4479   |     -0.05812 | 0.0394    | True          |
+| tokens_total          | multiquery | rerank        | 120 |       555     |   578        |    0   | 1.971e-21 |        1        |    1        |      1       | 2.957e-20 | True          |
+| tokens_total          | multiquery | crag          | 120 |     -3667     | -4844        |    0   | 1.972e-21 |       -1        |   -1        |     -1       | 2.957e-20 | True          |
+| tokens_total          | multiquery | hybrid_rerank | 120 |       558     |   640        |    4   | 2.179e-21 |        0.9989   |    0.995    |      1       | 2.957e-20 | True          |
+| tokens_total          | rerank     | crag          | 120 |     -4238     | -5422        |    0   | 1.972e-21 |       -1        |   -1        |     -1       | 2.957e-20 | True          |
+| tokens_total          | rerank     | hybrid_rerank | 120 |         0     |    61.96     | 2079   | 0.004541  |        0.4211   |    0.187    |      0.6328  | 0.01816   | True          |
+| tokens_total          | crag       | hybrid_rerank | 120 |      4348     |  5484        |    0   | 1.972e-21 |        1        |    1        |      1       | 2.957e-20 | True          |
+
+| metric           | a          | b             |   n |   rate_a |   rate_b |   b_count |   c_count | exact   |         p |   odds_ratio |   cohens_g |   p_holm | significant   |
+|:-----------------|:-----------|:--------------|----:|---------:|---------:|----------:|----------:|:--------|----------:|-------------:|-----------:|---------:|:--------------|
+| hallucinated     | naive      | hybrid        |  96 |  0.3021  |  0.2604  |        15 |        11 | False   | 0.5563    |      1.364   |    0.07692 | 1        | False         |
+| hallucinated     | naive      | multiquery    |  96 |  0.3021  |  0.3333  |         6 |         9 | True    | 0.6072    |      0.6667  |    0.1     | 1        | False         |
+| hallucinated     | naive      | rerank        |  96 |  0.3021  |  0.2396  |        13 |         7 | True    | 0.2632    |      1.857   |    0.15    | 1        | False         |
+| hallucinated     | naive      | crag          |  96 |  0.3021  |  0.3958  |         5 |        14 | True    | 0.06357   |      0.3571  |    0.2368  | 0.7628   | False         |
+| hallucinated     | naive      | hybrid_rerank |  96 |  0.3021  |  0.2917  |        11 |        10 | True    | 1         |      1.1     |    0.02381 | 1        | False         |
+| hallucinated     | hybrid     | multiquery    |  96 |  0.2604  |  0.3333  |         9 |        16 | False   | 0.2301    |      0.5625  |    0.14    | 1        | False         |
+| hallucinated     | hybrid     | rerank        |  96 |  0.2604  |  0.2396  |        10 |         8 | True    | 0.8145    |      1.25    |    0.05556 | 1        | False         |
+| hallucinated     | hybrid     | crag          |  96 |  0.2604  |  0.3958  |         5 |        18 | True    | 0.01062   |      0.2778  |    0.2826  | 0.1487   | False         |
+| hallucinated     | hybrid     | hybrid_rerank |  96 |  0.2604  |  0.2917  |         8 |        11 | True    | 0.6476    |      0.7273  |    0.07895 | 1        | False         |
+| hallucinated     | multiquery | rerank        |  96 |  0.3333  |  0.2396  |        14 |         5 | True    | 0.06357   |      2.8     |    0.2368  | 0.7628   | False         |
+| hallucinated     | multiquery | crag          |  96 |  0.3333  |  0.3958  |         4 |        10 | True    | 0.1796    |      0.4     |    0.2143  | 1        | False         |
+| hallucinated     | multiquery | hybrid_rerank |  96 |  0.3333  |  0.2917  |        13 |         9 | True    | 0.5235    |      1.444   |    0.09091 | 1        | False         |
+| hallucinated     | rerank     | crag          |  96 |  0.2396  |  0.3958  |         3 |        18 | True    | 0.00149   |      0.1667  |    0.3571  | 0.02234  | True          |
+| hallucinated     | rerank     | hybrid_rerank |  96 |  0.2396  |  0.2917  |         1 |         6 | True    | 0.125     |      0.1667  |    0.3571  | 1        | False         |
+| hallucinated     | crag       | hybrid_rerank |  96 |  0.3958  |  0.2917  |        16 |         6 | True    | 0.05248   |      2.667   |    0.2273  | 0.6822   | False         |
+| decision_correct | naive      | hybrid        | 120 |  0.8167  |  0.8333  |        11 |        13 | True    | 0.8388    |      0.8462  |    0.04167 | 1        | False         |
+| decision_correct | naive      | multiquery    | 120 |  0.8167  |  0.8667  |         0 |         6 | True    | 0.03125   |      0.07692 |    0.5     | 0.375    | False         |
+| decision_correct | naive      | rerank        | 120 |  0.8167  |  0.825   |         7 |         8 | True    | 1         |      0.875   |    0.03333 | 1        | False         |
+| decision_correct | naive      | crag          | 120 |  0.8167  |  0.9333  |         1 |        15 | True    | 0.0005188 |      0.06667 |    0.4375  | 0.007782 | True          |
+| decision_correct | naive      | hybrid_rerank | 120 |  0.8167  |  0.8667  |         6 |        12 | True    | 0.2379    |      0.5     |    0.1667  | 1        | False         |
+| decision_correct | hybrid     | multiquery    | 120 |  0.8333  |  0.8667  |         8 |        12 | True    | 0.5034    |      0.6667  |    0.1     | 1        | False         |
+| decision_correct | hybrid     | rerank        | 120 |  0.8333  |  0.825   |        10 |         9 | True    | 1         |      1.111   |    0.02632 | 1        | False         |
+| decision_correct | hybrid     | crag          | 120 |  0.8333  |  0.9333  |         4 |        16 | True    | 0.01182   |      0.25    |    0.3     | 0.1536   | False         |
+| decision_correct | hybrid     | hybrid_rerank | 120 |  0.8333  |  0.8667  |         6 |        10 | True    | 0.4545    |      0.6     |    0.125   | 1        | False         |
+| decision_correct | multiquery | rerank        | 120 |  0.8667  |  0.825   |        10 |         5 | True    | 0.3018    |      2       |    0.1667  | 1        | False         |
+| decision_correct | multiquery | crag          | 120 |  0.8667  |  0.9333  |         3 |        11 | True    | 0.05737   |      0.2727  |    0.2857  | 0.6311   | False         |
+| decision_correct | multiquery | hybrid_rerank | 120 |  0.8667  |  0.8667  |         9 |         9 | True    | 1         |      1       |    0       | 1        | False         |
+| decision_correct | rerank     | crag          | 120 |  0.825   |  0.9333  |         3 |        16 | True    | 0.004425  |      0.1875  |    0.3421  | 0.06195  | False         |
+| decision_correct | rerank     | hybrid_rerank | 120 |  0.825   |  0.8667  |         1 |         6 | True    | 0.125     |      0.1667  |    0.3571  | 1        | False         |
+| decision_correct | crag       | hybrid_rerank | 120 |  0.9333  |  0.8667  |        12 |         4 | True    | 0.07681   |      3       |    0.25    | 0.7681   | False         |
+| false_refusal    | naive      | hybrid        |  96 |  0.2083  |  0.1875  |        13 |        11 | True    | 0.8388    |      1.182   |    0.04167 | 1        | False         |
+| false_refusal    | naive      | multiquery    |  96 |  0.2083  |  0.1458  |         6 |         0 | True    | 0.03125   |     13       |    0.5     | 0.4015   | False         |
+| false_refusal    | naive      | rerank        |  96 |  0.2083  |  0.2083  |         7 |         7 | True    | 1         |      1       |    0       | 1        | False         |
+| false_refusal    | naive      | crag          |  96 |  0.2083  |  0.08333 |        13 |         1 | True    | 0.001831  |     13       |    0.4286  | 0.02747  | True          |
+| false_refusal    | naive      | hybrid_rerank |  96 |  0.2083  |  0.1458  |        12 |         6 | True    | 0.2379    |      2       |    0.1667  | 1        | False         |
+| false_refusal    | hybrid     | multiquery    |  96 |  0.1875  |  0.1458  |        12 |         8 | True    | 0.5034    |      1.5     |    0.1     | 1        | False         |
+| false_refusal    | hybrid     | rerank        |  96 |  0.1875  |  0.2083  |         8 |        10 | True    | 0.8145    |      0.8     |    0.05556 | 1        | False         |
+| false_refusal    | hybrid     | crag          |  96 |  0.1875  |  0.08333 |        14 |         4 | True    | 0.03088   |      3.5     |    0.2778  | 0.4015   | False         |
+| false_refusal    | hybrid     | hybrid_rerank |  96 |  0.1875  |  0.1458  |        10 |         6 | True    | 0.4545    |      1.667   |    0.125   | 1        | False         |
+| false_refusal    | multiquery | rerank        |  96 |  0.1458  |  0.2083  |         4 |        10 | True    | 0.1796    |      0.4     |    0.2143  | 1        | False         |
+| false_refusal    | multiquery | crag          |  96 |  0.1458  |  0.08333 |         9 |         3 | True    | 0.146     |      3       |    0.25    | 1        | False         |
+| false_refusal    | multiquery | hybrid_rerank |  96 |  0.1458  |  0.1458  |         9 |         9 | True    | 1         |      1       |    0       | 1        | False         |
+| false_refusal    | rerank     | crag          |  96 |  0.2083  |  0.08333 |        15 |         3 | True    | 0.007538  |      5       |    0.3333  | 0.1055   | False         |
+| false_refusal    | rerank     | hybrid_rerank |  96 |  0.2083  |  0.1458  |         6 |         0 | True    | 0.03125   |     13       |    0.5     | 0.4015   | False         |
+| false_refusal    | crag       | hybrid_rerank |  96 |  0.08333 |  0.1458  |         4 |        10 | True    | 0.1796    |      0.4     |    0.2143  | 1        | False         |
+| evidence_hit     | naive      | hybrid        |  96 |  0.8646  |  0.9583  |         1 |        10 | True    | 0.01172   |      0.1     |    0.4091  | 0.1523   | False         |
+| evidence_hit     | naive      | multiquery    |  96 |  0.8646  |  0.8958  |         0 |         3 | True    | 0.25      |      0.1429  |    0.5     | 1        | False         |
+| evidence_hit     | naive      | rerank        |  96 |  0.8646  |  0.9167  |         0 |         5 | True    | 0.0625    |      0.09091 |    0.5     | 0.625    | False         |
+| evidence_hit     | naive      | crag          |  96 |  0.8646  |  0.9792  |         1 |        12 | True    | 0.003418  |      0.08333 |    0.4231  | 0.04785  | True          |
+| evidence_hit     | naive      | hybrid_rerank |  96 |  0.8646  |  0.9688  |         0 |        10 | True    | 0.001953  |      0.04762 |    0.5     | 0.0293   | True          |
+| evidence_hit     | hybrid     | multiquery    |  96 |  0.9583  |  0.8958  |         7 |         1 | True    | 0.07031   |      7       |    0.375   | 0.625    | False         |
+| evidence_hit     | hybrid     | rerank        |  96 |  0.9583  |  0.9167  |         5 |         1 | True    | 0.2188    |      5       |    0.3333  | 1        | False         |
+| evidence_hit     | hybrid     | crag          |  96 |  0.9583  |  0.9792  |         1 |         3 | True    | 0.625     |      0.3333  |    0.25    | 1        | False         |
+| evidence_hit     | hybrid     | hybrid_rerank |  96 |  0.9583  |  0.9688  |         2 |         3 | True    | 1         |      0.6667  |    0.1     | 1        | False         |
+| evidence_hit     | multiquery | rerank        |  96 |  0.8958  |  0.9167  |         0 |         2 | True    | 0.5       |      0.2     |    0.5     | 1        | False         |
+| evidence_hit     | multiquery | crag          |  96 |  0.8958  |  0.9792  |         1 |         9 | True    | 0.02148   |      0.1111  |    0.4     | 0.2363   | False         |
+| evidence_hit     | multiquery | hybrid_rerank |  96 |  0.8958  |  0.9688  |         0 |         7 | True    | 0.01562   |      0.06667 |    0.5     | 0.1875   | False         |
+| evidence_hit     | rerank     | crag          |  96 |  0.9167  |  0.9792  |         1 |         7 | True    | 0.07031   |      0.1429  |    0.375   | 0.625    | False         |
+| evidence_hit     | rerank     | hybrid_rerank |  96 |  0.9167  |  0.9688  |         0 |         5 | True    | 0.0625    |      0.09091 |    0.5     | 0.625    | False         |
+| evidence_hit     | crag       | hybrid_rerank |  96 |  0.9792  |  0.9688  |         3 |         2 | True    | 1         |      1.5     |    0.1     | 1        | False         |
+
+## Analysis B: each RAG vs no-retrieval baseline (Holm across 4)
+
+| metric                | test     | a             | b        |   n |   median_diff |   mean_diff |   W |         p |   rank_biserial |   rb_ci_low |   rb_ci_high |    p_holm | significant   |    rate_a |   rate_b |   b_count |   c_count |   exact |   odds_ratio |   cohens_g |
+|:----------------------|:---------|:--------------|:---------|----:|--------------:|------------:|----:|----------:|----------------:|------------:|-------------:|----------:|:--------------|----------:|---------:|----------:|----------:|--------:|-------------:|-----------:|
+| answer_correctness    | wilcoxon | naive         | baseline |  96 |        0.7699 |     0.6316  |   0 | 3.275e-16 |               1 |           1 |            1 | 6.551e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_correctness    | wilcoxon | hybrid        | baseline |  96 |        0.7818 |     0.6526  |   0 | 1.972e-16 |               1 |           1 |            1 | 5.915e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_correctness    | wilcoxon | multiquery    | baseline |  96 |        0.7785 |     0.6799  |   0 | 8.118e-17 |               1 |           1 |            1 | 4.059e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_correctness    | wilcoxon | rerank        | baseline |  96 |        0.7812 |     0.6339  |   0 | 3.275e-16 |               1 |           1 |            1 | 6.551e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_correctness    | wilcoxon | crag          | baseline |  96 |        0.7919 |     0.7332  |   0 | 3.058e-17 |               1 |           1 |            1 | 1.835e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_correctness    | wilcoxon | hybrid_rerank | baseline |  96 |        0.7936 |     0.6846  |   0 | 8.118e-17 |               1 |           1 |            1 | 4.059e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_relevancy      | wilcoxon | naive         | baseline |  96 |        0.8696 |     0.6959  |   0 | 3.275e-16 |               1 |           1 |            1 | 6.551e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_relevancy      | wilcoxon | hybrid        | baseline |  96 |        0.8713 |     0.7124  |   0 | 1.972e-16 |               1 |           1 |            1 | 5.915e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_relevancy      | wilcoxon | multiquery    | baseline |  96 |        0.8718 |     0.7495  |   0 | 8.118e-17 |               1 |           1 |            1 | 4.059e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_relevancy      | wilcoxon | rerank        | baseline |  96 |        0.8671 |     0.6951  |   0 | 3.275e-16 |               1 |           1 |            1 | 6.551e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_relevancy      | wilcoxon | crag          | baseline |  96 |        0.8778 |     0.8044  |   0 | 3.058e-17 |               1 |           1 |            1 | 1.835e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| answer_relevancy      | wilcoxon | hybrid_rerank | baseline |  96 |        0.8712 |     0.7485  |   0 | 8.118e-17 |               1 |           1 |            1 | 4.059e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| grounded_faithfulness | wilcoxon | naive         | baseline |  96 |        0      |    -0.1281  |   0 | 8.399e-08 |              -1 |          -1 |           -1 | 3.36e-07  | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| grounded_faithfulness | wilcoxon | hybrid        | baseline |  96 |        0      |    -0.08802 |   0 | 6.262e-07 |              -1 |          -1 |           -1 | 1.252e-06 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| grounded_faithfulness | wilcoxon | multiquery    | baseline |  96 |        0      |    -0.1399  |   0 | 1.896e-08 |              -1 |          -1 |           -1 | 9.482e-08 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| grounded_faithfulness | wilcoxon | rerank        | baseline |  96 |        0      |    -0.0942  |   0 | 1.738e-06 |              -1 |          -1 |           -1 | 1.738e-06 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| grounded_faithfulness | wilcoxon | crag          | baseline |  96 |        0      |    -0.1968  |   0 | 1.026e-09 |              -1 |          -1 |           -1 | 6.155e-09 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| grounded_faithfulness | wilcoxon | hybrid_rerank | baseline |  96 |        0      |    -0.1451  |   0 | 1.389e-07 |              -1 |          -1 |           -1 | 4.166e-07 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| num_recall            | wilcoxon | naive         | baseline |  93 |        1      |     0.768   |   0 | 3.943e-17 |               1 |           1 |            1 | 1.183e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| num_recall            | wilcoxon | hybrid        | baseline |  93 |        1      |     0.7516  |   0 | 1.504e-16 |               1 |           1 |            1 | 1.973e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| num_recall            | wilcoxon | multiquery    | baseline |  93 |        1      |     0.8108  |   0 | 7.83e-18  |               1 |           1 |            1 | 3.915e-17 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| num_recall            | wilcoxon | rerank        | baseline |  93 |        1      |     0.7462  |   0 | 9.867e-17 |               1 |           1 |            1 | 1.973e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| num_recall            | wilcoxon | crag          | baseline |  93 |        1      |     0.8497  |   0 | 1.722e-18 |               1 |           1 |            1 | 1.033e-17 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| num_recall            | wilcoxon | hybrid_rerank | baseline |  93 |        1      |     0.7989  |   0 | 1.217e-17 |               1 |           1 |            1 | 4.866e-17 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| semantic_similarity   | wilcoxon | naive         | baseline |  96 |        0.256  |     0.2098  |   0 | 3.275e-16 |               1 |           1 |            1 | 6.551e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| semantic_similarity   | wilcoxon | hybrid        | baseline |  96 |        0.2575 |     0.2131  |   0 | 1.972e-16 |               1 |           1 |            1 | 5.915e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| semantic_similarity   | wilcoxon | multiquery    | baseline |  96 |        0.2596 |     0.2257  |   0 | 8.118e-17 |               1 |           1 |            1 | 4.059e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| semantic_similarity   | wilcoxon | rerank        | baseline |  96 |        0.257  |     0.2085  |   0 | 3.275e-16 |               1 |           1 |            1 | 6.551e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| semantic_similarity   | wilcoxon | crag          | baseline |  96 |        0.2589 |     0.2402  |   0 | 3.058e-17 |               1 |           1 |            1 | 1.835e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| semantic_similarity   | wilcoxon | hybrid_rerank | baseline |  96 |        0.2553 |     0.2245  |   0 | 8.118e-17 |               1 |           1 |            1 | 4.059e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| rouge_l               | wilcoxon | naive         | baseline |  96 |        0.3992 |     0.3826  |   0 | 3.275e-16 |               1 |           1 |            1 | 6.55e-16  | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| rouge_l               | wilcoxon | hybrid        | baseline |  96 |        0.4337 |     0.4076  |   0 | 1.972e-16 |               1 |           1 |            1 | 5.915e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| rouge_l               | wilcoxon | multiquery    | baseline |  96 |        0.4363 |     0.4164  |   0 | 8.117e-17 |               1 |           1 |            1 | 4.058e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| rouge_l               | wilcoxon | rerank        | baseline |  96 |        0.3977 |     0.3804  |   0 | 3.275e-16 |               1 |           1 |            1 | 6.55e-16  | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| rouge_l               | wilcoxon | crag          | baseline |  96 |        0.4594 |     0.4509  |   0 | 3.058e-17 |               1 |           1 |            1 | 1.835e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| rouge_l               | wilcoxon | hybrid_rerank | baseline |  96 |        0.4332 |     0.4116  |   0 | 8.117e-17 |               1 |           1 |            1 | 4.058e-16 | True          | nan       |    nan   |       nan |       nan |     nan |   nan        |   nan      |
+| correct               | mcnemar  | naive         | baseline | 120 |      nan      |   nan       | nan | 1.643e-13 |             nan |         nan |          nan | 1.643e-13 | True          |   0.7     |      0.2 |        62 |         2 |       0 |    31        |     0.4688 |
+| correct               | mcnemar  | hybrid        | baseline | 120 |      nan      |   nan       | nan | 7.912e-15 |             nan |         nan |          nan | 3.956e-14 | True          |   0.75    |      0.2 |        68 |         2 |       0 |    34        |     0.4714 |
+| correct               | mcnemar  | multiquery    | baseline | 120 |      nan      |   nan       | nan | 2.174e-14 |             nan |         nan |          nan | 8.697e-14 | True          |   0.7333  |      0.2 |        66 |         2 |       0 |    33        |     0.4706 |
+| correct               | mcnemar  | rerank        | baseline | 120 |      nan      |   nan       | nan | 2.44e-14  |             nan |         nan |          nan | 8.697e-14 | True          |   0.7167  |      0.2 |        63 |         1 |       0 |    63        |     0.4844 |
+| correct               | mcnemar  | crag          | baseline | 120 |      nan      |   nan       | nan | 1.623e-16 |             nan |         nan |          nan | 9.739e-16 | True          |   0.7833  |      0.2 |        70 |         0 |       0 |   141        |     0.5    |
+| correct               | mcnemar  | hybrid_rerank | baseline | 120 |      nan      |   nan       | nan | 2.174e-14 |             nan |         nan |          nan | 8.697e-14 | True          |   0.7333  |      0.2 |        66 |         2 |       0 |    33        |     0.4706 |
+| hallucinated          | mcnemar  | naive         | baseline |  96 |      nan      |   nan       | nan | 1.999e-07 |             nan |         nan |          nan | 7.994e-07 | True          |   0.3021  |      0   |        29 |         0 |       0 |    59        |     0.5    |
+| hallucinated          | mcnemar  | hybrid        | baseline |  96 |      nan      |   nan       | nan | 1.587e-06 |             nan |         nan |          nan | 1.587e-06 | True          |   0.2604  |      0   |        25 |         0 |       0 |    51        |     0.5    |
+| hallucinated          | mcnemar  | multiquery    | baseline |  96 |      nan      |   nan       | nan | 4.251e-08 |             nan |         nan |          nan | 2.126e-07 | True          |   0.3333  |      0   |        32 |         0 |       0 |    65        |     0.5    |
+| hallucinated          | mcnemar  | rerank        | baseline |  96 |      nan      |   nan       | nan | 2.384e-07 |             nan |         nan |          nan | 7.994e-07 | True          |   0.2396  |      0   |        23 |         0 |       1 |    47        |     0.5    |
+| hallucinated          | mcnemar  | crag          | baseline |  96 |      nan      |   nan       | nan | 1.947e-09 |             nan |         nan |          nan | 1.168e-08 | True          |   0.3958  |      0   |        38 |         0 |       0 |    77        |     0.5    |
+| hallucinated          | mcnemar  | hybrid_rerank | baseline |  96 |      nan      |   nan       | nan | 3.352e-07 |             nan |         nan |          nan | 7.994e-07 | True          |   0.2917  |      0   |        28 |         0 |       0 |    57        |     0.5    |
+| decision_correct      | mcnemar  | naive         | baseline | 120 |      nan      |   nan       | nan | 1.39e-16  |             nan |         nan |          nan | 1.39e-16  | True          |   0.8167  |      0.2 |        76 |         2 |       0 |    38        |     0.4744 |
+| decision_correct      | mcnemar  | hybrid        | baseline | 120 |      nan      |   nan       | nan | 5.062e-17 |             nan |         nan |          nan | 1.012e-16 | True          |   0.8333  |      0.2 |        78 |         2 |       0 |    39        |     0.475  |
+| decision_correct      | mcnemar  | multiquery    | baseline | 120 |      nan      |   nan       | nan | 6.718e-18 |             nan |         nan |          nan | 3.359e-17 | True          |   0.8667  |      0.2 |        82 |         2 |       0 |    41        |     0.4762 |
+| decision_correct      | mcnemar  | rerank        | baseline | 120 |      nan      |   nan       | nan | 3.367e-17 |             nan |         nan |          nan | 1.01e-16  | True          |   0.825   |      0.2 |        76 |         1 |       0 |    76        |     0.487  |
+| decision_correct      | mcnemar  | crag          | baseline | 120 |      nan      |   nan       | nan | 1.789e-20 |             nan |         nan |          nan | 1.073e-19 | True          |   0.9333  |      0.2 |        88 |         0 |       0 |   177        |     0.5    |
+| decision_correct      | mcnemar  | hybrid_rerank | baseline | 120 |      nan      |   nan       | nan | 6.718e-18 |             nan |         nan |          nan | 3.359e-17 | True          |   0.8667  |      0.2 |        82 |         2 |       0 |    41        |     0.4762 |
+| correct_refusal       | mcnemar  | naive         | baseline |  24 |      nan      |   nan       | nan | 0.5       |             nan |         nan |          nan | 1         | False         |   0.9167  |      1   |         0 |         2 |       1 |     0.2      |     0.5    |
+| correct_refusal       | mcnemar  | hybrid        | baseline |  24 |      nan      |   nan       | nan | 0.5       |             nan |         nan |          nan | 1         | False         |   0.9167  |      1   |         0 |         2 |       1 |     0.2      |     0.5    |
+| correct_refusal       | mcnemar  | multiquery    | baseline |  24 |      nan      |   nan       | nan | 0.5       |             nan |         nan |          nan | 1         | False         |   0.9167  |      1   |         0 |         2 |       1 |     0.2      |     0.5    |
+| correct_refusal       | mcnemar  | rerank        | baseline |  24 |      nan      |   nan       | nan | 1         |             nan |         nan |          nan | 1         | False         |   0.9583  |      1   |         0 |         1 |       1 |     0.3333   |     0.5    |
+| correct_refusal       | mcnemar  | crag          | baseline |  24 |      nan      |   nan       | nan | 1         |             nan |         nan |          nan | 1         | False         |   1       |      1   |         0 |         0 |       1 |     1        |     0      |
+| correct_refusal       | mcnemar  | hybrid_rerank | baseline |  24 |      nan      |   nan       | nan | 0.5       |             nan |         nan |          nan | 1         | False         |   0.9167  |      1   |         0 |         2 |       1 |     0.2      |     0.5    |
+| false_refusal         | mcnemar  | naive         | baseline |  96 |      nan      |   nan       | nan | 7.76e-18  |             nan |         nan |          nan | 1.552e-17 | True          |   0.2083  |      1   |         0 |        76 |       0 |     0.006536 |     0.5    |
+| false_refusal         | mcnemar  | hybrid        | baseline |  96 |      nan      |   nan       | nan | 2.818e-18 |             nan |         nan |          nan | 8.455e-18 | True          |   0.1875  |      1   |         0 |        78 |       0 |     0.006369 |     0.5    |
+| false_refusal         | mcnemar  | multiquery    | baseline |  96 |      nan      |   nan       | nan | 3.721e-19 |             nan |         nan |          nan | 1.861e-18 | True          |   0.1458  |      1   |         0 |        82 |       0 |     0.006061 |     0.5    |
+| false_refusal         | mcnemar  | rerank        | baseline |  96 |      nan      |   nan       | nan | 7.76e-18  |             nan |         nan |          nan | 1.552e-17 | True          |   0.2083  |      1   |         0 |        76 |       0 |     0.006536 |     0.5    |
+| false_refusal         | mcnemar  | crag          | baseline |  96 |      nan      |   nan       | nan | 1.789e-20 |             nan |         nan |          nan | 1.073e-19 | True          |   0.08333 |      1   |         0 |        88 |       0 |     0.00565  |     0.5    |
+| false_refusal         | mcnemar  | hybrid_rerank | baseline |  96 |      nan      |   nan       | nan | 3.721e-19 |             nan |         nan |          nan | 1.861e-18 | True          |   0.1458  |      1   |         0 |        82 |       0 |     0.006061 |     0.5    |

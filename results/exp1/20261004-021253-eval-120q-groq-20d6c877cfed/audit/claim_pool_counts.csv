@@ -1,0 +1,7 @@
+pipeline,supported,unsupported
+crag,177,63
+hybrid,147,33
+hybrid_rerank,150,47
+multiquery,170,50
+naive,162,43
+rerank,158,34
