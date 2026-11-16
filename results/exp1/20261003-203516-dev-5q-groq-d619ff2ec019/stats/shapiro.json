@@ -1,0 +1,62 @@
+{
+  "answer_correctness": {
+    "naive": 0.5815922463032035,
+    "hybrid": 0.2848697468478719,
+    "multiquery": 0.04465929392131982,
+    "rerank": 0.3241928390040286
+  },
+  "num_precision": {
+    "naive": 0.0012407259319772667,
+    "hybrid": 0.0012407259319772667,
+    "multiquery": 3.3306690738754696e-16,
+    "rerank": 0.0012407259319772723
+  },
+  "num_recall": {
+    "naive": 0.0012407259319772667,
+    "hybrid": 0.0012407259319772667,
+    "multiquery": 0.011708866777490041,
+    "rerank": 0.0012407259319772667
+  },
+  "citation_validity": {
+    "naive": null,
+    "hybrid": null,
+    "multiquery": null,
+    "rerank": null
+  },
+  "citation_support": {
+    "naive": null,
+    "hybrid": 0.0012407259319772723,
+    "multiquery": null,
+    "rerank": null
+  },
+  "evidence_recall": {
+    "naive": null,
+    "hybrid": null,
+    "multiquery": 0.0012407259319772667,
+    "rerank": null
+  },
+  "evidence_mrr": {
+    "naive": 0.0012407259319772595,
+    "hybrid": 0.0012407259319772667,
+    "multiquery": 0.0012407259319772667,
+    "rerank": 0.0012407259319772667
+  },
+  "latency_total_ms": {
+    "naive": 0.7011078556019812,
+    "hybrid": 0.5154169511716933,
+    "multiquery": 0.34237829072019677,
+    "rerank": 0.2281966936376239
+  },
+  "latency_retrieval_ms": {
+    "naive": 0.6377974890540156,
+    "hybrid": 0.8311182847323048,
+    "multiquery": 0.5160727627198014,
+    "rerank": 0.10546819405324642
+  },
+  "tokens_total": {
+    "naive": 0.6461725522028974,
+    "hybrid": 0.8403014077491504,
+    "multiquery": 0.03211456188321448,
+    "rerank": 0.28378100347088053
+  }
+}

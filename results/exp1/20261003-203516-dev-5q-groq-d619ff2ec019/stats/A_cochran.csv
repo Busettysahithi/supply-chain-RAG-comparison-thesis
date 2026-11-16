@@ -1,0 +1,6 @@
+metric,primary,n,Q,p,rates
+correct,True,5,3.0,0.3916251762710877,"{""naive"": 0.8, ""hybrid"": 0.8, ""multiquery"": 0.6, ""rerank"": 0.8}"
+decision_correct,False,5,3.0,0.3916251762710877,"{""naive"": 1.0, ""hybrid"": 1.0, ""multiquery"": 0.8, ""rerank"": 1.0}"
+correct_refusal,False,1,0.0,1.0,"{""naive"": 1.0, ""hybrid"": 1.0, ""multiquery"": 1.0, ""rerank"": 1.0}"
+false_refusal,False,4,3.0,0.3916251762710877,"{""naive"": 0.0, ""hybrid"": 0.0, ""multiquery"": 0.25, ""rerank"": 0.0}"
+evidence_hit,False,4,3.0,0.3916251762710877,"{""naive"": 1.0, ""hybrid"": 1.0, ""multiquery"": 0.75, ""rerank"": 1.0}"

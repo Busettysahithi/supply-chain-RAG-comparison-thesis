@@ -1,0 +1,11 @@
+metric,primary,n,k,chi2,p,kendall_w,mean_ranks
+answer_correctness,True,4,4,1.5833333333333302,0.6631747512853934,0.13194444444444417,"{""naive"": 2.5, ""hybrid"": 2.125, ""multiquery"": 2.25, ""rerank"": 3.125}"
+num_precision,False,3,4,2.9999999999999996,0.39162517627108906,0.33333333333333326,"{""naive"": 3.0, ""hybrid"": 2.6667, ""multiquery"": 2.0, ""rerank"": 2.3333}"
+num_recall,False,4,4,1.9999999999999807,0.5724067044708836,0.16666666666666505,"{""naive"": 2.75, ""hybrid"": 2.25, ""multiquery"": 2.25, ""rerank"": 2.75}"
+citation_validity,False,3,4,0.0,1.0,0.0,{}
+citation_support,False,3,4,3.000000000000008,0.3916251762710885,0.3333333333333342,"{""naive"": 2.6667, ""hybrid"": 2.0, ""multiquery"": 2.6667, ""rerank"": 2.6667}"
+evidence_recall,False,4,4,2.999999999999971,0.3916251762710934,0.24999999999999759,"{""naive"": 2.625, ""hybrid"": 2.625, ""multiquery"": 2.125, ""rerank"": 2.625}"
+evidence_mrr,False,4,4,3.0,0.3916251762710877,0.25,"{""naive"": 2.375, ""hybrid"": 2.625, ""multiquery"": 2.125, ""rerank"": 2.875}"
+latency_total_ms,False,5,4,13.560000000000002,0.0035695719978437583,0.9040000000000001,"{""naive"": 1.6, ""hybrid"": 1.4, ""multiquery"": 3.0, ""rerank"": 4.0}"
+latency_retrieval_ms,False,5,4,9.959999999999994,0.018909228242395843,0.6639999999999996,"{""naive"": 2.4, ""hybrid"": 2.0, ""multiquery"": 4.0, ""rerank"": 1.6}"
+tokens_total,False,5,4,9.719999999999999,0.021102512414100234,0.6479999999999999,"{""naive"": 2.2, ""hybrid"": 1.6, ""multiquery"": 4.0, ""rerank"": 2.2}"
