@@ -1,0 +1,72 @@
+{
+  "created_utc": "2026-10-03T15:03:07+00:00",
+  "dev_questions": 16,
+  "embedding": {
+    "all-MiniLM-L6-v2": {
+      "naive": {
+        "evidence_recall": 0.71875,
+        "evidence_mrr": 0.6375,
+        "median_retrieval_ms": 87.55185001064092,
+        "n": 16
+      },
+      "hybrid": {
+        "evidence_recall": 0.84375,
+        "evidence_mrr": 0.7864583333333333,
+        "median_retrieval_ms": 79.55154997762293,
+        "n": 16
+      },
+      "dim": 384,
+      "truncated_docs": 83
+    },
+    "bge-small-en-v1.5": {
+      "naive": {
+        "evidence_recall": 0.9375,
+        "evidence_mrr": 0.9375,
+        "median_retrieval_ms": 81.35074999881908,
+        "n": 16
+      },
+      "hybrid": {
+        "evidence_recall": 0.828125,
+        "evidence_mrr": 0.84375,
+        "median_retrieval_ms": 90.560499986168,
+        "n": 16
+      },
+      "dim": 384,
+      "truncated_docs": 0
+    },
+    "e5-base-v2": {
+      "naive": {
+        "evidence_recall": 1.0,
+        "evidence_mrr": 0.953125,
+        "median_retrieval_ms": 161.4621999906376,
+        "n": 16
+      },
+      "hybrid": {
+        "evidence_recall": 0.9322916666666666,
+        "evidence_mrr": 0.9166666666666666,
+        "median_retrieval_ms": 208.8861000374891,
+        "n": 16
+      },
+      "dim": 768,
+      "truncated_docs": 0
+    }
+  },
+  "reranker": {
+    "cross-encoder/ms-marco-MiniLM-L-6-v2": {
+      "evidence_recall": 0.984375,
+      "evidence_mrr": 0.921875,
+      "median_retrieval_ms": 6348.541249986738,
+      "n": 16
+    },
+    "BAAI/bge-reranker-base": {
+      "evidence_recall": 0.9322916666666666,
+      "evidence_mrr": 0.8645833333333333,
+      "median_retrieval_ms": 26976.389649964403,
+      "n": 16
+    }
+  },
+  "selected": {
+    "embedding": "e5-base-v2",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  }
+}
